@@ -1,7 +1,8 @@
-const STATIC_CACHE = 'khedut-setu-static-v8.1.0-pro';
-const CDN_CACHE = 'khedut-setu-cdn-v8.1.0-pro';
+const STATIC_CACHE = 'khedut-setu-static-v8.3.0-pro';
+const CDN_CACHE = 'khedut-setu-cdn-v8.3.0-pro';
 const MAX_CDN_ENTRIES = 60;
 const NAV_TIMEOUT_MS = 6500;
+const ASSET_TIMEOUT_MS = 10000;
 
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png'];
 
@@ -54,7 +55,7 @@ self.addEventListener('install', (event) => {
     caches.open(STATIC_CACHE).then(async (cache) => {
       await Promise.allSettled(
         CORE_ASSETS.map(async (url) => {
-          const res = await fetch(url, { cache: 'no-cache' });
+          const res = await fetchWithTimeout(new Request(url, { cache: 'no-cache' }), ASSET_TIMEOUT_MS);
           if (res && res.status === 200) await cache.put(url, res.clone());
         })
       );
@@ -127,7 +128,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.open(targetCache).then(async (cache) => {
       const cached = await cache.match(req);
-      const networkPromise = fetch(req)
+      const networkPromise = fetchWithTimeout(req, ASSET_TIMEOUT_MS)
         .then((res) => {
           if (res && (res.status === 200 || res.type === 'opaque')) {
             cache.put(req, res.clone()).catch(() => {});
