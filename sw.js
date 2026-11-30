@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'khedut-setu-static-v8.3.0-pro';
-const CDN_CACHE = 'khedut-setu-cdn-v8.3.0-pro';
+const STATIC_CACHE = 'khedut-setu-static-v8.4.0-pro';
+const CDN_CACHE = 'khedut-setu-cdn-v8.4.0-pro';
 const MAX_CDN_ENTRIES = 60;
 const NAV_TIMEOUT_MS = 6500;
 const ASSET_TIMEOUT_MS = 10000;
@@ -42,7 +42,7 @@ function fetchWithTimeout(request, timeoutMs) {
 }
 
 function offlineFallbackResponse() {
-  const html = `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KHEDUT SETU — Offline</title><style>body{font-family:system-ui,sans-serif;background:#f6f8f5;color:#1e293b;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}.card{background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:24px;max-width:380px}button{background:#15803d;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:700;cursor:pointer;margin-top:12px}</style></head><body><div class="card"><h2>🌾 KHEDUT SETU</h2><p>હાલ ઇન્ટરનેટ બંધ છે. કૃપા કરીને નેટવર્ક ચાલુ કરી ફરી પ્રયાસ કરો.</p><p style="font-size:12px;color:#64748b">You are offline. Reconnect and reload.</p><button onclick="location.reload()">🔄 Retry / રિફ્રેશ</button></div></body></html>`;
+  const html = `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KHEDUT SETU v8.4 PRO — Offline</title><style>body{font-family:system-ui,sans-serif;background:#f6f8f5;color:#1e293b;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}.card{background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:24px;max-width:380px}button{background:#15803d;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:700;cursor:pointer;margin-top:12px}</style></head><body><div class="card"><h2>🌾 KHEDUT SETU v8.4 PRO</h2><p>હાલ ઇન્ટરનેટ બંધ છે. કૃપા કરીને નેટવર્ક ચાલુ કરી ફરી પ્રયાસ કરો.</p><p style="font-size:12px;color:#64748b">You are offline. Reconnect and reload.</p><button onclick="location.reload()">🔄 Retry / રિફ્રેશ</button></div></body></html>`;
   return new Response(html, {
     status: 503,
     headers: { 'Content-Type': 'text/html; charset=utf-8' }
