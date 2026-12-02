@@ -1,18 +1,20 @@
 {
-  "id": "/khedut-setu/",
-  "name": "KHEDUT SETU — ખેડૂત સેતુ",
+  "id": "./",
+  "name": "KHEDUT SETU AI v9.0 PRO — ખેડૂત સેતુ",
   "short_name": "KHEDUT SETU",
-  "description": "ખેડૂતો અને ખરીદારો માટેનું સીધું કૃષિ બજાર. અનાજ, ઘાસચારો, કઠોળ અને ખેતી ઉપજ સીધી વેચો અને ખરીદો.",
+  "description": "All-India Live Mandi Rates, Live GPS Farm Weather & Spray Advisor, Agri Inputs, Direct UPI & AI Crop Advisor",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f6f8f5",
-  "theme_color": "#15803d",
+  "background_color": "#f4f7f1",
+  "theme_color": "#0f5132",
   "lang": "gu",
   "categories": [
-    "shopping",
-    "business"
+    "agriculture",
+    "business",
+    "utilities",
+    "weather"
   ],
   "icons": [
     {
