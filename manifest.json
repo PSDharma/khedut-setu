@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "KHEDUT SETU AI v9.0 PRO — ખેડૂત સેતુ",
+  "name": "KHEDUT SETU AI v9.2 PRO — ખેડૂત સેતુ",
   "short_name": "KHEDUT SETU",
   "description": "All-India Live Mandi Rates, Live GPS Farm Weather & Spray Advisor, Agri Inputs, Direct UPI & AI Crop Advisor",
   "start_url": "./",
@@ -15,6 +15,44 @@
     "business",
     "utilities",
     "weather"
+  ],
+  "shortcuts": [
+    {
+      "name": "દૈનિક મંડી ભાવ",
+      "short_name": "મંડી ભાવ",
+      "url": "./?tab=yard",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "AI પાક ડૉક્ટર",
+      "short_name": "AI સલાહ",
+      "url": "./?tab=ai_advisor",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "હવામાન & છંટકાવ",
+      "short_name": "હવામાન",
+      "url": "./?tab=weather",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ],
   "icons": [
     {

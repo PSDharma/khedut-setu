@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'khedut-setu-static-v9.0.1-pro';
-const CDN_CACHE = 'khedut-setu-cdn-v9.0.1-pro';
+const STATIC_CACHE = 'khedut-setu-static-v9.2.0-pro';
+const CDN_CACHE = 'khedut-setu-cdn-v9.2.0-pro';
 const MAX_CDN_ENTRIES = 64;
 const NAV_TIMEOUT_MS = 6500;
 const ASSET_TIMEOUT_MS = 10000;
@@ -43,7 +43,7 @@ function fetchWithTimeout(request, timeoutMs) {
 }
 
 function offlineFallbackResponse() {
-  const html = `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KHEDUT SETU v9.0 PRO — Offline</title><style>body{font-family:system-ui,sans-serif;background:#f5f2eb;color:#102a2e;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}.card{background:#fff;border:1px solid rgba(15,118,110,0.2);border-radius:24px;padding:28px;max-width:390px;box-shadow:0 16px 36px rgba(7,46,51,0.12)}button{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:0;border-radius:14px;padding:12px 24px;font-weight:700;cursor:pointer;margin-top:14px}</style></head><body><div class="card"><h2>🌾 KHEDUT SETU v9.0 PRO</h2><p>હાલ ઇન્ટરનેટ બંધ છે. કૃપા કરીને નેટવર્ક ચાલુ કરી ફરી પ્રયાસ કરો.</p><p style="font-size:12px;color:#516b6e">You are offline. Reconnect and reload.</p><button onclick="location.reload()">🔄 Retry / રિફ્રેશ</button></div></body></html>`;
+  const html = `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KHEDUT SETU v9.2 PRO — Offline</title><style>body{font-family:system-ui,sans-serif;background:#f5f2eb;color:#102a2e;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}.card{background:#fff;border:1px solid rgba(15,118,110,0.2);border-radius:24px;padding:28px;max-width:390px;box-shadow:0 16px 36px rgba(7,46,51,0.12)}button{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:0;border-radius:14px;padding:12px 24px;font-weight:700;cursor:pointer;margin-top:14px}</style></head><body><div class="card"><h2>🌾 KHEDUT SETU v9.2 PRO</h2><p>હાલ ઇન્ટરનેટ બંધ છે. કૃપા કરીને નેટવર્ક ચાલુ કરી ફરી પ્રયાસ કરો.</p><p style="font-size:12px;color:#516b6e">You are offline. Reconnect and reload.</p><button onclick="location.reload()">🔄 Retry / રિફ્રેશ</button></div></body></html>`;
   return new Response(html, {
     status: 503,
     headers: { 'Content-Type': 'text/html; charset=utf-8' },
