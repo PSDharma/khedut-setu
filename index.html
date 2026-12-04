@@ -9,7 +9,7 @@
 
  <title>KHEDUT SETU AI v9.0 PRO — ખેડૂત સેતુ | All-India સ્માર્ટ AI કૃષિ બજાર</title>
  <meta name="description" content="KHEDUT SETU AI v9.0 PRO — All-India દૈનિક મંડી ભાવ, શાકભાજી, ફળ, ફૂલ, કઠોળ, અનાજ, દવા-બિયારણ-યંત્ર, Direct UPI અને AI સલાહકાર." />
- <meta name="theme-color" content="#0f5132" />
+ <meta name="theme-color" content="#0b4f52" id="meta-theme-color" />
  <meta name="mobile-web-app-capable" content="yes" />
  <meta name="apple-mobile-web-app-capable" content="yes" />
  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -27,11 +27,11 @@
  extend: {
  colors: {
  farm: {
- 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0',
- 500: '#22c55e', 600: '#16a34a', 700: '#15803d',
- 800: '#166534', 900: '#14532d'
+ 50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4',
+ 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e',
+ 800: '#0b4f52', 900: '#072e33'
  },
- harvest: { 50: '#fffbeb', 500: '#f59e0b', 600: '#d97706' }
+ harvest: { 50: '#fff7ed', 500: '#f97316', 600: '#ea580c' }
  }
  }
  }
@@ -43,46 +43,212 @@
  <script src="https://unpkg.com/lucide@latest"></script>
 
  <style>
- @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
- body {
- font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
- background-color: #f6f8f5;
- -webkit-tap-highlight-color: transparent;
- padding-bottom: 92px;
+ @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+ :root {
+   --ks-bg: #f5f2eb;
+   --ks-surface: #ffffff;
+   --ks-surface-soft: #faf8f4;
+   --ks-border: rgba(15, 118, 110, 0.14);
+   --ks-text: #102a2e;
+   --ks-muted: #516b6e;
+   --ks-teal-deep: #072e33;
+   --ks-teal-mid: #0b4f52;
+   --ks-teal-bright: #0f766e;
+   --ks-saffron: #f97316;
+   --ks-gold: #f59e0b;
  }
- .no-scrollbar::-webkit-scrollbar { display: none; }
- .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
- .modal-backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(3px); }
- .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
- @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
- @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); } 70% { box-shadow: 0 0 0 16px rgba(22, 163, 74, 0); } 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); } }
- .animate-fade { animation: fadeIn 0.2s ease-out; }
- .voice-pulse { animation: pulseRing 1.4s infinite; }
+
  body {
- background: radial-gradient(circle at top right, #edf5ec 0%, #f4f7f1 42%, #f7f9f5 100%);
- font-variant-numeric: tabular-nums;
+   font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+   background:
+     radial-gradient(circle at 8% -5%, rgba(20, 184, 166, 0.12) 0%, transparent 40%),
+     radial-gradient(circle at 95% 8%, rgba(249, 115, 22, 0.10) 0%, transparent 38%),
+     linear-gradient(180deg, #f8f5ee 0%, #f3efe6 55%, #f6f4ee 100%);
+   color: var(--ks-text);
+   -webkit-tap-highlight-color: transparent;
+   padding-bottom: 104px;
+   font-variant-numeric: tabular-nums;
+   transition: background 0.25s ease, color 0.25s ease;
  }
  .tabular-nums { font-variant-numeric: tabular-nums; }
- header.bg-farm-800 {
- background: linear-gradient(135deg, #0b3d24 0%, #0f5132 52%, #146c43 100%);
- border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+ .no-scrollbar::-webkit-scrollbar { display: none; }
+ .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+ .modal-backdrop { background: rgba(7, 30, 34, 0.72); backdrop-filter: blur(6px); }
+ .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+ @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+ @keyframes pulseRing {
+   0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.62); }
+   70% { box-shadow: 0 0 0 18px rgba(249, 115, 22, 0); }
+   100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
  }
- section.tab-view > div.bg-white, article.bg-white, #apmc-list > div.bg-white, #schemes-list > div.bg-white, #centers-list > div.bg-white {
- transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+ @keyframes shimmerGold {
+   0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.35); }
+   50% { box-shadow: 0 0 14px 1px rgba(251, 191, 36, 0.45); }
  }
- article.bg-white:hover, #apmc-list > div.bg-white:hover {
- box-shadow: 0 10px 24px rgba(15, 81, 50, 0.08);
- border-color: rgba(21, 128, 61, 0.28);
+ .animate-fade { animation: fadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+ .voice-pulse { animation: pulseRing 1.4s infinite; }
+
+ /* Header Pro Glass Royal Teal */
+ header.ks-pro-header {
+   background: linear-gradient(125deg, #06252a 0%, #0b4f52 52%, #0f766e 100%);
+   border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+   box-shadow: 0 8px 28px rgba(6, 37, 42, 0.22);
  }
+ .ks-pro-badge {
+   background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+   color: #1f1302;
+   animation: shimmerGold 3.2s ease-in-out infinite;
+ }
+
+ /* Hero Pro Command Center */
+ .ks-hero-pro {
+   background:
+     radial-gradient(circle at 92% 14%, rgba(249, 115, 22, 0.28) 0%, transparent 45%),
+     radial-gradient(circle at 12% 90%, rgba(20, 184, 166, 0.28) 0%, transparent 48%),
+     linear-gradient(135deg, #07262b 0%, #0b4c50 54%, #115e59 100%);
+   border: 1px solid rgba(251, 191, 36, 0.26);
+   box-shadow: 0 16px 36px rgba(7, 46, 51, 0.22);
+ }
+ .ks-hero-tile {
+   backdrop-filter: blur(8px);
+   transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+ }
+ .ks-hero-tile:active { transform: scale(0.96); }
+
+ /* Elevated Modern Cards */
+ section.tab-view > div.bg-white,
+ article.bg-white,
+ #apmc-list > div.bg-white,
+ #schemes-list > div.bg-white,
+ #centers-list > div.bg-white,
+ #agri-inputs-list > div.bg-white,
+ #transport-list > div.bg-white,
+ #requests-list > div.bg-white,
+ #my-listings-container > div.bg-white {
+   border-radius: 1.35rem;
+   border-color: rgba(15, 118, 110, 0.14);
+   box-shadow: 0 4px 18px rgba(11, 79, 82, 0.055), 0 1px 2px rgba(15, 23, 42, 0.04);
+   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+ }
+ article.bg-white:hover,
+ #apmc-list > div.bg-white:hover,
+ #schemes-list > div.bg-white:hover,
+ #centers-list > div.bg-white:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 14px 28px rgba(11, 79, 82, 0.11);
+   border-color: rgba(249, 115, 22, 0.35);
+ }
+
+ /* Floating Frosted Dock Mobile Nav */
+ nav.ks-mobile-dock {
+   background: rgba(255, 255, 255, 0.92);
+   backdrop-filter: blur(16px);
+   -webkit-backdrop-filter: blur(16px);
+   border: 1px solid rgba(15, 118, 110, 0.16);
+   box-shadow: 0 12px 32px rgba(7, 46, 51, 0.16);
+ }
+ .ks-dock-center-orb {
+   background: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
+   box-shadow: 0 8px 20px rgba(249, 115, 22, 0.42);
+ }
+ .ks-voice-fab {
+   background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+   box-shadow: 0 10px 26px rgba(234, 88, 12, 0.42);
+ }
+ .ks-voice-fab:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
  .ks-live-dot {
- display: inline-block;
- width: 7px;
- height: 7px;
- border-radius: 9999px;
- background: #22c55e;
- box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+   display: inline-block;
+   width: 7px;
+   height: 7px;
+   border-radius: 9999px;
+   background: #2dd4bf;
+   box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.28);
  }
- </style>
+
+ /* ==================== v9.0 PRO MIDNIGHT DARK MODE ==================== */
+ html.ks-dark body {
+   background:
+     radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.14) 0%, transparent 40%),
+     radial-gradient(circle at 92% 10%, rgba(249, 115, 22, 0.10) 0%, transparent 38%),
+     linear-gradient(180deg, #071317 0%, #0b1a20 55%, #09151a 100%);
+   color: #e2f1f2;
+ }
+ html.ks-dark header.ks-pro-header {
+   background: linear-gradient(125deg, #041519 0%, #082f35 55%, #0c4448 100%);
+   border-bottom-color: rgba(251, 191, 36, 0.30);
+ }
+ html.ks-dark .bg-white {
+   background-color: #10232a !important;
+   color: #e6f4f5 !important;
+ }
+ html.ks-dark .bg-slate-50,
+ html.ks-dark .bg-slate-100 {
+   background-color: #163038 !important;
+   color: #dbecef !important;
+ }
+ html.ks-dark .bg-farm-50 {
+   background-color: rgba(15, 118, 110, 0.20) !important;
+ }
+ html.ks-dark .bg-amber-50,
+ html.ks-dark .bg-harvest-50 {
+   background-color: rgba(245, 158, 11, 0.14) !important;
+ }
+ html.ks-dark .bg-emerald-50 {
+   background-color: rgba(16, 185, 129, 0.16) !important;
+ }
+ html.ks-dark .bg-sky-50 {
+   background-color: rgba(14, 165, 233, 0.16) !important;
+ }
+ html.ks-dark .bg-red-50 {
+   background-color: rgba(239, 68, 68, 0.18) !important;
+ }
+ html.ks-dark .border-slate-200,
+ html.ks-dark .border-slate-200\/80,
+ html.ks-dark .border-slate-300,
+ html.ks-dark .border-slate-100 {
+   border-color: rgba(94, 234, 212, 0.16) !important;
+ }
+ html.ks-dark .border-farm-200 {
+   border-color: rgba(45, 212, 191, 0.28) !important;
+ }
+ html.ks-dark .text-slate-900,
+ html.ks-dark .text-slate-800 {
+   color: #f0fdfa !important;
+ }
+ html.ks-dark .text-slate-700,
+ html.ks-dark .text-slate-600 {
+   color: #b7d3d6 !important;
+ }
+ html.ks-dark .text-slate-500,
+ html.ks-dark .text-slate-400 {
+   color: #84a7ab !important;
+ }
+ html.ks-dark .text-farm-800,
+ html.ks-dark .text-farm-900,
+ html.ks-dark .text-farm-700 {
+   color: #5eead4 !important;
+ }
+ html.ks-dark .text-amber-950,
+ html.ks-dark .text-amber-900,
+ html.ks-dark .text-amber-800 {
+   color: #fcd34d !important;
+ }
+ html.ks-dark input,
+ html.ks-dark select,
+ html.ks-dark textarea {
+   background-color: #0c1d23 !important;
+   color: #f0fdfa !important;
+   border-color: rgba(94, 234, 212, 0.24) !important;
+ }
+ html.ks-dark nav.ks-mobile-dock {
+   background: rgba(12, 31, 37, 0.92);
+   border-color: rgba(94, 234, 212, 0.22);
+   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+ }
+</style>
  <script>
  window.__ksInstallPrompt = null;
  window.addEventListener('beforeinstallprompt', function (e) {
@@ -96,16 +262,16 @@
  <div id="offline-banner" class="hidden sticky top-0 z-50 bg-red-700 text-white text-xs font-bold px-4 py-2 text-center" data-i18n="offline_msg"></div>
  <div id="toast-container" role="status" aria-live="polite" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md space-y-2 pointer-events-none"></div>
 
- <header class="sticky top-0 z-40 bg-farm-800 text-white shadow-md">
+ <header class="sticky top-0 z-40 ks-pro-header text-white">
  <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
- <div class="flex items-center gap-2 cursor-pointer min-w-0" data-action="nav-tab" data-tab="market">
- <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-xl shadow-inner shrink-0">🌾</div>
+ <div class="flex items-center gap-2.5 cursor-pointer min-w-0" data-action="nav-tab" data-tab="market">
+ <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 border border-amber-200/60 flex items-center justify-center text-xl shadow-lg shrink-0">🌾</div>
  <div class="min-w-0">
- <h1 class="text-xs sm:text-lg font-bold leading-tight tracking-wide flex items-center gap-1">
+ <h1 class="text-xs sm:text-lg font-extrabold leading-tight tracking-wide flex items-center gap-1.5">
  <span class="truncate">KHEDUT SETU</span>
- <span class="shrink-0 text-[9px] sm:text-[10px] font-bold bg-amber-400/25 border border-amber-300/40 text-amber-100 px-1.5 py-0.5 rounded-md">✨ <span class="hidden sm:inline">AI </span>v9.0</span>
+ <span class="shrink-0 text-[9px] sm:text-[10px] font-extrabold ks-pro-badge px-2 py-0.5 rounded-full shadow-sm">⚡ <span class="hidden sm:inline">PRO </span>v9.0</span>
  </h1>
- <p class="text-[10px] sm:text-[11px] text-farm-100 leading-tight truncate" data-i18n="tagline"></p>
+ <p class="text-[10px] sm:text-[11px] text-teal-100/90 leading-tight truncate" data-i18n="tagline"></p>
  </div>
  </div>
 
@@ -129,7 +295,9 @@
  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
  <span class="hidden sm:inline" data-i18n="btn_share"></span>
  </button>
- <div class="flex items-center gap-0.5 bg-farm-900/60 p-1 rounded-lg border border-white/15 text-[11px] font-semibold">
+ <button type="button" id="theme-toggle-btn" data-action="toggle-theme" aria-label="Toggle Dark Mode" title="Light / Dark Mode"
+ class="bg-white/15 hover:bg-white/25 border border-white/20 text-amber-200 text-xs font-bold w-8 h-8 rounded-xl flex items-center justify-center transition">🌙</button>
+ <div class="flex items-center gap-0.5 bg-black/25 p-1 rounded-xl border border-white/15 text-[11px] font-semibold">
  <button type="button" data-action="set-lang" data-lang="gu" id="lang-gu" class="lang-btn px-1.5 py-1 rounded-md transition">ગુ</button>
  <button type="button" data-action="set-lang" data-lang="hi" id="lang-hi" class="lang-btn px-1.5 py-1 rounded-md transition">हिं</button>
  <button type="button" data-action="set-lang" data-lang="en" id="lang-en" class="lang-btn px-1.5 py-1 rounded-md transition">EN</button>
@@ -168,40 +336,41 @@
  <div id="categories-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
  </div>
 
- <div class="bg-gradient-to-r from-emerald-900 via-farm-800 to-farm-700 rounded-2xl p-4 text-white space-y-3 shadow-sm">
- <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
- <div class="space-y-1">
- <div class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full text-amber-200">
- <span>✨ KHEDUT SETU v9.0 PRO</span>
- <span>•</span>
+ <div class="ks-hero-pro rounded-3xl p-4 sm:p-5 text-white space-y-4">
+ <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
+ <div class="space-y-1.5">
+ <div class="inline-flex items-center gap-2 text-[11px] font-bold bg-black/25 border border-amber-300/35 px-3 py-1 rounded-full text-amber-200">
+ <span class="ks-live-dot"></span>
+ <span>KHEDUT SETU v9.0 PRO</span>
+ <span class="text-teal-200/80">•</span>
  <span data-i18n="ai_badge_sub"></span>
  </div>
- <h2 class="font-bold text-base sm:text-lg" data-i18n="hero_title"></h2>
- <p id="ai-pulse-summary" class="text-xs sm:text-sm text-farm-100"></p>
+ <h2 class="font-extrabold text-base sm:text-xl tracking-tight leading-snug" data-i18n="hero_title"></h2>
+ <p id="ai-pulse-summary" class="text-xs sm:text-sm text-teal-100/90 font-medium"></p>
  </div>
  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full sm:w-auto shrink-0">
- <button type="button" data-action="nav-tab" data-tab="yard" class="bg-harvest-500 hover:bg-harvest-600 text-white font-semibold text-xs px-3 py-2.5 rounded-xl shadow transition flex items-center justify-center gap-1">
+ <button type="button" data-action="nav-tab" data-tab="yard" class="ks-hero-tile bg-gradient-to-r from-orange-500 to-amber-500 hover:brightness-105 text-white font-bold text-xs px-3 py-2.5 rounded-2xl shadow-md flex items-center justify-center gap-1">
  <span data-i18n="btn_daily_rates"></span>
  </button>
- <button type="button" data-action="open-weather-hub" class="bg-sky-500 hover:bg-sky-600 text-white font-semibold text-xs px-3 py-2.5 rounded-xl shadow transition flex items-center justify-center gap-1">
+ <button type="button" data-action="open-weather-hub" class="ks-hero-tile bg-gradient-to-r from-cyan-500 to-sky-600 hover:brightness-105 text-white font-bold text-xs px-3 py-2.5 rounded-2xl shadow-md flex items-center justify-center gap-1">
  <span data-i18n="btn_weather_quick"></span>
  </button>
- <button type="button" data-action="open-schemes-hub" class="bg-emerald-500/90 hover:bg-emerald-500 text-white font-semibold text-xs px-3 py-2.5 rounded-xl shadow transition flex items-center justify-center gap-1">
+ <button type="button" data-action="open-schemes-hub" class="ks-hero-tile bg-gradient-to-r from-teal-500 to-emerald-600 hover:brightness-105 text-white font-bold text-xs px-3 py-2.5 rounded-2xl shadow-md flex items-center justify-center gap-1">
  <span data-i18n="btn_schemes_quick"></span>
  </button>
- <button type="button" data-action="open-tools-hub" class="bg-amber-400/25 hover:bg-amber-400/35 border border-amber-200/40 text-amber-100 font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center justify-center gap-1">
+ <button type="button" data-action="open-tools-hub" class="ks-hero-tile bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-100 font-bold text-xs px-3 py-2.5 rounded-2xl flex items-center justify-center gap-1">
  <span data-i18n="btn_tools_quick"></span>
  </button>
- <button type="button" data-action="open-centers-hub" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center justify-center gap-1">
+ <button type="button" data-action="open-centers-hub" class="ks-hero-tile bg-white/12 hover:bg-white/22 border border-white/20 text-white font-semibold text-xs px-3 py-2.5 rounded-2xl flex items-center justify-center gap-1">
  <span data-i18n="btn_centers_quick"></span>
  </button>
- <button type="button" data-action="open-ai-multimodal" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center justify-center gap-1">
+ <button type="button" data-action="open-ai-multimodal" class="ks-hero-tile bg-indigo-500/35 hover:bg-indigo-500/45 border border-indigo-300/40 text-indigo-50 font-bold text-xs px-3 py-2.5 rounded-2xl flex items-center justify-center gap-1">
  <span data-i18n="btn_ai_photo_quick"></span>
  </button>
- <button type="button" data-action="nav-tab" data-tab="sell" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center justify-center gap-1">
+ <button type="button" data-action="nav-tab" data-tab="sell" class="ks-hero-tile bg-white/12 hover:bg-white/22 border border-white/20 text-white font-semibold text-xs px-3 py-2.5 rounded-2xl flex items-center justify-center gap-1">
  <span data-i18n="btn_post_crop"></span>
  </button>
- <button type="button" data-action="nav-tab" data-tab="ai_advisor" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center justify-center gap-1">
+ <button type="button" data-action="nav-tab" data-tab="ai_advisor" class="ks-hero-tile bg-white/12 hover:bg-white/22 border border-white/20 text-white font-semibold text-xs px-3 py-2.5 rounded-2xl flex items-center justify-center gap-1">
  <span data-i18n="btn_ai_doc_short"></span>
  </button>
  </div>
@@ -442,7 +611,7 @@
 
  <!-- LIVE WEATHER, 7-DAY FORECAST & SPRAY ADVISORY PANEL -->
  <div id="weather-panel" class="hidden space-y-3">
- <div class="bg-gradient-to-r from-sky-800 via-sky-700 to-teal-700 rounded-2xl p-4 text-white space-y-3 shadow-sm">
+ <div class="bg-gradient-to-r from-slate-900 via-cyan-900 to-teal-800 rounded-3xl p-4 sm:p-5 text-white space-y-3 shadow-md border border-cyan-400/25">
  <div class="flex flex-wrap items-center justify-between gap-2">
  <div>
  <h3 class="font-bold text-base" data-i18n="weather_heading"></h3>
@@ -471,7 +640,7 @@
 
  <!-- SCHEMES, SUBSIDIES, LAND 7/12 & SELF-SERVICE HUB -->
  <div id="schemes-panel" class="hidden space-y-3">
- <div class="bg-gradient-to-r from-farm-800 to-emerald-700 rounded-2xl p-4 text-white space-y-3 shadow-sm">
+ <div class="bg-gradient-to-r from-farm-900 via-farm-800 to-amber-700 rounded-3xl p-4 sm:p-5 text-white space-y-3 shadow-md border border-amber-300/30">
  <div class="flex flex-wrap items-center justify-between gap-2">
  <div>
  <h3 class="font-bold text-base" data-i18n="schemes_heading"></h3>
@@ -771,14 +940,14 @@
  </main>
 
  <button type="button" data-action="open-voice" aria-label="Voice AI"
- class="fixed right-4 bottom-20 md:bottom-6 z-40 px-3.5 py-3 rounded-full bg-farm-700 hover:bg-farm-800 text-white shadow-xl border-2 border-white flex items-center gap-1.5 transition">
+ class="fixed right-4 bottom-24 md:bottom-6 z-40 px-4 py-3 rounded-full ks-voice-fab text-white border-2 border-white/90 flex items-center gap-1.5 transition">
  <i data-lucide="mic" class="w-5 h-5"></i>
  <span class="text-xs font-bold hidden sm:inline" data-i18n="btn_voice_float"></span>
  </button>
 
- <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] safe-bottom" aria-label="Mobile Navigation">
+ <nav class="md:hidden fixed bottom-2.5 left-2.5 right-2.5 z-40 ks-mobile-dock rounded-2xl safe-bottom" aria-label="Mobile Navigation">
  <div class="grid grid-cols-5 h-16">
- <button type="button" data-action="nav-tab" data-tab="market" data-mnav="market" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-farm-700">
+ <button type="button" data-action="nav-tab" data-tab="market" data-mnav="market" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-farm-700 font-bold">
  <i data-lucide="store" class="w-5 h-5"></i>
  <span class="text-[10px] font-semibold" data-i18n="nav_market"></span>
  </button>
@@ -787,10 +956,10 @@
  <span class="text-[10px] font-semibold" data-i18n="nav_ai_short"></span>
  </button>
  <button type="button" data-action="nav-tab" data-tab="yard" data-mnav="yard" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500">
- <div class="w-10 h-10 -mt-4 rounded-full bg-farm-700 text-white flex items-center justify-center shadow-md border-2 border-white">
+ <div class="w-11 h-11 -mt-5 rounded-2xl ks-dock-center-orb text-white flex items-center justify-center border-2 border-white">
  <i data-lucide="trending-up" class="w-5 h-5"></i>
  </div>
- <span class="text-[10px] font-semibold" data-i18n="nav_yard_short"></span>
+ <span class="text-[10px] font-bold" data-i18n="nav_yard_short"></span>
  </button>
  <button type="button" data-action="nav-tab" data-tab="sell" data-mnav="sell" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500">
  <i data-lucide="plus-circle" class="w-5 h-5"></i>
@@ -1219,7 +1388,7 @@
  const ctx = canvas.getContext('2d');
  if (!ctx) return '';
  const r = Math.round(size * 0.22);
- ctx.fillStyle = '#15803d';
+ ctx.fillStyle = '#0b4f52';
  ctx.beginPath();
  ctx.moveTo(r, 0);
  ctx.lineTo(size - r, 0);
@@ -1233,7 +1402,7 @@
  ctx.closePath();
  ctx.fill();
 
- ctx.fillStyle = '#166534';
+ ctx.fillStyle = '#0f766e';
  ctx.beginPath();
  ctx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
  ctx.fill();
@@ -1291,8 +1460,8 @@
  scope: baseHref,
  display: 'standalone',
  orientation: 'portrait',
- background_color: '#f4f7f1',
- theme_color: '#0f5132',
+ background_color: '#f5f2eb',
+ theme_color: '#0b4f52',
  icons: [
  { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
  { src: png192, sizes: '192x192', type: 'image/png', purpose: 'maskable' },
@@ -5042,6 +5211,7 @@
  }
  const el = e.target.closest('[data-action]'); if (!el) return;
  const a = el.getAttribute('data-action');
+ if (a === 'toggle-theme') { toggleTheme(); return; }
  if (a === 'install-app') { await triggerInstallApp(); return; }
  if (a === 'share-app') { await shareKhedutSetuApp(); return; }
  if (a === 'nav-tab') switchTab(el.getAttribute('data-tab'));
@@ -5591,6 +5761,24 @@
  await loadProducts();
  refreshIcons();
  }
+ 
+ function applyTheme(mode) {
+   const isDark = mode === 'dark';
+   document.documentElement.classList.toggle('ks-dark', isDark);
+   const btn = document.getElementById('theme-toggle-btn');
+   if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+   const meta = document.getElementById('meta-theme-color');
+   if (meta) meta.setAttribute('content', isDark ? '#041519' : '#0b4f52');
+   try { localStorage.setItem('ks_theme_v9', isDark ? 'dark' : 'light'); } catch {}
+ }
+ function toggleTheme() {
+   applyTheme(document.documentElement.classList.contains('ks-dark') ? 'light' : 'dark');
+ }
+ try {
+   const savedTheme = localStorage.getItem('ks_theme_v9');
+   if (savedTheme === 'dark') applyTheme('dark');
+ } catch {}
+
  window.addEventListener('unhandledrejection', (ev) => { ev.preventDefault(); });
  initApp();
  })();
