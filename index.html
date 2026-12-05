@@ -5,10 +5,10 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
  <meta name="referrer" content="strict-origin-when-cross-origin" />
- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://oqldgdnqypykbddwtwvq.supabase.co; connect-src 'self' https://oqldgdnqypykbddwtwvq.supabase.co wss://oqldgdnqypykbddwtwvq.supabase.co https://api.open-meteo.com; manifest-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://oqldgdnqypykbddwtwvq.supabase.co; connect-src 'self' https://oqldgdnqypykbddwtwvq.supabase.co wss://oqldgdnqypykbddwtwvq.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net; manifest-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
 
- <title>KHEDUT SETU AI v9.2 PRO — ખેડૂત સેતુ | All-India સ્માર્ટ AI કૃષિ બજાર</title>
- <meta name="description" content="KHEDUT SETU AI v9.2 PRO — All-India દૈનિક મંડી ભાવ, શાકભાજી, ફળ, ફૂલ, કઠોળ, અનાજ, દવા-બિયારણ-યંત્ર, Direct UPI અને AI સલાહકાર." />
+ <title>KHEDUT SETU AI v9.3 PRO — ખેડૂત સેતુ | All-India સ્માર્ટ AI કૃષિ બજાર</title>
+ <meta name="description" content="KHEDUT SETU AI v9.3 PRO — All-India દૈનિક મંડી ભાવ, શાકભાજી, ફળ, ફૂલ, કઠોળ, અનાજ, દવા-બિયારણ-યંત્ર, Direct UPI અને AI સલાહકાર." />
  <meta name="theme-color" content="#0b4f52" id="meta-theme-color" />
  <script>
  try {
@@ -76,7 +76,7 @@
      linear-gradient(180deg, #f8f5ee 0%, #f3efe6 55%, #f6f4ee 100%);
    color: var(--ks-text);
    -webkit-tap-highlight-color: transparent;
-   padding-bottom: 104px;
+   padding-bottom: 136px;
    font-variant-numeric: tabular-nums;
    transition: background 0.25s ease, color 0.25s ease;
  }
@@ -327,13 +327,13 @@
  <div id="toast-container" role="status" aria-live="polite" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md space-y-2 pointer-events-none"></div>
 
  <header class="sticky top-0 z-40 ks-pro-header text-white">
- <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
- <div class="flex items-center gap-2.5 cursor-pointer min-w-0" data-action="nav-tab" data-tab="market">
- <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 border border-amber-200/60 flex items-center justify-center text-xl shadow-lg shrink-0">🌾</div>
- <div class="min-w-0">
- <h1 class="text-xs sm:text-lg font-extrabold leading-tight tracking-wide flex items-center gap-1.5">
+ <div class="max-w-6xl mx-auto px-2.5 sm:px-3 py-2 flex items-center justify-between gap-1.5 sm:gap-2">
+ <div class="flex items-center gap-2 cursor-pointer min-w-0 flex-1" data-action="nav-tab" data-tab="market">
+ <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 border border-amber-200/60 flex items-center justify-center text-lg sm:text-xl shadow-lg shrink-0">🌾</div>
+ <div class="min-w-0 flex-1">
+ <h1 class="text-[13px] sm:text-lg font-extrabold leading-tight tracking-tight sm:tracking-wide flex items-center gap-1">
  <span class="truncate">KHEDUT SETU</span>
- <span class="shrink-0 text-[9px] sm:text-[10px] font-extrabold ks-pro-badge px-2 py-0.5 rounded-full shadow-sm">⚡ <span class="hidden sm:inline">PRO </span>v9.2</span>
+ <span class="shrink-0 text-[9px] sm:text-[10px] font-extrabold ks-pro-badge px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm"><span class="hidden sm:inline">⚡ PRO </span>v9.3</span>
  </h1>
  <p class="text-[10px] sm:text-[11px] text-teal-100/90 leading-tight truncate" data-i18n="tagline"></p>
  </div>
@@ -348,20 +348,20 @@
  <button type="button" data-action="nav-tab" data-tab="account" data-nav="account" class="nav-desk px-3 py-1.5 rounded-lg hover:bg-white/10 transition" data-i18n="nav_account"></button>
  </nav>
 
- <div class="flex items-center gap-1.5 shrink-0">
- <button type="button" id="header-install-btn" data-action="install-app"
- class="bg-harvest-500 hover:bg-harvest-600 text-white text-[11px] font-bold px-2 py-1.5 rounded-lg shadow-sm flex items-center gap-1 transition">
+ <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+ <button type="button" id="header-install-btn" data-action="install-app" aria-label="Install App" title="Install App"
+ class="bg-harvest-500 hover:bg-harvest-600 text-white text-[11px] font-bold p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg shadow-sm flex items-center gap-1 transition">
  <i data-lucide="download" class="w-3.5 h-3.5"></i>
- <span data-i18n="btn_install"></span>
+ <span class="hidden sm:inline" data-i18n="btn_install"></span>
  </button>
- <button type="button" id="header-share-btn" data-action="share-app" aria-label="Share App"
- class="bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] font-bold px-2 py-1.5 rounded-lg flex items-center gap-1 transition">
+ <button type="button" id="header-share-btn" data-action="share-app" aria-label="Share App" title="Share App"
+ class="bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] font-bold p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg flex items-center gap-1 transition">
  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
  <span class="hidden sm:inline" data-i18n="btn_share"></span>
  </button>
  <button type="button" id="theme-toggle-btn" data-action="toggle-theme" aria-label="Toggle Dark Mode" title="Light / Dark Mode"
- class="bg-white/15 hover:bg-white/25 border border-white/20 text-amber-200 text-xs font-bold w-8 h-8 rounded-xl flex items-center justify-center transition">🌙</button>
- <div class="flex items-center gap-0.5 bg-black/25 p-1 rounded-xl border border-white/15 text-[11px] font-semibold">
+ class="bg-white/15 hover:bg-white/25 border border-white/20 text-amber-200 text-xs font-bold w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center transition">🌙</button>
+ <div class="flex items-center gap-0.5 bg-black/25 p-0.5 sm:p-1 rounded-lg sm:rounded-xl border border-white/15 text-[10px] sm:text-[11px] font-semibold">
  <button type="button" data-action="set-lang" data-lang="gu" id="lang-gu" class="lang-btn px-1.5 py-1 rounded-md transition">ગુ</button>
  <button type="button" data-action="set-lang" data-lang="hi" id="lang-hi" class="lang-btn px-1.5 py-1 rounded-md transition">हिं</button>
  <button type="button" data-action="set-lang" data-lang="en" id="lang-en" class="lang-btn px-1.5 py-1 rounded-md transition">EN</button>
@@ -405,7 +405,7 @@
  <div class="space-y-1.5">
  <div class="inline-flex items-center gap-2 text-[11px] font-bold bg-black/25 border border-amber-300/35 px-3 py-1 rounded-full text-amber-200">
  <span class="ks-live-dot"></span>
- <span>KHEDUT SETU v9.2 PRO</span>
+ <span>KHEDUT SETU v9.3 PRO</span>
  <span class="text-teal-200/80">•</span>
  <span data-i18n="ai_badge_sub"></span>
  </div>
@@ -527,7 +527,7 @@
  </div>
  <div class="flex flex-wrap gap-2">
  <button type="button" data-action="run-ai-price" class="bg-farm-700 hover:bg-farm-800 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow" data-i18n="ai_calc_price_btn"></button>
- <button type="button" data-action="speak-ai-answer" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5"><i data-lucide="volume-2" class="w-4 h-4"></i><span data-i18n="ai_speak_btn"></span></button>
+ <button type="button" data-action="speak-ai-answer" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5"><span data-i18n="ai_speak_btn"></span></button>
  </div>
  <div id="ai-price-output" class="bg-farm-50 border border-farm-200 rounded-2xl p-4 space-y-2 text-sm"></div>
  </div>
@@ -557,7 +557,7 @@
  <textarea id="doc-extra" rows="2" maxlength="300" data-i18n-placeholder="ai_doc_extra_ph" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
  <div class="flex flex-wrap gap-2">
  <button type="button" data-action="run-ai-doctor" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow" data-i18n="ai_doc_btn"></button>
- <button type="button" data-action="speak-ai-answer" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5"><i data-lucide="volume-2" class="w-4 h-4"></i><span data-i18n="ai_speak_btn"></span></button>
+ <button type="button" data-action="speak-ai-answer" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5"><span data-i18n="ai_speak_btn"></span></button>
  </div>
  <div id="ai-doctor-output" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2 text-sm"></div>
  </div>
@@ -604,7 +604,6 @@
  <span data-i18n="ai_multi_run_btn"></span>
  </button>
  <button type="button" data-action="speak-ai-answer" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
- <i data-lucide="volume-2" class="w-4 h-4"></i>
  <span data-i18n="ai_speak_btn"></span>
  </button>
  <button type="button" data-action="clear-ai-multimodal" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3.5 py-2.5 rounded-xl" data-i18n="ai_clear_btn"></button>
@@ -701,6 +700,12 @@
  <button type="button" data-action="weather-use-gps" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold shadow-sm" data-i18n="btn_weather_gps"></button>
  <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-xs font-bold" data-i18n="btn_imd_portal"></a>
  </div>
+ </div>
+ <div class="flex gap-2">
+ <input id="weather-place-input" type="text" maxlength="70" autocomplete="off" data-i18n-placeholder="weather_place_ph"
+ class="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-semibold focus:outline-none" />
+ <button type="button" id="weather-place-btn" data-action="search-weather-place"
+ class="px-4 py-2.5 rounded-xl bg-harvest-500 hover:bg-harvest-600 text-white text-xs font-extrabold shadow shrink-0" data-i18n="btn_weather_search"></button>
  </div>
  <div class="flex flex-col sm:flex-row gap-2">
  <select id="weather-city-select" aria-label="Weather District" class="flex-1 px-3 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-bold focus:outline-none"></select>
@@ -1022,8 +1027,8 @@
  </main>
 
  <button type="button" data-action="open-voice" aria-label="Voice AI"
- class="fixed right-4 bottom-24 md:bottom-6 z-40 px-4 py-3 rounded-full ks-voice-fab text-white border-2 border-white/90 flex items-center gap-1.5 transition">
- <i data-lucide="mic" class="w-5 h-5"></i>
+ class="fixed right-3 bottom-[86px] md:bottom-6 z-40 p-2.5 sm:px-4 sm:py-3 rounded-full ks-voice-fab text-white border-2 border-white/90 opacity-90 hover:opacity-100 flex items-center gap-1.5 transition">
+ <i data-lucide="mic" class="w-4 h-4 sm:w-5 sm:h-5"></i>
  <span class="text-xs font-bold hidden sm:inline" data-i18n="btn_voice_float"></span>
  </button>
 
@@ -1065,7 +1070,7 @@
  <div class="flex items-center gap-3 bg-farm-50 p-3 rounded-2xl border border-farm-200">
  <div class="w-12 h-12 rounded-2xl bg-farm-700 text-white flex items-center justify-center text-2xl font-bold shrink-0">🌾</div>
  <div>
- <div class="font-bold text-slate-900">KHEDUT SETU AI v9.2 PRO</div>
+ <div class="font-bold text-slate-900">KHEDUT SETU AI v9.3 PRO</div>
  <div class="text-xs text-slate-600" data-i18n="install_modal_sub"></div>
  </div>
  </div>
@@ -1346,6 +1351,16 @@
  .slice(0, m);
  }
 
+ function cleanMultilineText(v, m = 2500) {
+ return String(v ?? '')
+ .replace(/\r\n?/g, '\n')
+ .replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u200B-\u200D\uFEFF]/g, '')
+ .replace(/[<>]/g, '')
+ .replace(/\n{3,}/g, '\n\n')
+ .trim()
+ .slice(0, m);
+ }
+
  function sanitizeIndianPhone(r) {
  const d = String(r ?? '').replace(/[^0-9]/g, '');
  if (d.length === 10 && /^[6-9]/.test(d)) return d;
@@ -1594,7 +1609,7 @@
 
  async function shareKhedutSetuApp() {
  const shareUrl = window.location.origin + window.location.pathname;
- const shareTitle = 'KHEDUT SETU AI v9.2 PRO';
+ const shareTitle = 'KHEDUT SETU AI v9.3 PRO';
  const shareText = state.lang === 'en'
  ? `Check out ${shareTitle} — All-India Daily Mandi Rates, Agri Inputs & AI Advisor: ${shareUrl}`
  : state.lang === 'hi'
@@ -1760,7 +1775,7 @@
  lang: CONFIG.ALLOWED_LANGS.includes(savedLang) ? savedLang : 'gu',
  tab: 'market', aiSubtab: 'price',
  mandiCatFilter: 'all', agriInputTypeFilter: 'all',
- mandiUnitMode: 'mann', mandiSource: '', mandiLastSync: '',
+ mandiUnitMode: 'mann', mandiSource: '', mandiLastSync: '', mandiNotice: '',
  schemeCatFilter: 'all', schemeLevelFilter: 'all', centerTypeFilter: 'all',
  weatherDistrict: 'anand', weatherData: null, weatherCustomName: '', weatherIsGps: false, weatherLat: null, weatherLon: null, weatherAutoTried: false, weatherFromCache: false, weatherFetchedTs: 0, weatherNearestDistEn: 'Anand',
  multiFile: null,
@@ -1857,7 +1872,7 @@
  centers_sub: 'નજીકના અધિકૃત કેન્દ્રોનું સરનામું, સંપર્ક નંબર અને Google Maps લોકેશન.',
  btn_maps_nearby: 'Maps પર નજીકના કેન્દ્રો',
  center_search_ph: 'જિલ્લો, તાલુકો, ખાતર, બિયારણ, દવા કે KVK શોધો...',
- btn_add_center_shop: '+ તમારું કેન્દ્ર / દુકાન ઉમેરો', ai_load_live_btn: '🔄 સરકારી લાઇવ પાક લોડ', ai_scope_lbl: '📡 સરકારી મંડી વિસ્તાર', ai_custom_crop_lbl: '🔍 કોઈપણ અન્ય પાક લખો (વૈકલ્પિક)', ai_custom_crop_ph: 'દા.ત. જીરું, ડુંગળી, લસણ, ગાજર, ટામેટા...', ai_live_ready: '📡 સરકારી લાઇવ પાક લોડ થવા તૈયાર...', apmc_ready_msg: '📡 સરકારી લાઇવ મંડી ભાવ તૈયાર', kisan_helpline_btn: '📞 ખેડૂત હેલ્પલાઇન: 1800-180-1551', pmkisan_helpline_btn: '📞 પીએમ-કિસાન: 155261', badge_live_govt: '🟢 લાઇવ સરકારી', badge_pending_admin: '⏳ એડમિન મંજૂરી બાકી', badge_apmc: '✅ મંડી ભાવ', btn_share_card: '💬 શેર કરો', btn_calc_card: '💰 ગણતરી', btn_update_card: '✏️ અપડેટ', btn_apply_online: '✅ ઓનલાઇન અરજી ↗', btn_status_check: '🔍 સ્ટેટસ ચેક ↗', lbl_docs: '📄 જરૂરી દસ્તાવેજો:', btn_directions: '🗺️ રસ્તો જુઓ ↗', btn_mark_sold: '✅ વેચાઈ ગયું', btn_delete: '🗑️ ડિલીટ', btn_approve: 'મંજૂર', btn_reject: 'નામંજૂર', lbl_total: 'કુલ', lbl_rate_count: 'ભાવ', btn_weather_quick: '🌦️ હવામાન & છંટકાવ', btn_tools_quick: '🧮 ખર્ચ•જમીન•ખાતર', tab_weather: '🌦️ હવામાન & છંટકાવ', tab_tools: '🧮 ખર્ચ•જમીન•ખાતર•KCC', weather_heading: '🌦️ લાઇવ ખેતી હવામાન, 7 દિવસની આગાહી અને દવા છંટકાવ સલાહ', weather_sub: 'તમારા જિલ્લાનું તાપમાન, વરસાદની શક્યતા, પવનની ગતિ અને દવા છાંટવાનો યોગ્ય સમય.', btn_weather_gps: '📍 મારું લોકેશન (GPS)', btn_imd_portal: '🏛️ IMD હવામાન ↗', weather_7day_title: '📅 આવતા 7 દિવસની હવામાન આગાહી', pmfby_helpline_btn: '🛡️ પાક વીમો (72 કલાક): 14447', pashu_helpline_btn: '🐄 પશુ હેલ્પલાઇન: 1962', btn_anyror_quick: '📄 7/12 અને 8-અ (AnyROR) ↗', doc_checklist_title: '✅ સરકારી સહાય અરજી તૈયારી ચેકલિસ્ટ (જાતે તપાસો)', doc_checklist_sub: 'ઓનલાઇન અરજી કરતા પહેલાં આ દસ્તાવેજો તૈયાર રાખો — તમારો ડેટા ફોનમાં જ સુરક્ષિત સેવ થાય છે.', profit_calc_title: '🧮 ખેતી ખર્ચ, નફો અને પડતર ભાવ (Break-Even) કેલ્ક્યુલેટર', profit_calc_sub: 'તમારી ખેતીનો કુલ ખર્ચ, 1 મણનો પડતર ભાવ અને ચોખ્ખો નફો જાતે ગણો.', btn_official_msp: '🏛️ સરકારી ટેકાના ભાવ (MSP) ↗', calc_area_lbl: 'જમીન (વીઘા / એકર)', calc_seed_lbl: 'બિયારણ ખર્ચ (₹)', calc_fert_lbl: 'ખાતર + દવા ખર્ચ (₹)', calc_labour_lbl: 'મજૂરી + ટ્રેક્ટર + પાણી (₹)', calc_yield_lbl: 'અંદાજિત ઉત્પાદન (મણ)', calc_rate_lbl: 'વેચાણ ભાવ (₹/મણ)', btn_calc_profit: '✨ નફો અને પડતર ભાવ ગણો', kcc_calc_title: '🏦 કિસાન ક્રેડિટ કાર્ડ (KCC) વ્યાજ અને સરકારી વ્યાજ રાહત કેલ્ક્યુલેટર', kcc_calc_sub: '₹3 લાખ સુધીની લોન સમયસર ભરવાથી 7% ના બદલે માત્ર 4% વ્યાજ (3% સરકારી વ્યાજ સહાય) કેટલી બચત થાય તે જુઓ.', kcc_amt_lbl: 'KCC લોનની રકમ (₹)', kcc_months_lbl: 'મુદત (મહિના)', btn_calc_kcc: '🏦 KCC વ્યાજ અને બચત ગણો', land_conv_title: '📐 જમીન માપણી કન્વર્ટર (વીઘા • એકર • હેક્ટર • ગુંઠા)', land_conv_sub: 'ગુજરાતના 16 ગુંઠા (સૌરાષ્ટ્ર/ઉત્તર ગુજરાત) અને 23.78 ગુંઠા (આણંદ-ખેડા-ચરોતર) બંને વીઘા મુજબ સચોટ ગણતરી.', land_val_lbl: 'જમીનનું માપ', land_unit_lbl: 'એકમ પસંદ કરો', land_vigha_std_lbl: 'વીઘાનો પ્રકાર (વિસ્તાર)', btn_calc_land: '📐 જમીન માપણી ગણો', fert_calc_title: '🌿 પાક-પ્રમાણે ખાતર ડોઝ કેલ્ક્યુલેટર (યુરિયા • DAP/SSP • પોટાશ થેલી)', fert_calc_sub: 'તમારા પાક અને જમીન મુજબ જરૂરી NPK અને 45/50 કિલોની ખાતરની થેલીની અંદાજિત ગણતરી.', fert_crop_lbl: 'પાક પસંદ કરો', fert_area_lbl: 'જમીનનું ક્ષેત્રફળ', fert_unit_lbl: 'જમીનનો એકમ', fert_psrc_lbl: 'ફોસ્ફરસ ખાતર પસંદ કરો', btn_calc_fert: '🌿 ખાતરની થેલી અને ડોઝ ગણો', fert_soil_lbl: 'માટી પોષણ સ્તર (Soil Card)' 
+ btn_add_center_shop: '+ તમારું કેન્દ્ર / દુકાન ઉમેરો', ai_load_live_btn: '🔄 સરકારી લાઇવ પાક લોડ', ai_scope_lbl: '📡 સરકારી મંડી વિસ્તાર', ai_custom_crop_lbl: '🔍 કોઈપણ અન્ય પાક લખો (વૈકલ્પિક)', ai_custom_crop_ph: 'દા.ત. જીરું, ડુંગળી, લસણ, ગાજર, ટામેટા...', ai_live_ready: '📡 સરકારી લાઇવ પાક લોડ થવા તૈયાર...', apmc_ready_msg: '📡 સરકારી લાઇવ મંડી ભાવ તૈયાર', kisan_helpline_btn: '📞 ખેડૂત હેલ્પલાઇન: 1800-180-1551', pmkisan_helpline_btn: '📞 પીએમ-કિસાન: 155261', badge_live_govt: '🟢 લાઇવ સરકારી', badge_pending_admin: '⏳ એડમિન મંજૂરી બાકી', badge_apmc: '✅ મંડી ભાવ', btn_share_card: '💬 શેર કરો', btn_calc_card: '💰 ગણતરી', btn_update_card: '✏️ અપડેટ', btn_apply_online: '✅ ઓનલાઇન અરજી ↗', btn_status_check: '🔍 સ્ટેટસ ચેક ↗', lbl_docs: '📄 જરૂરી દસ્તાવેજો:', btn_directions: '🗺️ રસ્તો જુઓ ↗', btn_mark_sold: '✅ વેચાઈ ગયું', btn_delete: '🗑️ ડિલીટ', btn_approve: 'મંજૂર', btn_reject: 'નામંજૂર', lbl_total: 'કુલ', lbl_rate_count: 'ભાવ', btn_weather_quick: '🌦️ હવામાન & છંટકાવ', btn_tools_quick: '🧮 ખર્ચ•જમીન•ખાતર', tab_weather: '🌦️ હવામાન & છંટકાવ', tab_tools: '🧮 ખર્ચ•જમીન•ખાતર•KCC', weather_heading: '🌦️ લાઇવ ખેતી હવામાન, 7 દિવસની આગાહી અને દવા છંટકાવ સલાહ', weather_sub: 'તમારા જિલ્લાનું તાપમાન, વરસાદની શક્યતા, પવનની ગતિ અને દવા છાંટવાનો યોગ્ય સમય.', btn_weather_gps: '📍 મારું લોકેશન (GPS)', btn_imd_portal: '🏛️ IMD હવામાન ↗', weather_7day_title: '📅 આવતા 7 દિવસની હવામાન આગાહી', pmfby_helpline_btn: '🛡️ પાક વીમો (72 કલાક): 14447', pashu_helpline_btn: '🐄 પશુ હેલ્પલાઇન: 1962', btn_anyror_quick: '📄 7/12 અને 8-અ (AnyROR) ↗', doc_checklist_title: '✅ સરકારી સહાય અરજી તૈયારી ચેકલિસ્ટ (જાતે તપાસો)', doc_checklist_sub: 'ઓનલાઇન અરજી કરતા પહેલાં આ દસ્તાવેજો તૈયાર રાખો — તમારો ડેટા ફોનમાં જ સુરક્ષિત સેવ થાય છે.', profit_calc_title: '🧮 ખેતી ખર્ચ, નફો અને પડતર ભાવ (Break-Even) કેલ્ક્યુલેટર', profit_calc_sub: 'તમારી ખેતીનો કુલ ખર્ચ, 1 મણનો પડતર ભાવ અને ચોખ્ખો નફો જાતે ગણો.', btn_official_msp: '🏛️ સરકારી ટેકાના ભાવ (MSP) ↗', calc_area_lbl: 'જમીન (વીઘા / એકર)', calc_seed_lbl: 'બિયારણ ખર્ચ (₹)', calc_fert_lbl: 'ખાતર + દવા ખર્ચ (₹)', calc_labour_lbl: 'મજૂરી + ટ્રેક્ટર + પાણી (₹)', calc_yield_lbl: 'અંદાજિત ઉત્પાદન (મણ)', calc_rate_lbl: 'વેચાણ ભાવ (₹/મણ)', btn_calc_profit: '✨ નફો અને પડતર ભાવ ગણો', kcc_calc_title: '🏦 કિસાન ક્રેડિટ કાર્ડ (KCC) વ્યાજ અને સરકારી વ્યાજ રાહત કેલ્ક્યુલેટર', kcc_calc_sub: '₹3 લાખ સુધીની લોન સમયસર ભરવાથી 7% ના બદલે માત્ર 4% વ્યાજ (3% સરકારી વ્યાજ સહાય) કેટલી બચત થાય તે જુઓ.', kcc_amt_lbl: 'KCC લોનની રકમ (₹)', kcc_months_lbl: 'મુદત (મહિના)', btn_calc_kcc: '🏦 KCC વ્યાજ અને બચત ગણો', land_conv_title: '📐 જમીન માપણી કન્વર્ટર (વીઘા • એકર • હેક્ટર • ગુંઠા)', land_conv_sub: 'ગુજરાતના 16 ગુંઠા (સૌરાષ્ટ્ર/ઉત્તર ગુજરાત) અને 23.78 ગુંઠા (આણંદ-ખેડા-ચરોતર) બંને વીઘા મુજબ સચોટ ગણતરી.', land_val_lbl: 'જમીનનું માપ', land_unit_lbl: 'એકમ પસંદ કરો', land_vigha_std_lbl: 'વીઘાનો પ્રકાર (વિસ્તાર)', btn_calc_land: '📐 જમીન માપણી ગણો', fert_calc_title: '🌿 પાક-પ્રમાણે ખાતર ડોઝ કેલ્ક્યુલેટર (યુરિયા • DAP/SSP • પોટાશ થેલી)', fert_calc_sub: 'તમારા પાક અને જમીન મુજબ જરૂરી NPK અને 45/50 કિલોની ખાતરની થેલીની અંદાજિત ગણતરી.', fert_crop_lbl: 'પાક પસંદ કરો', fert_area_lbl: 'જમીનનું ક્ષેત્રફળ', fert_unit_lbl: 'જમીનનો એકમ', fert_psrc_lbl: 'ફોસ્ફરસ ખાતર પસંદ કરો', btn_calc_fert: '🌿 ખાતરની થેલી અને ડોઝ ગણો', fert_soil_lbl: 'માટી પોષણ સ્તર (Soil Card)', weather_place_ph: 'ગામ, તાલુકો કે શહેર લખો (દા.ત. ખંભાત, જલુંધ, બોરસદ, ઊંઝા)...', btn_weather_search: '🔍 શોધો' 
 }),
  hi: Object.freeze({
  tagline: 'संपूर्ण भारत दैनिक मंडी भाव • दवा-बीज-यंत्र • AI कृषि',
@@ -1946,7 +1961,7 @@
  centers_sub: 'नज़दीकी आधिकारिक केंद्र का पता, संपर्क नंबर और Google Maps लोकेशन।',
  btn_maps_nearby: 'Maps पर नज़दीकी केंद्र',
  center_search_ph: 'जिला, तालुका, खाद, बीज, दवा या KVK खोजें...',
- btn_add_center_shop: '+ अपना केंद्र / दुकान जोड़ें', ai_load_live_btn: '🔄 सरकारी लाइव फसल लोड', ai_scope_lbl: '📡 सरकारी मंडी क्षेत्र', ai_custom_crop_lbl: '🔍 कोई अन्य फसल लिखें (वैकल्पिक)', ai_custom_crop_ph: 'जैसे: जीरा, प्याज़, लहसुन, गाजर, टमाटर...', ai_live_ready: '📡 सरकारी लाइव फसल लोड होने को तैयार...', apmc_ready_msg: '📡 सरकारी लाइव मंडी भाव तैयार', kisan_helpline_btn: '📞 किसान हेल्पलाइन: 1800-180-1551', pmkisan_helpline_btn: '📞 पीएम-किसान: 155261', badge_live_govt: '🟢 लाइव सरकारी', badge_pending_admin: '⏳ एडमिन स्वीकृति बाकी', badge_apmc: '✅ मंडी भाव', btn_share_card: '💬 शेयर करें', btn_calc_card: '💰 गणना', btn_update_card: '✏️ अपडेट', btn_apply_online: '✅ ऑनलाइन आवेदन ↗', btn_status_check: '🔍 स्थिति जांचें ↗', lbl_docs: '📄 ज़रूरी दस्तावेज़:', btn_directions: '🗺️ रास्ता देखें ↗', btn_mark_sold: '✅ बिक गया', btn_delete: '🗑️ डिलीट', btn_approve: 'स्वीकृत', btn_reject: 'अस्वीकृत', lbl_total: 'कुल', lbl_rate_count: 'भाव', btn_weather_quick: '🌦️ मौसम & छिड़काव', btn_tools_quick: '🧮 खर्च•ज़मीन•खाद', tab_weather: '🌦️ मौसम & छिड़काव', tab_tools: '🧮 खर्च•ज़मीन•खाद•KCC', weather_heading: '🌦️ लाइव कृषि मौसम, 7 दिन का पूर्वानुमान और दवा छिड़काव सलाह', weather_sub: 'आपके जिले का तापमान, बारिश की संभावना, हवा की गति और छिड़काव का सही समय।', btn_weather_gps: '📍 मेरी लोकेशन (GPS)', btn_imd_portal: '🏛️ IMD मौसम ↗', weather_7day_title: '📅 अगले 7 दिनों का मौसम पूर्वानुमान', pmfby_helpline_btn: '🛡️ फसल बीमा (72 घंटे): 14447', pashu_helpline_btn: '🐄 पशु हेल्पलाइन: 1962', btn_anyror_quick: '📄 7/12 व भूलेख (AnyROR) ↗', doc_checklist_title: '✅ सरकारी योजना आवेदन तैयारी चेकलिस्ट (स्वयं जांचें)', doc_checklist_sub: 'ऑनलाइन आवेदन से पहले ये दस्तावेज़ तैयार रखें — यह आपके फ़ोन में सेव रहता है।', profit_calc_title: '🧮 खेती खर्च, मुनाफा और लागत (Break-Even) कैलकुलेटर', profit_calc_sub: 'अपनी खेती की कुल लागत, प्रति मण लागत और शुद्ध मुनाफा स्वयं निकालें।', btn_official_msp: '🏛️ सरकारी MSP पोर्टल ↗', calc_area_lbl: 'जमीन (बीघा / एकड़)', calc_seed_lbl: 'बीज खर्च (₹)', calc_fert_lbl: 'खाद + दवा खर्च (₹)', calc_labour_lbl: 'मजदूरी + ट्रैक्टर + सिंचाई (₹)', calc_yield_lbl: 'अनुमानित उपज (मण)', calc_rate_lbl: 'बिक्री भाव (₹/मण)', btn_calc_profit: '✨ मुनाफा और लागत गणना करें', kcc_calc_title: '🏦 किसान क्रेडिट कार्ड (KCC) ब्याज और सब्सिडी कैलकुलेटर', kcc_calc_sub: '₹3 लाख तक समय पर भुगतान करने पर 7% की जगह 4% प्रभावी ब्याज (3% सरकारी छूट) की बचत जानें।', kcc_amt_lbl: 'KCC लोन राशि (₹)', kcc_months_lbl: 'अवधि (महीने)', btn_calc_kcc: '🏦 KCC ब्याज व बचत जानें', land_conv_title: '📐 ज़मीन माप कन्वर्टर (बीघा • एकड़ • हेक्टेयर • गुंठा)', land_conv_sub: 'गुजरात के 16 गुंठा व 23.78 गुंठा दोनों बीघा मानकों के अनुसार सटीक रूपांतरण।', land_val_lbl: 'ज़मीन का माप', land_unit_lbl: 'इकाई चुनें', land_vigha_std_lbl: 'बीघा मानक (क्षेत्र)', btn_calc_land: '📐 ज़मीन माप बदलें', fert_calc_title: '🌿 फसल-अनुसार खाद डोज़ कैलकुलेटर (यूरिया • DAP/SSP • पोटाश बोरी)', fert_calc_sub: 'आपकी फसल और ज़मीन के अनुसार NPK व 45/50 किग्रा खाद बोरियों की अनुमानित गणना।', fert_crop_lbl: 'फसल चुनें', fert_area_lbl: 'ज़मीन का क्षेत्रफल', fert_unit_lbl: 'ज़मीन की इकाई', fert_psrc_lbl: 'फॉस्फोरस खाद चुनें', btn_calc_fert: '🌿 खाद बोरियां व डोज़ निकालें', fert_soil_lbl: 'मिट्टी पोषण स्तर (Soil Card)' 
+ btn_add_center_shop: '+ अपना केंद्र / दुकान जोड़ें', ai_load_live_btn: '🔄 सरकारी लाइव फसल लोड', ai_scope_lbl: '📡 सरकारी मंडी क्षेत्र', ai_custom_crop_lbl: '🔍 कोई अन्य फसल लिखें (वैकल्पिक)', ai_custom_crop_ph: 'जैसे: जीरा, प्याज़, लहसुन, गाजर, टमाटर...', ai_live_ready: '📡 सरकारी लाइव फसल लोड होने को तैयार...', apmc_ready_msg: '📡 सरकारी लाइव मंडी भाव तैयार', kisan_helpline_btn: '📞 किसान हेल्पलाइन: 1800-180-1551', pmkisan_helpline_btn: '📞 पीएम-किसान: 155261', badge_live_govt: '🟢 लाइव सरकारी', badge_pending_admin: '⏳ एडमिन स्वीकृति बाकी', badge_apmc: '✅ मंडी भाव', btn_share_card: '💬 शेयर करें', btn_calc_card: '💰 गणना', btn_update_card: '✏️ अपडेट', btn_apply_online: '✅ ऑनलाइन आवेदन ↗', btn_status_check: '🔍 स्थिति जांचें ↗', lbl_docs: '📄 ज़रूरी दस्तावेज़:', btn_directions: '🗺️ रास्ता देखें ↗', btn_mark_sold: '✅ बिक गया', btn_delete: '🗑️ डिलीट', btn_approve: 'स्वीकृत', btn_reject: 'अस्वीकृत', lbl_total: 'कुल', lbl_rate_count: 'भाव', btn_weather_quick: '🌦️ मौसम & छिड़काव', btn_tools_quick: '🧮 खर्च•ज़मीन•खाद', tab_weather: '🌦️ मौसम & छिड़काव', tab_tools: '🧮 खर्च•ज़मीन•खाद•KCC', weather_heading: '🌦️ लाइव कृषि मौसम, 7 दिन का पूर्वानुमान और दवा छिड़काव सलाह', weather_sub: 'आपके जिले का तापमान, बारिश की संभावना, हवा की गति और छिड़काव का सही समय।', btn_weather_gps: '📍 मेरी लोकेशन (GPS)', btn_imd_portal: '🏛️ IMD मौसम ↗', weather_7day_title: '📅 अगले 7 दिनों का मौसम पूर्वानुमान', pmfby_helpline_btn: '🛡️ फसल बीमा (72 घंटे): 14447', pashu_helpline_btn: '🐄 पशु हेल्पलाइन: 1962', btn_anyror_quick: '📄 7/12 व भूलेख (AnyROR) ↗', doc_checklist_title: '✅ सरकारी योजना आवेदन तैयारी चेकलिस्ट (स्वयं जांचें)', doc_checklist_sub: 'ऑनलाइन आवेदन से पहले ये दस्तावेज़ तैयार रखें — यह आपके फ़ोन में सेव रहता है।', profit_calc_title: '🧮 खेती खर्च, मुनाफा और लागत (Break-Even) कैलकुलेटर', profit_calc_sub: 'अपनी खेती की कुल लागत, प्रति मण लागत और शुद्ध मुनाफा स्वयं निकालें।', btn_official_msp: '🏛️ सरकारी MSP पोर्टल ↗', calc_area_lbl: 'जमीन (बीघा / एकड़)', calc_seed_lbl: 'बीज खर्च (₹)', calc_fert_lbl: 'खाद + दवा खर्च (₹)', calc_labour_lbl: 'मजदूरी + ट्रैक्टर + सिंचाई (₹)', calc_yield_lbl: 'अनुमानित उपज (मण)', calc_rate_lbl: 'बिक्री भाव (₹/मण)', btn_calc_profit: '✨ मुनाफा और लागत गणना करें', kcc_calc_title: '🏦 किसान क्रेडिट कार्ड (KCC) ब्याज और सब्सिडी कैलकुलेटर', kcc_calc_sub: '₹3 लाख तक समय पर भुगतान करने पर 7% की जगह 4% प्रभावी ब्याज (3% सरकारी छूट) की बचत जानें।', kcc_amt_lbl: 'KCC लोन राशि (₹)', kcc_months_lbl: 'अवधि (महीने)', btn_calc_kcc: '🏦 KCC ब्याज व बचत जानें', land_conv_title: '📐 ज़मीन माप कन्वर्टर (बीघा • एकड़ • हेक्टेयर • गुंठा)', land_conv_sub: 'गुजरात के 16 गुंठा व 23.78 गुंठा दोनों बीघा मानकों के अनुसार सटीक रूपांतरण।', land_val_lbl: 'ज़मीन का माप', land_unit_lbl: 'इकाई चुनें', land_vigha_std_lbl: 'बीघा मानक (क्षेत्र)', btn_calc_land: '📐 ज़मीन माप बदलें', fert_calc_title: '🌿 फसल-अनुसार खाद डोज़ कैलकुलेटर (यूरिया • DAP/SSP • पोटाश बोरी)', fert_calc_sub: 'आपकी फसल और ज़मीन के अनुसार NPK व 45/50 किग्रा खाद बोरियों की अनुमानित गणना।', fert_crop_lbl: 'फसल चुनें', fert_area_lbl: 'ज़मीन का क्षेत्रफल', fert_unit_lbl: 'ज़मीन की इकाई', fert_psrc_lbl: 'फॉस्फोरस खाद चुनें', btn_calc_fert: '🌿 खाद बोरियां व डोज़ निकालें', fert_soil_lbl: 'मिट्टी पोषण स्तर (Soil Card)', weather_place_ph: 'गांव, तहसील या शहर लिखें (जैसे खंभात, आनंद, ऊंझा)...', btn_weather_search: '🔍 खोजें' 
 }),
  en: Object.freeze({
  tagline: 'All-India Daily Mandi Rates • Agri Inputs & Machinery • AI',
@@ -2035,7 +2050,7 @@
  centers_sub: 'Verified center addresses, phone numbers, WhatsApp and live Google Maps search.',
  btn_maps_nearby: 'Find on Google Maps',
  center_search_ph: 'Search district, taluka, fertilizer, seeds, pesticide or KVK...',
- btn_add_center_shop: '+ Add Your Center / Shop', ai_load_live_btn: '🔄 Load Live Govt Crops', ai_scope_lbl: '📡 Govt Mandi Scope', ai_custom_crop_lbl: '🔍 Type Any Other Crop (Optional)', ai_custom_crop_ph: 'e.g. Cumin, Onion, Garlic, Castor, Tomato...', ai_live_ready: '📡 Live Agmarknet crops ready...', apmc_ready_msg: '📡 Live Agmarknet Ready', kisan_helpline_btn: '📞 Kisan Helpline: 1800-180-1551', pmkisan_helpline_btn: '📞 PM-KISAN: 155261', badge_live_govt: '🟢 LIVE Govt', badge_pending_admin: '⏳ Pending Admin', badge_apmc: '✅ APMC', btn_share_card: '💬 Share', btn_calc_card: '💰 Calculate', btn_update_card: '✏️ Update', btn_apply_online: '✅ Apply Online ↗', btn_status_check: '🔍 Status Check ↗', lbl_docs: '📄 Docs:', btn_directions: '🗺️ Directions ↗', btn_mark_sold: '✅ Mark Sold', btn_delete: '🗑️ Delete', btn_approve: 'Approve', btn_reject: 'Reject', lbl_total: 'Total', lbl_rate_count: 'rates', btn_weather_quick: '🌦️ Weather & Spray', btn_tools_quick: '🧮 Farm Tools', tab_weather: '🌦️ Weather & Spray', tab_tools: '🧮 Profit•Land•Fert•KCC', weather_heading: '🌦️ Live Farm Weather, 7-Day Forecast & Spray Window Advisor', weather_sub: 'District temperature, rain probability, wind speed, and smart pesticide spray timing.', btn_weather_gps: '📍 Use My GPS', btn_imd_portal: '🏛️ IMD Mausam ↗', weather_7day_title: '📅 Next 7-Day Farm Weather Forecast', pmfby_helpline_btn: '🛡️ Crop Insurance (72h): 14447', pashu_helpline_btn: '🐄 Livestock Helpline: 1962', btn_anyror_quick: '📄 7/12 & 8-A Land Record ↗', doc_checklist_title: '✅ Farmer Scheme Readiness Checklist (Self-Check)', doc_checklist_sub: 'Keep these documents ready before applying online — saved privately on your device.', profit_calc_title: '🧮 Farm Expense, Net Profit & Break-Even Rate Calculator', profit_calc_sub: 'Calculate total farm cost, break-even rate per 20 kg mann, and net profit yourself.', btn_official_msp: '🏛️ Official Govt MSP ↗', calc_area_lbl: 'Land Area (Bigha/Acre)', calc_seed_lbl: 'Seed Cost (₹)', calc_fert_lbl: 'Fertilizer + Spray (₹)', calc_labour_lbl: 'Labour + Tractor + Water (₹)', calc_yield_lbl: 'Expected Yield (Mann)', calc_rate_lbl: 'Selling Rate (₹/Mann)', btn_calc_profit: '✨ Calculate Profit & Break-Even', kcc_calc_title: '🏦 Kisan Credit Card (KCC) Interest & Subvention Calculator', kcc_calc_sub: 'See your savings with timely repayment (effective 4% vs 7% on short-term crop loans up to ₹3 Lakh).', kcc_amt_lbl: 'KCC Loan Amount (₹)', kcc_months_lbl: 'Duration (Months)', btn_calc_kcc: '🏦 Calculate KCC Interest', land_conv_title: '📐 Land Area Converter (Vigha • Acre • Hectare • Guntha)', land_conv_sub: 'Instant conversion with both 16-Guntha (Saurashtra/North Gujarat) and 23.78-Guntha (Charotar/Central Gujarat) Vigha standards.', land_val_lbl: 'Area Value', land_unit_lbl: 'Input Unit', land_vigha_std_lbl: 'Vigha Standard', btn_calc_land: '📐 Convert Land Area', fert_calc_title: '🌿 Crop-Wise Fertilizer Dose Calculator (Urea • DAP/SSP • MOP Bags)', fert_calc_sub: 'Recommended NPK converted into exact 45 kg Urea & 50 kg DAP/SSP/MOP bags for your land area.', fert_crop_lbl: 'Select Crop', fert_area_lbl: 'Farm Area', fert_unit_lbl: 'Area Unit', fert_psrc_lbl: 'Phosphorus Source', btn_calc_fert: '🌿 Calculate Fertilizer Bags', fert_soil_lbl: 'Soil Fertility (Soil Card)' 
+ btn_add_center_shop: '+ Add Your Center / Shop', ai_load_live_btn: '🔄 Load Live Govt Crops', ai_scope_lbl: '📡 Govt Mandi Scope', ai_custom_crop_lbl: '🔍 Type Any Other Crop (Optional)', ai_custom_crop_ph: 'e.g. Cumin, Onion, Garlic, Castor, Tomato...', ai_live_ready: '📡 Live Agmarknet crops ready...', apmc_ready_msg: '📡 Live Agmarknet Ready', kisan_helpline_btn: '📞 Kisan Helpline: 1800-180-1551', pmkisan_helpline_btn: '📞 PM-KISAN: 155261', badge_live_govt: '🟢 LIVE Govt', badge_pending_admin: '⏳ Pending Admin', badge_apmc: '✅ APMC', btn_share_card: '💬 Share', btn_calc_card: '💰 Calculate', btn_update_card: '✏️ Update', btn_apply_online: '✅ Apply Online ↗', btn_status_check: '🔍 Status Check ↗', lbl_docs: '📄 Docs:', btn_directions: '🗺️ Directions ↗', btn_mark_sold: '✅ Mark Sold', btn_delete: '🗑️ Delete', btn_approve: 'Approve', btn_reject: 'Reject', lbl_total: 'Total', lbl_rate_count: 'rates', btn_weather_quick: '🌦️ Weather & Spray', btn_tools_quick: '🧮 Farm Tools', tab_weather: '🌦️ Weather & Spray', tab_tools: '🧮 Profit•Land•Fert•KCC', weather_heading: '🌦️ Live Farm Weather, 7-Day Forecast & Spray Window Advisor', weather_sub: 'District temperature, rain probability, wind speed, and smart pesticide spray timing.', btn_weather_gps: '📍 Use My GPS', btn_imd_portal: '🏛️ IMD Mausam ↗', weather_7day_title: '📅 Next 7-Day Farm Weather Forecast', pmfby_helpline_btn: '🛡️ Crop Insurance (72h): 14447', pashu_helpline_btn: '🐄 Livestock Helpline: 1962', btn_anyror_quick: '📄 7/12 & 8-A Land Record ↗', doc_checklist_title: '✅ Farmer Scheme Readiness Checklist (Self-Check)', doc_checklist_sub: 'Keep these documents ready before applying online — saved privately on your device.', profit_calc_title: '🧮 Farm Expense, Net Profit & Break-Even Rate Calculator', profit_calc_sub: 'Calculate total farm cost, break-even rate per 20 kg mann, and net profit yourself.', btn_official_msp: '🏛️ Official Govt MSP ↗', calc_area_lbl: 'Land Area (Bigha/Acre)', calc_seed_lbl: 'Seed Cost (₹)', calc_fert_lbl: 'Fertilizer + Spray (₹)', calc_labour_lbl: 'Labour + Tractor + Water (₹)', calc_yield_lbl: 'Expected Yield (Mann)', calc_rate_lbl: 'Selling Rate (₹/Mann)', btn_calc_profit: '✨ Calculate Profit & Break-Even', kcc_calc_title: '🏦 Kisan Credit Card (KCC) Interest & Subvention Calculator', kcc_calc_sub: 'See your savings with timely repayment (effective 4% vs 7% on short-term crop loans up to ₹3 Lakh).', kcc_amt_lbl: 'KCC Loan Amount (₹)', kcc_months_lbl: 'Duration (Months)', btn_calc_kcc: '🏦 Calculate KCC Interest', land_conv_title: '📐 Land Area Converter (Vigha • Acre • Hectare • Guntha)', land_conv_sub: 'Instant conversion with both 16-Guntha (Saurashtra/North Gujarat) and 23.78-Guntha (Charotar/Central Gujarat) Vigha standards.', land_val_lbl: 'Area Value', land_unit_lbl: 'Input Unit', land_vigha_std_lbl: 'Vigha Standard', btn_calc_land: '📐 Convert Land Area', fert_calc_title: '🌿 Crop-Wise Fertilizer Dose Calculator (Urea • DAP/SSP • MOP Bags)', fert_calc_sub: 'Recommended NPK converted into exact 45 kg Urea & 50 kg DAP/SSP/MOP bags for your land area.', fert_crop_lbl: 'Select Crop', fert_area_lbl: 'Farm Area', fert_unit_lbl: 'Area Unit', fert_psrc_lbl: 'Phosphorus Source', btn_calc_fert: '🌿 Calculate Fertilizer Bags', fert_soil_lbl: 'Soil Fertility (Soil Card)', weather_place_ph: 'Type any village, taluka or town (e.g. Khambhat, Jalundh, Borsad)...', btn_weather_search: '🔍 Search' 
 })
  });
 
@@ -3341,8 +3356,8 @@
  renderAgriCenters();
  if (state.weatherData) {
  const wDist = WEATHER_DISTRICTS.find((d) => d.key === state.weatherDistrict) || WEATHER_DISTRICTS[0];
- const wTitle = state.weatherIsGps
- ? (state.lang === 'en' ? 'My Farm GPS Location' : state.lang === 'hi' ? 'मेरा खेत (GPS लोकेशन)' : 'મારું ખેતર (GPS લોકેશન)')
+ const wTitle = state.weatherIsGps && state.weatherCustomName
+ ? state.weatherCustomName
  : (wDist[state.lang] || wDist.gu);
  state.weatherCustomName = wTitle;
  renderWeatherDashboard(state.weatherData, wTitle);
@@ -3493,7 +3508,10 @@
  Object.entries(p).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('hidden', k !== w));
  Object.entries(b).forEach(([k, id]) => {
  const btn = document.getElementById(id);
- if (btn) btn.className = `shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold transition ${k === w ? 'bg-farm-700 text-white' : 'text-slate-600 hover:bg-white'}`;
+ if (btn) {
+ btn.className = `shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold transition ${k === w ? 'bg-farm-700 text-white' : 'text-slate-600 hover:bg-white'}`;
+ if (k === w) { try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch {} }
+ }
  });
  refreshIcons();
  }
@@ -3791,12 +3809,16 @@
  source: cleanText(metaRaw.source || payload.source, 140) || 'Khedut Setu AI Crop Doctor',
  last_updated: metaRaw.last_updated || new Date().toISOString()
  });
- const summaryText = cleanText(payload.summary, 1500);
+ const summaryText = cleanMultilineText(payload.summary, 2000);
+ const diagInfo = (payload.ai_diagnostic && payload.ai_diagnostic !== 'ok' && isStrictAdminReady())
+ ? `<div class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">⚙️ Admin AI Log: ${escapeHtml(cleanText(payload.ai_diagnostic, 120))}</div>`
+ : '';
  lastAiSpokenText = summaryText;
  out.innerHTML = `
- <div class="space-y-1.5">
+ <div class="space-y-2">
  <div class="font-bold text-slate-900 text-sm">🩺 ${escapeHtml(crop)}</div>
- <p class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(summaryText)}</p>
+ <div class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(summaryText)}</div>
+ ${diagInfo}
  </div>
  ${renderAiMetadataBlock(resolvedMeta)}
  `;
@@ -3977,7 +3999,7 @@
 
  const payload = data && typeof data === 'object' ? data : null;
  if (!error && payload && (payload.ok || payload.summary)) {
- const summaryText = cleanText(payload.summary, 2500);
+ const summaryText = cleanMultilineText(payload.summary, 2500);
  const metaRaw = payload.metadata && typeof payload.metadata === 'object' ? payload.metadata : {};
  const resolvedMeta = Object.assign({}, metaRaw, {
  source: cleanText(metaRaw.source || payload.source, 140) || 'Khedut Setu Multimodal AI Engine',
@@ -4255,6 +4277,75 @@
  return { district: best, distanceKm: Math.round(bestKm) };
  }
 
+ async function reverseGeocodePlaceName(lat, lon) {
+ try {
+ const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=${encodeURIComponent(state.lang)}`);
+ if (!r.ok) return null;
+ const d = await r.json();
+ const locName = cleanText(d?.locality || d?.city || '', 60);
+ const adminArea = cleanText(d?.city && d.city !== d.locality ? d.city : (d?.principalSubdivision || ''), 50);
+ const full = [locName, adminArea].filter(Boolean).join(', ');
+ return full ? { full, locality: locName || adminArea } : null;
+ } catch { return null; }
+ }
+
+ async function searchWeatherPlace() {
+ const inp = document.getElementById('weather-place-input');
+ const btn = document.getElementById('weather-place-btn');
+ const rawQ = cleanText(inp?.value, 70);
+ if (!rawQ || rawQ.length < 2) {
+ showToast(state.lang === 'en' ? 'Enter a village, taluka or town name.' : state.lang === 'hi' ? 'कृपया गांव, तहसील या शहर का नाम लिखें।' : 'કૃપા કરીને ગામ, તાલુકો કે શહેરનું નામ લખો.', 'error');
+ return;
+ }
+ if (!navigator.onLine) { showToast(tr('offline_msg'), 'error'); return; }
+ if (btn) btn.disabled = true;
+ try {
+ const tryQueries = [rawQ];
+ const guTrans = {
+ 'ખંભાત': 'Khambhat', 'જલુંધ': 'Jalundh', 'કલમસર': 'Kalamsar', 'બોરસદ': 'Borsad', 'પેટલાદ': 'Petlad',
+ 'આણંદ': 'Anand', 'ઉમરેઠ': 'Umreth', 'તારાપુર': 'Tarapur', 'સોજિત્રા': 'Sojitra', 'આંકલાવ': 'Anklav',
+ 'નડિયાદ': 'Nadiad', 'કપડવંજ': 'Kapadvanj', 'મહુધા': 'Mahudha', 'ઠાસરા': 'Thasra', 'માતર': 'Matar',
+ 'ઊંઝા': 'Unjha', 'ગોંડલ': 'Gondal', 'ડીસા': 'Deesa', 'પાલનપુર': 'Palanpur', 'જંબુસર': 'Jambusar',
+ 'બારડોલી': 'Bardoli', 'મહુવા': 'Mahuva', 'જેતપુર': 'Jetpur', 'ધોરાજી': 'Dhoraji', 'વેરાવળ': 'Veraval',
+ 'બાવળા': 'Bavla', 'ધોળકા': 'Dholka', 'સાણંદ': 'Sanand', 'કડી': 'Kadi', 'વિસનગર': 'Visnagar',
+ 'અંકલેશ્વર': 'Ankleshwar', 'પાદરા': 'Padra', 'કરજણ': 'Karjan', 'ડભોઇ': 'Dabhoi', 'મોડાસા': 'Modasa',
+ 'હિંમતનગર': 'Himmatnagar', 'ગોધરા': 'Godhra', 'વાંકાનેર': 'Wankaner', 'હળવદ': 'Halvad', 'ભુજ': 'Bhuj',
+ 'અંજાર': 'Anjar', 'ધર્મજ': 'Dharmaj', 'રાજકોટ': 'Rajkot', 'સુરત': 'Surat', 'વડોદરા': 'Vadodara',
+ 'અમદાવાદ': 'Ahmedabad', 'ભાવનગર': 'Bhavnagar', 'જૂનાગઢ': 'Junagadh', 'જામનગર': 'Jamnagar', 'અમરેલી': 'Amreli'
+ };
+ if (guTrans[rawQ]) tryQueries.unshift(guTrans[rawQ]);
+ let picked = null;
+ for (const q of tryQueries) {
+ const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
+ if (!r.ok) continue;
+ const j = await r.json().catch(() => null);
+ const list = Array.isArray(j?.results) ? j.results : [];
+ if (list.length) {
+ picked = list.find((x) => x.country_code === 'IN' && /gujarat/i.test(String(x.admin1 || '')))
+ || list.find((x) => x.country_code === 'IN')
+ || list[0];
+ if (picked) break;
+ }
+ }
+ if (!picked || !Number.isFinite(Number(picked.latitude)) || !Number.isFinite(Number(picked.longitude))) {
+ showToast(state.lang === 'en' ? `Place "${rawQ}" not found. Try nearby taluka or town name.` : state.lang === 'hi' ? `"${rawQ}" नहीं मिला। नज़दीकी तहसील या शहर का नाम लिखें।` : `"${rawQ}" સ્થળ મળ્યું નથી — નજીકના તાલુકા કે શહેરનું નામ લખી શોધો.`, 'error');
+ return;
+ }
+ const lat = Number(picked.latitude), lon = Number(picked.longitude);
+ const placeLabel = [cleanText(picked.name, 50), cleanText(picked.admin2 || picked.admin1 || '', 40)].filter(Boolean).join(', ');
+ state.weatherLat = lat;
+ state.weatherLon = lon;
+ state.weatherNearestDistEn = cleanText(picked.admin2 || picked.name, 50) || findNearestWeatherDistrict(lat, lon).district.en.split('(')[0].trim();
+ const wSel = document.getElementById('weather-city-select');
+ if (wSel) wSel.dataset.userEdited = '1';
+ await loadLiveWeather(true, lat, lon, placeLabel);
+ } catch {
+ showToast(state.lang === 'en' ? 'Unable to search place right now.' : state.lang === 'hi' ? 'अभी स्थान नहीं खोजा जा सका।' : 'હાલ સ્થળ શોધી શકાયું નથી.', 'error');
+ } finally {
+ if (btn) btn.disabled = false;
+ }
+ }
+
  function triggerAutoGpsWeather(isManualClick = false) {
  if (!navigator.geolocation) {
  if (isManualClick) showToast(state.lang === 'en' ? 'GPS not supported.' : state.lang === 'hi' ? 'GPS उपलब्ध नहीं है।' : 'ફોનમાં GPS સપોર્ટ ઉપલબ્ધ નથી.', 'error');
@@ -4265,20 +4356,23 @@
  showToast(state.lang === 'en' ? '📍 Detecting your live farm GPS location...' : state.lang === 'hi' ? '📍 आपका लाइव खेत GPS लोकेशन खोज रहे हैं...' : '📍 તમારા ખેતરનું લાઇવ GPS લોકેશન શોધી રહ્યા છીએ...');
  }
  navigator.geolocation.getCurrentPosition(
- (pos) => {
- state.weatherLat = pos.coords.latitude;
- state.weatherLon = pos.coords.longitude;
- const nearest = findNearestWeatherDistrict(pos.coords.latitude, pos.coords.longitude);
+ async (pos) => {
+ const lat = pos.coords.latitude, lon = pos.coords.longitude;
+ state.weatherLat = lat;
+ state.weatherLon = lon;
+ const nearest = findNearestWeatherDistrict(lat, lon);
  const nearName = nearest.district[state.lang] || nearest.district.gu;
  state.weatherNearestDistEn = nearest.district.en.split('(')[0].trim();
- const latTxt = pos.coords.latitude.toFixed(2);
- const lonTxt = pos.coords.longitude.toFixed(2);
- const gpsLbl = state.lang === 'en'
+ const rev = navigator.onLine ? await reverseGeocodePlaceName(lat, lon) : null;
+ const latTxt = lat.toFixed(2), lonTxt = lon.toFixed(2);
+ const gpsLbl = rev?.full
+ ? `GPS • ${rev.full}`
+ : (state.lang === 'en'
  ? `Live GPS • Near ${nearName} (${latTxt}°N, ${lonTxt}°E)`
  : state.lang === 'hi'
  ? `लाइव GPS • ${nearName} के पास (${latTxt}°N, ${lonTxt}°E)`
- : `લાઇવ GPS • ${nearName} નજીક (${latTxt}°N, ${lonTxt}°E)`;
- loadLiveWeather(isManualClick, pos.coords.latitude, pos.coords.longitude, gpsLbl);
+ : `લાઇવ GPS • ${nearName} નજીક (${latTxt}°N, ${lonTxt}°E)`);
+ loadLiveWeather(isManualClick, lat, lon, gpsLbl);
  },
  () => {
  if (isManualClick) {
@@ -4286,7 +4380,7 @@
  }
  loadLiveWeather(false);
  },
- { timeout: 7000, maximumAge: 300000, enableHighAccuracy: false }
+ { timeout: 7000, maximumAge: 300000, enableHighAccuracy: true }
  );
  }
 
@@ -4668,7 +4762,10 @@
  Object.entries(panels).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('hidden', k !== w));
  Object.keys(panels).forEach((k) => {
  const btn = document.getElementById(`subtab-${k}`);
- if (btn) btn.className = `shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold transition ${k === w ? 'bg-farm-700 text-white' : 'text-slate-600 hover:bg-white'}`;
+ if (btn) {
+ btn.className = `shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold transition ${k === w ? 'bg-farm-700 text-white' : 'text-slate-600 hover:bg-white'}`;
+ if (k === w) { try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch {} }
+ }
  });
  if (w === 'weather') { const wSel = document.getElementById('weather-city-select'); if (!state.weatherAutoTried && !(wSel && wSel.dataset.userEdited)) { state.weatherAutoTried = true; triggerAutoGpsWeather(false); } else if (state.weatherIsGps && state.weatherLat !== null && state.weatherLon !== null) { loadLiveWeather(false, state.weatherLat, state.weatherLon, state.weatherCustomName); } else { loadLiveWeather(false); } }
  if (w === 'schemes') { renderChips(); renderDocChecklist(); renderSchemes(); }
@@ -4710,9 +4807,11 @@
  }), 1, 400
  );
  if (reqId !== latestApmcReqId) return;
+ state.mandiNotice = '';
  if (!edgeErr && edgeData && Array.isArray(edgeData.rates) && edgeData.rates.length > 0) {
  mergedRows = edgeData.rates;
  sourceLabel = cleanText(edgeData.source, 120) || 'Govt. Agmarknet Live Feed';
+ state.mandiNotice = cleanText(edgeData.state_notice, 220) || '';
  }
  }
 
@@ -4813,7 +4912,10 @@
  ? `<div class="col-span-full bg-gradient-to-r from-amber-50 to-farm-50 border border-amber-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="font-bold text-slate-900">🏆 ${escapeHtml(state.lang === 'en' ? 'Highest Rate Today' : state.lang === 'hi' ? 'आज का सबसे ऊंचा भाव' : 'આજનો સૌથી ઊંચો ભાવ')}: <span class="text-farm-800">${escapeHtml(localizeAgmarkCrop(bestRow.crop_name_gu || bestRow.crop_name_en || ''))}</span> — ₹${formatSafeInr(Math.round(Number(bestRow.modal_price) * mult))} / ${escapeHtml(unitText)}</div><div class="text-slate-600 font-semibold">📍 ${escapeHtml(localizePlace(bestRow.yard_name || ''))}</div></div>`
  : '';
 
- box.innerHTML = bestBanner + list.map((r) => {
+ const noticeBanner = state.mandiNotice
+ ? `<div class="col-span-full bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl px-4 py-2.5 text-xs font-semibold">ℹ️ ${escapeHtml(state.mandiNotice)}</div>`
+ : '';
+ box.innerHTML = noticeBanner + bestBanner + list.map((r) => {
  const isLiveApi = Boolean(r.is_live_api) || !isValidUUID(r.id);
  const canUpdate = !isLiveApi && state.user && (r.submitted_by === state.user.id || isStrictAdminReady());
  const minVal = Math.round((Number(r.min_price) || 0) * mult);
@@ -4837,7 +4939,7 @@
  <h4 class="font-bold text-slate-900 text-base">${escapeHtml(cropLabel)}</h4>
  ${badge}
  </div>
- <div class="text-xs text-slate-500">📍 ${escapeHtml(locLine)} • ${escapeHtml(r.rate_date)}</div>
+ <div class="text-xs text-slate-500">📍 ${escapeHtml(locLine)} • <span class="whitespace-nowrap">${escapeHtml(r.rate_date)}</span></div>
  </div>
  <span class="text-[10px] font-bold bg-farm-100 text-farm-800 px-2 py-1 rounded-full shrink-0">${escapeHtml(unitText)}</span>
  </div>
@@ -5471,6 +5573,7 @@
  state.weatherAutoTried = true;
  triggerAutoGpsWeather(true);
  }
+ else if (a === 'search-weather-place') { searchWeatherPlace(); }
  else if (a === 'sync-weather-to-mandi') {
  const targetDist = cleanText(state.weatherNearestDistEn || 'Anand', 60);
  const adf = document.getElementById('apmc-district-filter');
@@ -5632,7 +5735,8 @@
  document.getElementById('fc-unit')?.addEventListener('change', runFertilizerCalculator);
  document.getElementById('fc-psrc')?.addEventListener('change', runFertilizerCalculator);
  document.getElementById('fc-soil')?.addEventListener('change', runFertilizerCalculator);
- document.getElementById('weather-city-select')?.addEventListener('change', (ev) => { if (ev?.target) ev.target.dataset.userEdited = '1'; state.weatherLat = null; state.weatherLon = null; state.weatherIsGps = false; loadLiveWeather(false); });
+ document.getElementById('weather-city-select')?.addEventListener('change', (ev) => { if (ev?.target) ev.target.dataset.userEdited = '1'; state.weatherLat = null; state.weatherLon = null; state.weatherIsGps = false; const wi = document.getElementById('weather-place-input'); if (wi) wi.value = ''; loadLiveWeather(false); });
+ document.getElementById('weather-place-input')?.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); searchWeatherPlace(); } });
  document.getElementById('center-search')?.addEventListener('input', renderAgriCenters);
  document.getElementById('ai-multi-file')?.addEventListener('change', (ev) => handleMultimodalFileSelect(ev.target?.files?.[0] || null));
  const debouncedLoadProducts = debounce(loadProducts, 300);
