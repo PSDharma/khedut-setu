@@ -7,8 +7,8 @@
  <meta name="referrer" content="strict-origin-when-cross-origin" />
  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://oqldgdnqypykbddwtwvq.supabase.co; connect-src 'self' https://oqldgdnqypykbddwtwvq.supabase.co wss://oqldgdnqypykbddwtwvq.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net; manifest-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
 
- <title>KHEDUT SETU AI v9.3 PRO — ખેડૂત સેતુ | All-India સ્માર્ટ AI કૃષિ બજાર</title>
- <meta name="description" content="KHEDUT SETU AI v9.3 PRO — All-India દૈનિક મંડી ભાવ, શાકભાજી, ફળ, ફૂલ, કઠોળ, અનાજ, દવા-બિયારણ-યંત્ર, Direct UPI અને AI સલાહકાર." />
+ <title>KHEDUT SETU AI v10.0 PRO — ખેડૂત સેતુ | All-India સ્માર્ટ AI કૃષિ બજાર</title>
+ <meta name="description" content="KHEDUT SETU AI v10.0 PRO — All-India દૈનિક મંડી ભાવ, શાકભાજી, ફળ, ફૂલ, કઠોળ, અનાજ, દવા-બિયારણ-યંત્ર, Direct UPI અને AI સલાહકાર." />
  <meta name="theme-color" content="#0b4f52" id="meta-theme-color" />
  <script>
  try {
@@ -48,8 +48,10 @@
  }
  </script>
 
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- <script src="https://unpkg.com/lucide@latest"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+ <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+ <script src="./ks-data.js"></script>
+ <script src="./ks-db.js"></script>
 
  <style>
  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
@@ -324,6 +326,17 @@
 <body class="text-slate-800 antialiased">
 
  <div id="offline-banner" class="hidden sticky top-0 z-50 bg-red-700 text-white text-xs font-bold px-4 py-2 text-center" data-i18n="offline_msg"></div>
+ <div id="outbox-sync-bar" class="hidden sticky top-0 z-50 bg-amber-600 text-white text-xs font-bold px-4 py-2 flex items-center justify-center gap-3">
+ <span id="outbox-sync-text">⏳ 0 pending offline items</span>
+ <button type="button" data-action="sync-outbox-now" class="px-2.5 py-1 rounded-lg bg-white text-amber-900 font-extrabold text-[11px] shadow-sm">🔄 Sync</button>
+ </div>
+ <div id="sw-update-banner" class="hidden fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-[95] w-[92%] max-w-md bg-farm-900 text-white border border-amber-300/60 rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between gap-3 animate-fade">
+ <div class="text-xs font-bold leading-snug" id="sw-update-text">🚀 નવું KHEDUT SETU અપડેટ તૈયાર છે!</div>
+ <div class="flex items-center gap-1.5 shrink-0">
+ <button type="button" data-action="apply-sw-update" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">🔄 રિલોડ</button>
+ <button type="button" data-action="dismiss-sw-update" aria-label="Dismiss" class="p-1.5 rounded-lg bg-white/15 text-white text-xs">✕</button>
+ </div>
+ </div>
  <div id="toast-container" role="status" aria-live="polite" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md space-y-2 pointer-events-none"></div>
 
  <header class="sticky top-0 z-40 ks-pro-header text-white">
@@ -333,7 +346,7 @@
  <div class="min-w-0 flex-1">
  <h1 class="text-[13px] sm:text-lg font-extrabold leading-tight tracking-tight sm:tracking-wide flex items-center gap-1">
  <span class="truncate">KHEDUT SETU</span>
- <span class="shrink-0 text-[9px] sm:text-[10px] font-extrabold ks-pro-badge px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm"><span class="hidden sm:inline">⚡ PRO </span>v9.3</span>
+ <span class="shrink-0 text-[9px] sm:text-[10px] font-extrabold ks-pro-badge px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm"><span class="hidden sm:inline">⚡ PRO </span>v10.0</span>
  </h1>
  <p class="text-[10px] sm:text-[11px] text-teal-100/90 leading-tight truncate" data-i18n="tagline"></p>
  </div>
@@ -405,7 +418,7 @@
  <div class="space-y-1.5">
  <div class="inline-flex items-center gap-2 text-[11px] font-bold bg-black/25 border border-amber-300/35 px-3 py-1 rounded-full text-amber-200">
  <span class="ks-live-dot"></span>
- <span>KHEDUT SETU v9.3 PRO</span>
+ <span>KHEDUT SETU v10.0 PRO</span>
  <span class="text-teal-200/80">•</span>
  <span data-i18n="ai_badge_sub"></span>
  </div>
@@ -1060,7 +1073,7 @@
  </nav>
 
  <!-- MODALS -->
- <div id="install-guide-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div id="install-guide-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
  <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade overflow-hidden">
  <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
  <h3 class="font-bold text-slate-900 text-base" data-i18n="install_modal_title"></h3>
@@ -1070,7 +1083,7 @@
  <div class="flex items-center gap-3 bg-farm-50 p-3 rounded-2xl border border-farm-200">
  <div class="w-12 h-12 rounded-2xl bg-farm-700 text-white flex items-center justify-center text-2xl font-bold shrink-0">🌾</div>
  <div>
- <div class="font-bold text-slate-900">KHEDUT SETU AI v9.3 PRO</div>
+ <div class="font-bold text-slate-900">KHEDUT SETU AI v10.0 PRO</div>
  <div class="text-xs text-slate-600" data-i18n="install_modal_sub"></div>
  </div>
  </div>
@@ -1086,7 +1099,7 @@
  </div>
  </div>
 
- <div id="product-detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div id="product-detail-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
  <div class="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade">
  <div class="sticky top-0 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between z-10">
  <h3 class="font-bold text-slate-900 text-base" data-i18n="pd_modal_title"></h3>
@@ -1096,7 +1109,7 @@
  </div>
  </div>
 
- <div id="voice-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div id="voice-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
  <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade overflow-hidden">
  <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
  <h3 class="font-bold text-slate-900 text-base" data-i18n="voice_modal_title"></h3>
@@ -1121,7 +1134,7 @@
  </div>
  </div>
 
- <div id="mandi-rate-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div id="mandi-rate-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
  <div class="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade">
  <div class="sticky top-0 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between z-10">
  <h3 class="font-bold text-slate-900 text-base" data-i18n="mr_modal_title"></h3>
@@ -1156,7 +1169,7 @@
  </div>
  </div>
 
- <div id="agri-input-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div id="agri-input-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
  <div class="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade">
  <div class="sticky top-0 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between z-10">
  <h3 class="font-bold text-slate-900 text-base" data-i18n="ain_modal_title"></h3>
@@ -1187,7 +1200,7 @@
  </div>
  </div>
 
- <div id="add-transport-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div id="add-transport-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
  <div class="bg-white w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade">
  <div class="sticky top-0 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between z-10">
  <h3 class="font-bold text-slate-900 text-base" data-i18n="tr_modal_title"></h3>
@@ -1208,7 +1221,7 @@
  </div>
  </div>
 
- <div id="add-product-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div id="add-product-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
  <div class="bg-white w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade">
  <div class="sticky top-0 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between z-10">
  <h3 class="font-bold text-slate-900 text-base" data-i18n="modal_add_product"></h3>
@@ -1239,7 +1252,7 @@
  </div>
  </div>
 
- <div id="add-request-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+ <div id="add-request-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
  <div class="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl shadow-2xl animate-fade">
  <div class="sticky top-0 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between z-10">
  <h3 class="font-bold text-slate-900 text-base" data-i18n="modal_add_req"></h3>
@@ -1258,6 +1271,22 @@
  <div><label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="mobile"></label><input id="nr-phone" type="tel" required maxlength="15" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" /></div>
  <button type="submit" class="w-full bg-farm-700 hover:bg-farm-800 text-white font-bold py-3 rounded-xl shadow transition text-sm" data-i18n="submit_req"></button>
  </form>
+ </div>
+ </div>
+
+ <div id="ks-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="ks-confirm-title" class="hidden fixed inset-0 z-[110] modal-backdrop flex items-center justify-center p-4">
+ <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl animate-fade overflow-hidden border border-slate-200">
+ <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+ <h3 id="ks-confirm-title" class="font-bold text-slate-900 text-sm">⚠️ ખાતરી કરો / Confirm</h3>
+ <button type="button" data-action="ks-confirm-cancel" aria-label="Close" class="p-1 rounded-full bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+ </div>
+ <div class="p-4 space-y-4">
+ <p id="ks-confirm-msg" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+ <div class="flex gap-2 justify-end">
+ <button type="button" data-action="ks-confirm-cancel" id="ks-confirm-no-btn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Cancel</button>
+ <button type="button" data-action="ks-confirm-ok" id="ks-confirm-yes-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-sm">OK</button>
+ </div>
+ </div>
  </div>
  </div>
 
@@ -1282,7 +1311,7 @@
  ALLOWED_MODALS: Object.freeze([
  'install-guide-modal', 'product-detail-modal', 'voice-modal',
  'mandi-rate-modal', 'agri-input-modal', 'add-transport-modal',
- 'add-product-modal', 'add-request-modal'
+ 'add-product-modal', 'add-request-modal', 'ks-confirm-modal'
  ]),
  MAX_UPLOAD_BYTES: 2 * 1024 * 1024 // 2 MB strict cap
  });
@@ -1448,7 +1477,7 @@
  if (w <= 0 || h <= 0 || w > 8000 || h > 8000 || (w * h) > 40000000) {
  throw new Error(state.lang === 'en' ? 'Unsafe or oversized image dimensions blocked.' : state.lang === 'hi' ? 'असुरक्षित या बहुत बड़ी इमेज ब्लॉक की गई।' : 'અસુરક્ષિત અથવા અતિ મોટા માપનો ફોટો બ્લોક કરવામાં આવ્યો છે.');
  }
- const maxDim = 1080;
+ const maxDim = 1024;
  if (w > maxDim || h > maxDim) {
  if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
  else { w = Math.round((w * maxDim) / h); h = maxDim; }
@@ -1458,7 +1487,11 @@
  canvas.height = h;
  const ctx = canvas.getContext('2d');
  ctx.drawImage(img, 0, 0, w, h);
- const cleanBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.84));
+ // P2 Rural 3G Optimization: Prefer WebP (0.78) ~120-220 KB, fallback to JPEG (0.80)
+ let cleanBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.78));
+ if (!cleanBlob || cleanBlob.type !== 'image/webp') {
+ cleanBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.80));
+ }
  if (!cleanBlob) throw new Error('Image sanitization failed');
  return cleanBlob;
  } finally {
@@ -1517,22 +1550,37 @@
 
  (async function initPwaEngine() {
  try {
+ window.__ksPendingSw = null;
+ window.__ksUserApprovedReload = false;
+ function showSwUpdateBanner(worker) {
+ window.__ksPendingSw = worker;
+ const b = document.getElementById('sw-update-banner');
+ const t = document.getElementById('sw-update-text');
+ if (t) {
+ t.textContent = state.lang === 'en'
+ ? '🚀 New KHEDUT SETU v10.0 update ready! Tap Reload when finished.'
+ : state.lang === 'hi'
+ ? '🚀 नया KHEDUT SETU v10.0 अपडेट तैयार है! सुविधा अनुसार रीलोड करें।'
+ : '🚀 નવું KHEDUT SETU v10.0 અપડેટ તૈયાર છે! ફોર્મ પૂરું થાય એટલે રિલોડ કરો.';
+ }
+ if (b) b.classList.remove('hidden');
+ }
  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
  navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
+ if (reg.waiting && navigator.serviceWorker.controller) showSwUpdateBanner(reg.waiting);
  reg.addEventListener('updatefound', () => {
  const nw = reg.installing;
  if (!nw) return;
  nw.addEventListener('statechange', () => {
  if (nw.state === 'installed' && navigator.serviceWorker.controller) {
- showToast(state.lang === 'en' ? '🔄 New update ready — refreshing app...' : state.lang === 'hi' ? '🔄 नया अपडेट तैयार है — पेज रिफ्रेश हो रहा है...' : '🔄 નવું અપડેટ તૈયાર છે — પેજ રિફ્રેશ થઈ રહ્યું છે...');
- nw.postMessage({ type: 'SKIP_WAITING' });
+ showSwUpdateBanner(nw);
  }
  });
  });
  }).catch(() => {});
  let reloaded = false;
  navigator.serviceWorker.addEventListener('controllerchange', () => {
- if (!reloaded) { reloaded = true; window.location.reload(); }
+ if (window.__ksUserApprovedReload && !reloaded) { reloaded = true; window.location.reload(); }
  });
  }
 
@@ -1609,7 +1657,7 @@
 
  async function shareKhedutSetuApp() {
  const shareUrl = window.location.origin + window.location.pathname;
- const shareTitle = 'KHEDUT SETU AI v9.3 PRO';
+ const shareTitle = 'KHEDUT SETU AI v10.0 PRO';
  const shareText = state.lang === 'en'
  ? `Check out ${shareTitle} — All-India Daily Mandi Rates, Agri Inputs & AI Advisor: ${shareUrl}`
  : state.lang === 'hi'
@@ -1666,7 +1714,7 @@
  : state.lang === 'hi'
  ? 'क्या आप वाकई इस रिकॉर्ड को स्थायी रूप से डिलीट करना चाहते हैं?'
  : 'શું તમે ખરેખર આ ડેટા કાયમ માટે ડિલીટ કરવા માંગો છો?';
- if (!window.confirm(confirmMsg)) return;
+ if (!(await ksConfirmDialog(confirmMsg))) return;
 
  let orphanImgPaths = [];
  if (table === 'products') {
@@ -1731,10 +1779,16 @@
  const safe = Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : fallback;
  return safe.toLocaleString('en-IN');
  }
+ // P2: Dual-layer Cache (IndexedDB primary via window.KS_DB + localStorage fast mirror)
+ const idbMemMirror = new Map();
  function saveCache(key, data) {
+ idbMemMirror.set(key, { ts: Date.now(), data });
+ if (window.KS_DB) window.KS_DB.setCache(key, data).catch(() => {});
  try { localStorage.setItem('ks_cache_' + key, JSON.stringify({ ts: Date.now(), data })); } catch {}
  }
  function loadCache(key, maxAgeMs = 86400000) {
+ const mem = idbMemMirror.get(key);
+ if (mem && (maxAgeMs <= 0 || (Date.now() - mem.ts) <= maxAgeMs)) return mem.data;
  try {
  const raw = localStorage.getItem('ks_cache_' + key);
  const parsed = raw ? safeJsonParse(raw) : null;
@@ -1743,17 +1797,99 @@
  localStorage.removeItem('ks_cache_' + key);
  return null;
  }
+ idbMemMirror.set(key, { ts: Number(parsed.ts) || Date.now(), data: parsed.data ?? null });
  return parsed.data ?? null;
  } catch { return null; }
  }
+ async function hydrateIdbCacheKeys() {
+ if (!window.KS_DB) return;
+ for (const k of ['products', 'apmc', 'inputs', 'transport']) {
+ const rec = await window.KS_DB.getCache(k, 86400000).catch(() => null);
+ if (rec && rec.data != null) idbMemMirror.set(k, rec);
+ }
+ }
+
+ // P2: Accessible Custom Confirm Modal (Replaces blocking native window.confirm)
+ let pendingConfirmResolve = null;
+ function ksConfirmDialog(message) {
+ return new Promise((resolve) => {
+ const modal = document.getElementById('ks-confirm-modal');
+ const msgEl = document.getElementById('ks-confirm-msg');
+ const titleEl = document.getElementById('ks-confirm-title');
+ const yesBtn = document.getElementById('ks-confirm-yes-btn');
+ const noBtn = document.getElementById('ks-confirm-no-btn');
+ if (!modal || !msgEl) { resolve(true); return; }
+ pendingConfirmResolve = resolve;
+ msgEl.textContent = String(message || '');
+ if (titleEl) titleEl.textContent = state.lang === 'en' ? '⚠️ Confirm Action' : state.lang === 'hi' ? '⚠️ पुष्टि करें' : '⚠️ ખાતરી કરો';
+ if (yesBtn) yesBtn.textContent = state.lang === 'en' ? 'Yes, Proceed' : state.lang === 'hi' ? 'हाँ, आगे बढ़ें' : 'હા, આગળ વધો';
+ if (noBtn) noBtn.textContent = state.lang === 'en' ? 'Cancel' : state.lang === 'hi' ? 'रद्द करें' : 'રદ કરો';
+ openModal('ks-confirm-modal');
+ setTimeout(() => { try { yesBtn?.focus(); } catch {} }, 40);
+ });
+ }
+ function resolveKsConfirm(val) {
+ const r = pendingConfirmResolve;
+ pendingConfirmResolve = null;
+ closeModal('ks-confirm-modal');
+ if (typeof r === 'function') r(Boolean(val));
+ }
+
+ // P2: Offline Outbox Queue UI & Auto-Sync Engine
+ async function refreshOutboxBadge() {
+ const bar = document.getElementById('outbox-sync-bar');
+ const txt = document.getElementById('outbox-sync-text');
+ if (!bar || !window.KS_DB) return;
+ const items = await window.KS_DB.listOutbox();
+ if (!items.length) { bar.classList.add('hidden'); return; }
+ bar.classList.remove('hidden');
+ if (txt) {
+ txt.textContent = state.lang === 'en'
+ ? `📦 ${items.length} offline submission(s) waiting to sync`
+ : state.lang === 'hi'
+ ? `📦 ${items.length} ऑफ़लाइन एंट्री सिंक होने के लिए बाकी`
+ : `📦 ${items.length} ઑફલાઇન એન્ટ્રી સિંક થવાની બાકી છે`;
+ }
+ }
+
+ async function flushOfflineOutbox(showFeedback = false) {
+ if (!navigator.onLine || !window.KS_DB || !state.user) return;
+ const items = await window.KS_DB.listOutbox();
+ if (!items.length) { await refreshOutboxBadge(); return; }
+ let synced = 0;
+ for (const item of items) {
+ try {
+ const res = await withRetry(() => sb.from(item.table).insert(item.payload).select('id'), 1, 500);
+ if (!res.error) {
+ await window.KS_DB.removeOutbox(item.id);
+ synced++;
+ }
+ } catch {}
+ }
+ await refreshOutboxBadge();
+ if (synced > 0) {
+ showToast(state.lang === 'en' ? `✅ Synced ${synced} offline item(s)!` : state.lang === 'hi' ? `✅ ${synced} ऑफ़लाइन एंट्री सिंक हुईं!` : `✅ ${synced} ઑફલાઇન એન્ટ્રી સફળતાપૂર્વક સિંક થઈ!`);
+ loadApmcRates(); loadBuyerRequests(); loadAgriInputs();
+ } else if (showFeedback) {
+ showToast(state.lang === 'en' ? 'Still unable to sync. Check connection.' : state.lang === 'hi' ? 'सिंक नहीं हो सका, इंटरनेट जांचें।' : 'હાલ સિંક થઈ શક્યું નથી, ઇન્ટરનેટ તપાસો.', 'error');
+ }
+ }
+
+ // P1: True AbortController-backed withRetry (cancels stalled sockets on timeout!)
  async function withRetry(fn, retries = 2, delayMs = 600, timeoutMs = 16000) {
  let lastErr = null;
  for (let i = 0; i <= retries; i++) {
+ const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
  let timer = null;
  try {
  const res = await Promise.race([
- Promise.resolve().then(fn),
- new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Request timeout')), timeoutMs); })
+ Promise.resolve().then(() => fn(controller ? controller.signal : undefined)),
+ new Promise((_, reject) => {
+ timer = setTimeout(() => {
+ try { if (controller) controller.abort(); } catch {}
+ reject(new Error('Request timeout'));
+ }, timeoutMs);
+ })
  ]);
  clearTimeout(timer);
  if (res && res.error && /Failed to fetch|NetworkError|timeout|502|503|504/i.test(String(res.error.message || '')) && i < retries) {
@@ -2079,721 +2215,16 @@
  en: Object.freeze({ all: 'All Centers', kvk: '🏛️ KVK Centers', khatar: '🌿 Fertilizer', biyaran: '🌱 Seeds', dava: '🧪 Pesticides', apmc: '📊 APMC Yard' })
  });
 
- const FARMER_DOC_CHECKLIST = Object.freeze([
- { id: 'land_712', gu: '📄 7/12 અને 8-અ ઉતારો (તાજો)', hi: '📄 7/12 व खतौनी (ताज़ा)', en: '📄 Updated 7/12 & 8-A Land Record' },
- { id: 'bank_dbt', gu: '🏦 બેંક ખાતું DBT / NPCI લિંક', hi: '🏦 बैंक खाता DBT / NPCI लिंक', en: '🏦 Bank Account DBT / NPCI Linked' },
- { id: 'ekyc_done', gu: '📱 મોબાઇલ લિંક અને e-KYC પૂર્ણ', hi: '📱 मोबाइल लिंक व e-KYC पूर्ण', en: '📱 Mobile Linked & e-KYC Completed' },
- { id: 'soil_card', gu: '🌱 સોઇલ હેલ્થ કાર્ડ (માટી રિપોર્ટ)', hi: '🌱 मृदा स्वास्थ्य कार्ड', en: '🌱 Soil Health Card Report' },
- { id: 'kcc_card', gu: '💳 કિસાન ક્રેડિટ કાર્ડ (KCC)', hi: '💳 किसान क्रेडिट कार्ड (KCC)', en: '💳 Kisan Credit Card (KCC)' },
- { id: 'farmer_id', gu: '🆔 ખેડૂત ઓળખ / AgriStack નોંધણી', hi: '🆔 किसान आईडी / AgriStack पंजीकरण', en: '🆔 Digital Farmer ID / Registry' }
- ]);
-
- // Standard ICAR / Gujarat SAU General NPK Baseline (kg per Hectare) — adjust via Soil Health Card
- const FERTILIZER_CROPS = Object.freeze([
- { key: 'cotton', gu: 'કપાસ (Bt Cotton)', hi: 'कपास (Bt Cotton)', en: 'Cotton (Bt)', n: 160, p: 80, k: 40, split_gu: 'પાયામાં: સંપૂર્ણ DAP/SSP + પોટાશ + 25% યુરિયા. બાકી 75% યુરિયા 30, 60 અને 85 દિવસે 3 હપ્તામાં.', split_hi: 'बुवाई पर: पूरा DAP/SSP + पोटाश + 25% यूरिया। शेष 75% यूरिया 30, 60 व 85 दिन पर 3 किस्तों में।', split_en: 'Basal: 100% DAP/SSP + MOP + 25% Urea. Top-dress remaining 75% Urea in 3 splits at 30, 60 & 85 days.' },
- { key: 'paddy', gu: 'ડાંગર (Paddy)', hi: 'धान (Paddy)', en: 'Paddy / Rice', n: 100, p: 50, k: 50, split_gu: 'રોપણી વખતે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા ફૂટ (25 દિવસ) અને ગર્ભ અવસ્થાએ (50 દિવસ).', split_hi: 'रोपाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया कल्ले निकलने (25 दिन) व गभोट (50 दिन) पर।', split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Remaining 50% Urea at tillering (25d) & panicle initiation (50d).' },
- { key: 'wheat', gu: 'ઘઉં (Wheat)', hi: 'गेहूं (Wheat)', en: 'Wheat', n: 120, p: 60, k: 40, split_gu: 'વાવણી સમયે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા પ્રથમ પિયત (21-25 દિવસે).', split_hi: 'बुवाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया पहली सिंचाई (21-25 दिन) पर।', split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Remaining 50% Urea at crown-root irrigation (21–25 days).' },
- { key: 'groundnut', gu: 'મગફળી (Groundnut)', hi: 'मूंगफली (Groundnut)', en: 'Groundnut', n: 25, p: 50, k: 25, split_gu: 'વાવણી સમયે સંપૂર્ણ ખાતર ચાસમાં પાયામાં આપો. ફૂલ અવસ્થાએ જિપ્સમ (250 કિલો/હે.) ફાયદાકારક રહે છે.', split_hi: 'बुवाई के समय पूरा खाद कतार में दें। फूल आने पर जिप्सम (250 किग्रा/हे.) लाभकारी होता है।', split_en: 'Apply 100% basal in furrows at sowing. Gypsum (250 kg/ha) at pegging improves pod filling.' },
- { key: 'castor', gu: 'એરંડા (Castor)', hi: 'अरंडी (Castor)', en: 'Castor', n: 120, p: 50, k: 0, split_gu: 'વાવણી વખતે: 100% DAP/SSP + 50% યુરિયા. બાકી 50% યુરિયા 40 અને 75 દિવસે 2 હપ્તામાં.', split_hi: 'बुवाई पर: 100% DAP/SSP + 50% यूरिया। शेष 50% यूरिया 40 व 75 दिन पर 2 किस्तों में।', split_en: 'Basal: 100% DAP/SSP + 50% Urea. Split remaining 50% Urea at 40 & 75 days after sowing.' },
- { key: 'cumin', gu: 'જીરું (Cumin)', hi: 'जीरा (Cumin)', en: 'Cumin (Jeera)', n: 30, p: 15, k: 0, split_gu: 'વાવણી સમયે: 100% DAP/SSP + 50% યુરિયા. બાકી 50% યુરિયા 30 દિવસે પિયત સાથે.', split_hi: 'बुवाई पर: 100% DAP/SSP + 50% यूरिया। शेष 50% यूरिया 30 दिन पर सिंचाई के साथ।', split_en: 'Basal: 100% DAP/SSP + 50% Urea. Apply remaining 50% Urea at 30 days with irrigation.' },
- { key: 'bajra', gu: 'બાજરી (Bajra)', hi: 'बाजरा (Bajra)', en: 'Bajra (Pearl Millet)', n: 80, p: 40, k: 0, split_gu: 'વાવણી વખતે: 100% DAP/SSP + 50% યુરિયા. બાકી 50% યુરિયા 25–30 દિવસે પૂર્તિ ખાતર તરીકે.', split_hi: 'बुवाई पर: 100% DAP/SSP + 50% यूरिया। शेष 50% यूरिया 25–30 दिन पर।', split_en: 'Basal: 100% DAP/SSP + 50% Urea. Top-dress remaining 50% Urea at 25–30 days.' },
- { key: 'maize', gu: 'મકાઈ (Maize)', hi: 'मक्का (Maize)', en: 'Maize / Corn', n: 120, p: 60, k: 40, split_gu: 'વાવણી વખતે: 100% DAP/SSP + પોટાશ + 33% યુરિયા. બાકી યુરિયા ઘૂંટણ ઊંચાઈએ (30 દિવસ) અને ચમરી સમયે (50 દિવસ).', split_hi: 'बुवाई पर: 100% DAP/SSP + पोटाश + 33% यूरिया। शेष यूरिया 30 व 50 दिन पर 2 बार।', split_en: 'Basal: 100% DAP/SSP + MOP + 33% Urea. Split remaining Urea at knee-high (30d) & tasseling (50d).' },
- { key: 'potato', gu: 'બટાટા (Potato)', hi: 'आलू (Potato)', en: 'Potato', n: 220, p: 110, k: 220, split_gu: 'વાવણી સમયે: 100% DAP/SSP + 100% પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા 30 દિવસે પાળા ચડાવતી વખતે.', split_hi: 'बुवाई पर: 100% DAP/SSP + 100% पोटाश + 50% यूरिया। शेष 50% यूरिया 30 दिन पर मिट्टी चढ़ाते समय।', split_en: 'Basal: 100% DAP/SSP + 100% MOP + 50% Urea. Top-dress remaining 50% Urea at earthing-up (30d).' },
- { key: 'onion', gu: 'ડુંગળી (Onion)', hi: 'प्याज़ (Onion)', en: 'Onion', n: 100, p: 50, k: 50, split_gu: 'રોપણી વખતે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા 30 અને 45 દિવસે 2 હપ્તામાં (સલ્ફર ઉમેરવું ઉત્તમ).', split_hi: 'रोपाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया 30 व 45 दिन पर।', split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Apply remaining 50% Urea at 30 & 45 days after transplanting.' },
- { key: 'tomato', gu: 'ટામેટા (Tomato)', hi: 'टमाटर (Tomato)', en: 'Tomato', n: 120, p: 60, k: 60, split_gu: 'રોપણી વખતે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા 25 અને 45 દિવસે.', split_hi: 'रोपाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया 25 व 45 दिन पर।', split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Split remaining 50% Urea at 25 & 45 days.' },
- { key: 'sugarcane', gu: 'શેરડી (Sugarcane)', hi: 'गन्ना (Sugarcane)', en: 'Sugarcane', n: 250, p: 125, k: 125, split_gu: 'રોપણી વખતે: 100% DAP/SSP + પોટાશ + 15% યુરિયા. બાકી યુરિયા 45, 90 અને 120 દિવસે 3 હપ્તામાં.', split_hi: 'रोपाई पर: 100% DAP/SSP + पोटाश + 15% यूरिया। शेष यूरिया 45, 90 व 120 दिन पर 3 बार।', split_en: 'Basal: 100% DAP/SSP + MOP + 15% Urea. Split remaining Urea at 45, 90 & 120 days.' }
- ]);
-
- const WEATHER_DISTRICTS = Object.freeze([
- { key: 'anand', gu: 'આણંદ', hi: 'आनंद', en: 'Anand', lat: 22.5645, lon: 72.9289 },
- { key: 'ahmedabad', gu: 'અમદાવાદ', hi: 'अहमदाबाद', en: 'Ahmedabad', lat: 23.0225, lon: 72.5714 },
- { key: 'rajkot', gu: 'રાજકોટ', hi: 'राजकोट', en: 'Rajkot', lat: 22.3039, lon: 70.8022 },
- { key: 'surat', gu: 'સુરત', hi: 'सूरत', en: 'Surat', lat: 21.1702, lon: 72.8311 },
- { key: 'vadodara', gu: 'વડોદરા', hi: 'वडोदरा', en: 'Vadodara', lat: 22.3072, lon: 73.1812 },
- { key: 'kheda', gu: 'ખેડા (નડિયાદ)', hi: 'खेड़ा (नडियाद)', en: 'Kheda (Nadiad)', lat: 22.6916, lon: 72.8634 },
- { key: 'mehsana', gu: 'મહેસાણા (ઊંઝા)', hi: 'मेहसाणा (ऊंझा)', en: 'Mehsana (Unjha)', lat: 23.5880, lon: 72.3693 },
- { key: 'gandhinagar', gu: 'ગાંધીનગર', hi: 'गांधीनगर', en: 'Gandhinagar', lat: 23.2156, lon: 72.6369 },
- { key: 'junagadh', gu: 'જૂનાગઢ', hi: 'जूनागढ़', en: 'Junagadh', lat: 21.5222, lon: 70.4579 },
- { key: 'bhavnagar', gu: 'ભાવનગર', hi: 'भावनगर', en: 'Bhavnagar', lat: 21.7645, lon: 72.1519 },
- { key: 'jamnagar', gu: 'જામનગર', hi: 'जामनगर', en: 'Jamnagar', lat: 22.4707, lon: 70.0577 },
- { key: 'amreli', gu: 'અમરેલી', hi: 'अमरेली', en: 'Amreli', lat: 21.6015, lon: 71.2204 },
- { key: 'banaskantha', gu: 'બનાસકાંઠા (પાલનપુર)', hi: 'बनासकांठा (पालनपुर)', en: 'Banaskantha (Palanpur)', lat: 24.1724, lon: 72.4346 },
- { key: 'sabarkantha', gu: 'સાબરકાંઠા (હિંમતનગર)', hi: 'साबरकांठा', en: 'Sabarkantha', lat: 23.5977, lon: 72.9698 },
- { key: 'kachchh', gu: 'કચ્છ (ભુજ)', hi: 'कच्छ (भुज)', en: 'Kachchh (Bhuj)', lat: 23.2420, lon: 69.6669 },
- { key: 'surendranagar', gu: 'સુરેન્દ્રનગર', hi: 'सुरेंद्रनगर', en: 'Surendranagar', lat: 22.7284, lon: 71.6370 },
- { key: 'morbi', gu: 'મોરબી', hi: 'मोरबी', en: 'Morbi', lat: 22.8173, lon: 70.8377 },
- { key: 'bharuch', gu: 'ભરૂચ', hi: 'भरूच', en: 'Bharuch', lat: 21.7051, lon: 72.9959 },
- { key: 'navsari', gu: 'નવસારી', hi: 'नवसारी', en: 'Navsari', lat: 20.9467, lon: 72.9520 },
- { key: 'valsad', gu: 'વલસાડ', hi: 'वलसाड', en: 'Valsad', lat: 20.5992, lon: 72.9342 },
- { key: 'patan', gu: 'પાટણ', hi: 'पाटन', en: 'Patan', lat: 23.8493, lon: 72.1266 },
- { key: 'panchmahal', gu: 'પંચમહાલ (ગોધરા)', hi: 'पंचमहल (गोधरा)', en: 'Panchmahal (Godhra)', lat: 22.7788, lon: 73.6143 },
- { key: 'dahod', gu: 'દાહોદ', hi: 'दाहोद', en: 'Dahod', lat: 22.8396, lon: 74.2531 },
- { key: 'botad', gu: 'બોટાદ', hi: 'बोटाद', en: 'Botad', lat: 22.1714, lon: 71.6636 },
- { key: 'gir_somnath', gu: 'ગીર સોમનાથ (વેરાવળ)', hi: 'गीर सोमनाथ', en: 'Gir Somnath', lat: 20.9159, lon: 70.3629 },
- { key: 'porbandar', gu: 'પોરબંદર', hi: 'पोरबंदर', en: 'Porbandar', lat: 21.6417, lon: 69.6293 },
- { key: 'aravalli', gu: 'અરવલ્લી (મોડાસા)', hi: 'अरावली (मोडासा)', en: 'Aravalli (Modasa)', lat: 23.4643, lon: 73.2988 },
- { key: 'mahisagar', gu: 'મહીસાગર', hi: 'महीसागर', en: 'Mahisagar', lat: 23.1333, lon: 73.6167 },
- { key: 'tapi', gu: 'તાપી (વ્યારા)', hi: 'तापी (व्यारा)', en: 'Tapi (Vyara)', lat: 21.1140, lon: 73.3958 },
- { key: 'narmada', gu: 'નર્મદા (રાજપીપળા)', hi: 'नर्मदा', en: 'Narmada', lat: 21.8690, lon: 73.5040 },
- { key: 'chhota_udepur', gu: 'છોટા ઉદેપુર', hi: 'छोटा उदेपुर', en: 'Chhota Udepur', lat: 22.3050, lon: 74.0124 },
- { key: 'dwarka', gu: 'દેવભૂમિ દ્વારકા', hi: 'देवभूमि द्वारका', en: 'Devbhumi Dwarka', lat: 22.2442, lon: 68.9685 },
- { key: 'dang', gu: 'ડાંગ (આહવા)', hi: 'डांग (आहवा)', en: 'Dang (Ahwa)', lat: 20.7556, lon: 73.6881 },
- { key: 'pune', gu: 'પુણે (મહારાષ્ટ્ર)', hi: 'पुणे (महाराष्ट्र)', en: 'Pune (Maharashtra)', lat: 18.5204, lon: 73.8567 },
- { key: 'indore', gu: 'ઇન્દોર (મધ્ય પ્રદેશ)', hi: 'इंदौर (मध्य प्रदेश)', en: 'Indore (MP)', lat: 22.7196, lon: 75.8577 },
- { key: 'jaipur', gu: 'જયપુર (રાજસ્થાન)', hi: 'जयपुर (राजस्थान)', en: 'Jaipur (Rajasthan)', lat: 26.9124, lon: 75.7873 },
- { key: 'ludhiana', gu: 'લુધિયાણા (પંજાબ)', hi: 'लुधियाना (पंजाब)', en: 'Ludhiana (Punjab)', lat: 30.9010, lon: 75.8573 },
- { key: 'lucknow', gu: 'લખનૌ (ઉત્તર પ્રદેશ)', hi: 'लखनऊ (उत्तर प्रदेश)', en: 'Lucknow (UP)', lat: 26.8467, lon: 80.9462 }
- ]);
-
- const FARMER_SCHEMES = Object.freeze([
- {
- id: 'pm-kisan', cat: 'cash', level: 'central',
- title_gu: 'PM-KISAN સન્માન નિધિ (₹6,000/વર્ષ હપ્તો)',
- title_hi: 'PM-KISAN सम्मान निधि (₹6,000/वर्ष किस्त)',
- title_en: 'PM-KISAN Samman Nidhi (₹6,000/year)',
- benefit_gu: 'દર વર્ષે ₹2,000 ના 3 હપ્તા સીધા બેંક ખાતામાં (DBT). નવી નોંધણી, e-KYC અને હપ્તાનું સ્ટેટસ જાતે ચેક કરો.',
- benefit_hi: 'हर वर्ष ₹2,000 की 3 किस्तें सीधे बैंक खाते में (DBT)। नया पंजीकरण, e-KYC व किस्त स्थिति जांचें।',
- benefit_en: '₹6,000/year in 3 equal installments via DBT. Complete e-KYC, new registration & status check.',
- docs: '7/12 & 8-A, Bank DBT Account, Mobile, ID Proof',
- applyUrl: 'https://pmkisan.gov.in/',
- statusUrl: 'https://pmkisan.gov.in/BeneficiaryStatus_New.aspx'
- },
- {
- id: 'pm-kmy', cat: 'cash', level: 'central',
- title_gu: 'PM-KISAN માનધન પેન્શન યોજના (₹3,000/મહિનો)',
- title_hi: 'PM-KISAN मानधन पेंशन योजना (₹3,000/माह)',
- title_en: 'PM-KISAN Maandhan Pension (₹3,000/month)',
- benefit_gu: '18 થી 40 વર્ષના નાના અને સીમાંત ખેડૂતોને 60 વર્ષ પછી દર મહિને ₹3,000 નું નિશ્ચિત પેન્શન.',
- benefit_hi: '18 से 40 वर्ष के लघु व सीमांत किसानों को 60 वर्ष के बाद ₹3,000 मासिक पेंशन।',
- benefit_en: 'Assured ₹3,000/month pension after age 60 for small & marginal farmers aged 18-40.',
- docs: 'ID Proof, Savings Bank / PM-KISAN Account, Mobile',
- applyUrl: 'https://maandhan.in/',
- statusUrl: 'https://maandhan.in/'
- },
- {
- id: 'ikhedut-gujarat', cat: 'subsidy', level: 'gujarat',
- title_gu: 'આઈ-ખેડૂત પોર્ટલ (iKhedut — ગુજરાતની તમામ ખેતી સહાય)',
- title_hi: 'आई-खेड़ूत पोर्टल (iKhedut — गुजरात कृषि सब्सिडी)',
- title_en: 'iKhedut Portal (All Gujarat Agriculture Subsidies)',
- benefit_gu: 'ટ્રેક્ટર, રોટાવેટર, તાડપત્રી, સ્માર્ટફોન, તારની વાડ, ગોડાઉન, બાગાયત, દેશી ગાય નિભાવ અને પશુપાલન સબસિડી માટે સીધી અરજી.',
- benefit_hi: 'ट्रैक्टर, रोटावेटर, तिरपाल, स्मार्टफोन, बाड़, गोदाम, बागवानी व पशुपालन पर गुजरात सरकार की सब्सिडी।',
- benefit_en: 'Single window for Gujarat subsidies: tractors, machinery, tarpaulin, fencing, godown, horticulture & dairy.',
- docs: '7/12 & 8-A, Bank Passbook, Ration Card, Mobile',
- applyUrl: 'https://ikhedut.gujarat.gov.in/',
- statusUrl: 'https://ikhedut.gujarat.gov.in/'
- },
- {
- id: 'anyror-712', cat: 'land', level: 'gujarat',
- title_gu: 'AnyROR ગુજરાત — 7/12, 8-અ અને 6-નંબર હક્ક પત્રક',
- title_hi: 'AnyROR गुजरात — ऑनलाइन 7/12, 8-अ भूलेख उतारा',
- title_en: 'AnyROR Gujarat — Online 7/12 & 8-A Land Records',
- benefit_gu: 'જમીનનો 7/12, 8-અ, હક્ક પત્રક (VF-6) અને નોંધની વિગતો ઘરે બેઠા મોબાઇલમાં જાતે જુઓ.',
- benefit_hi: 'अपनी जमीन का 7/12, 8-अ और हक पत्रक ऑनलाइन मोबाइल पर स्वयं देखें।',
- benefit_en: 'View your village 7/12, 8-A and VF-6 land mutation records directly online.',
- docs: 'District, Taluka, Village & Survey/Khata Number',
- applyUrl: 'https://anyror.gujarat.gov.in/',
- statusUrl: 'https://anyror.gujarat.gov.in/'
- },
- {
- id: 'pmfby', cat: 'insurance', level: 'central',
- title_gu: 'પ્રધાનમંત્રી ફસલ બીમા યોજના (PMFBY — પાક વીમો)',
- title_hi: 'प्रधानमंत्री फसल बीमा योजना (PMFBY)',
- title_en: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)',
- benefit_gu: 'અતિવૃષ્ટિ, દુષ્કાળ કે કુદરતી આફતમાં પાક નુકસાન સામે વીમો (ખરીફ 2%, રવિ 1.5%). નુકસાનના 72 કલાકમાં 14447 પર જાણ કરો.',
- benefit_hi: 'प्राकृतिक आपदा में फसल नुकसान बीमा कवर (खरीफ 2%, रबी 1.5%)। नुकसान के 72 घंटे में 14447 पर सूचना दें।',
- benefit_en: 'Crop insurance cover (2% Kharif, 1.5% Rabi). Report localized crop loss within 72 hours on 14447.',
- docs: 'Land 7/12, Sowing Proof, Bank Account, ID Proof',
- applyUrl: 'https://pmfby.gov.in/',
- statusUrl: 'https://pmfby.gov.in/'
- },
- {
- id: 'kcc-loan', cat: 'insurance', level: 'central',
- title_gu: 'કિસાન ક્રેડિટ કાર્ડ (KCC — ઓછા વ્યાજે પાક અને પશુપાલન લોન)',
- title_hi: 'किसान क्रेडिट कार्ड (KCC — कम ब्याज फसल व पशुपालन ऋण)',
- title_en: 'Kisan Credit Card (KCC — Crop & Livestock Credit)',
- benefit_gu: 'ખેતી, ખાતર-બિયારણ અને પશુપાલન માટે ₹3 લાખ સુધી સમયસર ભરપાઈ પર માત્ર 4% અસરકારક વ્યાજ દરે ધિરાણ.',
- benefit_hi: 'खेती व पशुपालन के लिए ₹3 लाख तक समय पर भुगतान पर 4% प्रभावी ब्याज दर पर ऋण।',
- benefit_en: 'Short-term credit for farming & animal husbandry at effective 4% interest on timely repayment.',
- docs: 'Land 7/12 & 8-A, PAN/ID, Bank Account, Passport Photo',
- applyUrl: 'https://www.myscheme.gov.in/schemes/kcc',
- statusUrl: 'https://www.myscheme.gov.in/schemes/kcc'
- },
- {
- id: 'pm-kusum', cat: 'subsidy', level: 'central',
- title_gu: 'PM-KUSUM સોલાર પંપ સહાય યોજના',
- title_hi: 'PM-KUSUM सोलर पंप सब्सिडी योजना',
- title_en: 'PM-KUSUM Solar Water Pump Subsidy',
- benefit_gu: 'ખેતરમાં સોલાર વોટર પંપ લગાવવા માટે મોટી સરકારી સબસિડી — દિવસે મફત સિંચાઈ અને વીજળી બિલમાંથી મુક્તિ.',
- benefit_hi: 'खेत में सोलर वॉटर पंप पर बड़ी सब्सिडी — दिन में सिंचाई और बिजली बिल से राहत।',
- benefit_en: 'Major government subsidy for standalone & grid-connected solar agricultural water pumps.',
- docs: 'Land Record, Borewell Details, Bank Account, ID Proof',
- applyUrl: 'https://pmkusum.mnre.gov.in/',
- statusUrl: 'https://pmkusum.mnre.gov.in/'
- },
- {
- id: 'ggrc-drip', cat: 'subsidy', level: 'gujarat',
- title_gu: 'ટપક અને ફુવારા સિંચાઈ સહાય (PMKSY — GGRC ગુજરાત)',
- title_hi: 'ड्रिप व स्प्रिंकलर सिंचाई सब्सिडी (PMKSY — GGRC)',
- title_en: 'Micro-Irrigation Drip/Sprinkler Subsidy (PMKSY / GGRC)',
- benefit_gu: 'પાણીની 50% બચત અને વધારે ઉત્પાદન માટે ટપક (Drip) તથા ફુવારા સિંચાઈ પર સરકારી સબસિડી.',
- benefit_hi: 'पानी की बचत और अधिक उपज के लिए ड्रिप व स्प्रिंकलर सिंचाई पर सब्सिडी।',
- benefit_en: 'Per Drop More Crop subsidy on drip and sprinkler micro-irrigation systems.',
- docs: '7/12 & 8-A, Water Source Proof, Bank Passbook',
- applyUrl: 'https://ggrc.co.in/',
- statusUrl: 'https://pmksy.gov.in/'
- },
- {
- id: 'smam-machinery', cat: 'subsidy', level: 'central',
- title_gu: 'કૃષિ યાંત્રિકીકરણ સહાય (SMAM — ટ્રેક્ટર, રોટાવેટર, CHC)',
- title_hi: 'कृषि यंत्रीकरण सब्सिडी (SMAM — कृषि यंत्र व CHC)',
- title_en: 'Farm Mechanization Subsidy (SMAM & Custom Hiring)',
- benefit_gu: 'પાવર ટીલર, થ્રેશર, સીડ ડ્રિલ, ડ્રોન અને કસ્ટમ હાયરિંગ સેન્ટર માટે કેન્દ્ર સરકારની સબસિડી.',
- benefit_hi: 'पावर टिलर, थ्रेशर, सीड ड्रिल, ड्रोन व कस्टम हायरिंग सेंटर पर केंद्रीय सब्सिडी।',
- benefit_en: 'Central assistance for modern farm equipment, sprayers, threshers & Custom Hiring Centers.',
- docs: 'Land Record, Bank Details, Quotation, ID Proof',
- applyUrl: 'https://agrimachinery.nic.in/',
- statusUrl: 'https://agrimachinery.nic.in/'
- },
- {
- id: 'aif-infra', cat: 'subsidy', level: 'central',
- title_gu: 'એગ્રીકલ્ચર ઇન્ફ્રાસ્ટ્રક્ચર ફંડ (AIF — ગોડાઉન, કોલ્ડ સ્ટોરેજ)',
- title_hi: 'कृषि अवसंरचना कोष (AIF — गोदाम, कोल्ड स्टोरेज)',
- title_en: 'Agriculture Infrastructure Fund (AIF — Cold Storage/Warehouse)',
- benefit_gu: 'ખેતર પર ગોડાઉન, કોલ્ડ સ્ટોરેજ, ગ્રેડિંગ કે પ્રોસેસિંગ યુનિટ માટે 3% વ્યાજ સહાય અને ક્રેડિટ ગેરંટી.',
- benefit_hi: 'गोदाम, कोल्ड स्टोरेज, ग्रेडिंग व प्रोसेसिंग यूनिट के लिए 3% ब्याज छूट व लोन सहायता।',
- benefit_en: '3% interest subvention & credit guarantee for warehouses, cold storages & grading units.',
- docs: 'Project Report (DPR), Land Papers, Bank KYC',
- applyUrl: 'https://agriinfra.dac.gov.in/',
- statusUrl: 'https://agriinfra.dac.gov.in/'
- },
- {
- id: 'soil-health-card', cat: 'land', level: 'central',
- title_gu: 'સોઇલ હેલ્થ કાર્ડ (મફત માટી ચકાસણી & ખાતર ભલામણ)',
- title_hi: 'मृदा स्वास्थ्य कार्ड (निःशुल्क मिट्टी जांच व खाद सलाह)',
- title_en: 'Soil Health Card (Free Soil Testing & Fertilizer Guide)',
- benefit_gu: 'ખેતરની માટીના પોષક તત્વોની તપાસ કરી કયું ખાતર કેટલું નાખવું તેની વૈજ્ઞાનિક ભલામણ — ખર્ચ ઘટાડો, ઉત્પાદન વધારો.',
- benefit_hi: 'मिट्टी के पोषक तत्वों की जांच कर सही खाद मात्रा की वैज्ञानिक सलाह।',
- benefit_en: 'Scientific soil nutrient testing and balanced crop-wise fertilizer dosage card.',
- docs: 'Mobile Number, Farm Survey No., Soil Sample',
- applyUrl: 'https://soilhealth.dac.gov.in/',
- statusUrl: 'https://soilhealth.dac.gov.in/'
- },
- {
- id: 'enam-portal', cat: 'land', level: 'central',
- title_gu: 'e-NAM રાષ્ટ્રીય કૃષિ બજાર (ઓનલાઇન મંડી હરાજી)',
- title_hi: 'e-NAM राष्ट्रीय कृषि बाज़ार (ऑनलाइन मंडी नीलामी)',
- title_en: 'e-NAM National Agriculture Market',
- benefit_gu: 'દેશભરની મંડીઓના લાઇવ ભાવ અને પારદર્શક ઓનલાઇન હરાજી દ્વારા સીધું વેચાણ અને બેંકમાં પેમેન્ટ.',
- benefit_hi: 'देशभर की मंडियों के लाइव भाव और पारदर्शी ऑनलाइन नीलामी से सीधी बिक्री।',
- benefit_en: 'Pan-India electronic APMC portal for transparent price discovery and online settlement.',
- docs: 'Bank Passbook, Mobile Number, ID Proof',
- applyUrl: 'https://www.enam.gov.in/',
- statusUrl: 'https://www.enam.gov.in/web/dashboard/trade-data'
- },
- {
- id: 'esamridhi-msp', cat: 'land', level: 'central',
- title_gu: 'e-Samridhi (NAFED — ટેકાના ભાવે કઠોળ/તેલીબિયાં નોંધણી)',
- title_hi: 'e-Samridhi (NAFED — MSP पर दलहन/तिलहन खरीद पंजीकरण)',
- title_en: 'e-Samridhi (NAFED MSP Procurement Registration)',
- benefit_gu: 'તુવેર, મગ, અડદ, ચણા, મગફળી, સોયાબીન વગેરે સરકારી ટેકાના ભાવે વેચવા ઓનલાઇન નોંધણી.',
- benefit_hi: 'तुअर, मूंग, उड़द, चना, मूंगफली व सोयाबीन की सरकारी MSP खरीद के लिए ऑनलाइन पंजीकरण।',
- benefit_en: 'Online farmer registration for direct MSP procurement of pulses & oilseeds by NAFED.',
- docs: 'Land 7/12, Bank Account, Mobile Number',
- applyUrl: 'https://esamridhi.in/',
- statusUrl: 'https://esamridhi.in/'
- },
- {
- id: 'natural-farming', cat: 'land', level: 'central',
- title_gu: 'પ્રાકૃતિક ખેતી & દેશી ગાય નિભાવ સહાય (PKVY / NMNF)',
- title_hi: 'प्राकृतिक खेती व जैविक कृषि सहायता (PKVY / NMNF)',
- title_en: 'National Mission on Natural Farming & Organic (PKVY)',
- benefit_gu: 'ઝેરમુક્ત પ્રાકૃતિક ખેતીની તાલીમ, જીવામૃત-ઘનામૃત માર્ગદર્શન અને ગુજરાતમાં દેશી ગાય નિભાવ ખર્ચ સહાય (iKhedut).',
- benefit_hi: 'प्राकृतिक व जैविक खेती प्रशिक्षण, क्लस्टर सहायता और देसी गाय आधारित खेती लाभ।',
- benefit_en: 'Support & training for chemical-free natural/organic farming and Gujarat desi cow maintenance aid.',
- docs: '7/12 Record, Bank Account, Livestock Tag (for Gujarat aid)',
- applyUrl: 'https://naturalfarming.dac.gov.in/',
- statusUrl: 'https://ikhedut.gujarat.gov.in/'
- },
- {
- id: 'nlm-livestock', cat: 'livestock', level: 'central',
- title_gu: 'રાષ્ટ્રીય પશુધન મિશન (NLM — ડેરી, બકરા, મરઘાં & ઘાસચારો)',
- title_hi: 'राष्ट्रीय पशुधन मिशन (NLM — डेयरी, बकरी, मुर्गी व चारा)',
- title_en: 'National Livestock Mission (NLM — Dairy, Goat, Poultry)',
- benefit_gu: 'બકરા-ઘેટાં પાલન, મરઘાં ઉછેર અને ઘાસચારા પ્રોસેસિંગ યુનિટ માટે કેન્દ્ર સરકારની 50% સુધી મૂડી સબસિડી.',
- benefit_hi: 'बकरी-भेड़, मुर्गी पालन व चारा उद्यम के लिए केंद्र सरकार की 50% तक पूंजी सब्सिडी।',
- benefit_en: 'Up to 50% capital subsidy for goat, sheep, poultry & fodder entrepreneurship.',
- docs: 'Project Proposal, Land/Lease Proof, Bank Account',
- applyUrl: 'https://nlm.udyamimitra.in/',
- statusUrl: 'https://nlm.udyamimitra.in/'
- },
- {
- id: 'pmmsy-fisheries', cat: 'livestock', level: 'central',
- title_gu: 'પ્રધાનમંત્રી મત્સ્ય સંપદા યોજના (PMMSY — મત્સ્યપાલન સહાય)',
- title_hi: 'प्रधानमंत्री मत्स्य संपदा योजना (PMMSY)',
- title_en: 'PM Matsya Sampada Yojana (PMMSY — Fisheries)',
- benefit_gu: 'ખેત-તલાવડીમાં મત્સ્ય ઉછેર, બાયોફ્લોક, કોલ્ડ બોક્સ અને મત્સ્ય વ્યવસાય પર 40% થી 60% સુધી સરકારી સહાય.',
- benefit_hi: 'मछली पालन तालाब, बायोफ्लॉक व मत्स्य व्यवसाय पर 40% से 60% तक सरकारी सब्सिडी।',
- benefit_en: '40% to 60% government subsidy for aquaculture ponds, biofloc & fisheries infrastructure.',
- docs: 'Land/Pond Details, Bank Account, ID Proof',
- applyUrl: 'https://pmmsy.dof.gov.in/',
- statusUrl: 'https://pmmsy.dof.gov.in/'
- },
- {
- id: 'myscheme-portal', cat: 'cash', level: 'central',
- title_gu: 'myScheme ભારત સરકાર — તમારી પાત્રતા મુજબ બધી યોજના શોધો',
- title_hi: 'myScheme भारत सरकार — अपनी पात्रता के अनुसार योजनाएं खोजें',
- title_en: 'myScheme Govt of India — Official Scheme Eligibility Finder',
- benefit_gu: 'તમારી ઉંમર, રાજ્ય અને જમીન મુજબ ભારત સરકારની કઈ-કઈ યોજનાઓ તમને લાગુ પડે છે તે 2 મિનિટમાં જાતે ચેક કરો.',
- benefit_hi: 'अपनी उम्र, राज्य और पात्रता के अनुसार केंद्र व राज्य की सभी योजनाएं एक जगह जांचें।',
- benefit_en: 'Official Government of India platform to discover every central & state scheme you qualify for.',
- docs: 'Basic Profile Details (No document upload needed to check)',
- applyUrl: 'https://www.myscheme.gov.in/',
- statusUrl: 'https://www.myscheme.gov.in/'
- },
- {
- id: 'digilocker-docs', cat: 'land', level: 'central',
- title_gu: 'DigiLocker — ખેડૂતના બધા સરકારી દસ્તાવેજ મોબાઇલમાં સુરક્ષિત રાખો',
- title_hi: 'DigiLocker — सभी सरकारी दस्तावेज़ मोबाइल में सुरक्षित रखें',
- title_en: 'DigiLocker — Digital Government Document Wallet',
- benefit_gu: 'બધા અસલ સરકારી દસ્તાવેજ મોબાઇલમાં ડિજિટલ સ્વરૂપે માન્ય અને સુરક્ષિત રાખો — કોઈપણ યોજનાની અરજીમાં તરત ઉપયોગી.',
- benefit_hi: 'सभी आधिकारिक दस्तावेज़ मोबाइल में डिजिटल और मान्य रूप में सुरक्षित रखें।',
- benefit_en: 'Store legally valid digital government certificates safely on your phone for instant applications.',
- docs: 'Mobile Number',
- applyUrl: 'https://www.digilocker.gov.in/',
- statusUrl: 'https://www.digilocker.gov.in/'
+ const {
+ FARMER_DOC_CHECKLIST, FERTILIZER_CROPS, WEATHER_DISTRICTS, FARMER_SCHEMES,
+ VERIFIED_AGRI_CENTERS, AI_CROPS, STATE_LABELS, GOV_CROP_DICT, VARIETY_DICT,
+ PLACE_DICT, GU_CUSTOM_TO_EN, GUJ_LOCAL_TOWNS, MSP_REF_MANN
+ } = window.KS_DATA || {};
+ function lookupLocalMspMann(cropName) {
+ const s = String(cropName || '');
+ for (const [re, val] of (MSP_REF_MANN || [])) if (re.test(s)) return val;
+ return null;
  }
- ]);
-
- const VERIFIED_AGRI_CENTERS = Object.freeze([
- {
- id: 'kvk-anand', type: 'kvk',
- name_gu: 'કૃષિ વિજ્ઞાન કેન્દ્ર (KVK), આણંદ (આણંદ કૃષિ યુનિવર્સિટી)',
- name_hi: 'कृषि विज्ञान केंद्र (KVK), आनंद',
- name_en: 'Krishi Vigyan Kendra (KVK), Anand (AAU)',
- address_gu: 'આણંદ કૃષિ યુનિવર્સિટી કેમ્પસ, આણંદ, ગુજરાત 388110',
- address_hi: 'आनंद कृषि विश्वविद्यालय परिसर, आनंद, गुजरात 388110',
- address_en: 'Anand Agricultural University Campus, Anand, Gujarat 388110',
- district: 'Anand', phone: '18001801551',
- services_gu: 'માટી ચકાસણી, પાક રોગ નિદાન, બિયારણ માર્ગદર્શન',
- services_hi: 'मिट्टी जांच, फसल रोग निदान, बीज मार्गदर्शन',
- services_en: 'Soil testing, crop disease diagnosis, seed guidance'
- },
- {
- id: 'gsfc-anand', type: 'khatar',
- name_gu: 'GSFC એગ્રો અને ખાતર ડેપો — આણંદ / બોરસદ રોડ',
- name_hi: 'GSFC एग्रो व खाद डिपो — आनंद / बोरसद रोड',
- name_en: 'GSFC Agro & Fertilizer Depot — Anand / Borsad Road',
- address_gu: 'એપીએમસી માર્કેટ યાર્ડ રોડ, આણંદ, ગુજરાત',
- address_hi: 'एपीएमसी मार्केट यार्ड रोड, आनंद, गुजरात',
- address_en: 'APMC Market Yard Road, Anand, Gujarat',
- district: 'Anand', phone: '18002332025',
- services_gu: 'યુરિયા, DAP, NPK, સલ્ફર, બાયો-ખાતર',
- services_hi: 'यूरिया, DAP, NPK, सल्फर, बायो-खाद',
- services_en: 'Urea, DAP, NPK, Sulphur, Bio-fertilizer'
- },
- {
- id: 'iffco-guj', type: 'khatar',
- name_gu: 'IFFCO ઈ-બજાર / કિસાન સેવા કેન્દ્ર (ગુજરાત)',
- name_hi: 'IFFCO ई-बाज़ार / किसान सेवा केंद्र (गुजरात)',
- name_en: 'IFFCO eBazar / Kisan Seva Kendra (Gujarat)',
- address_gu: 'જિલ્લા સહકારી સંઘ / તાલુકા સેવા સહકારી મંડળી',
- address_hi: 'जिला सहकारी संघ / तालुका सेवा सहकारी मंडली',
- address_en: 'District Cooperative Sangh / Taluka Seva Sahakari Mandali',
- district: 'Gujarat', phone: '18001031967',
- services_gu: 'નેનો યુરિયા, નેનો DAP, સાગરિકા, ખાતર અને બિયારણ',
- services_hi: 'नैनो यूरिया, नैनो DAP, सागरिका, खाद व बीज',
- services_en: 'Nano Urea, Nano DAP, Sagarika, fertilizers & seeds'
- },
- {
- id: 'kvk-rajkot', type: 'kvk',
- name_gu: 'કૃષિ વિજ્ઞાન કેન્દ્ર (KVK), તરઘડિયા — રાજકોટ',
- name_hi: 'कृषि विज्ञान केंद्र (KVK), तरघड़िया — राजकोट',
- name_en: 'Krishi Vigyan Kendra (KVK), Targhadia — Rajkot',
- address_gu: 'તરઘડિયા, રાજકોટ-મોરબી હાઇવે, રાજકોટ, ગુજરાત',
- address_hi: 'तरघड़िया, राजकोट-मोरबी हाईवे, राजकोट, गुजरात',
- address_en: 'Targhadia, Rajkot-Morbi Highway, Rajkot, Gujarat',
- district: 'Rajkot', phone: '18001801551',
- services_gu: 'કપાસ-મગફળી નિદાન, બિયારણ, તાલીમ કેન્દ્ર',
- services_hi: 'कपास-मूंगफली निदान, बीज, प्रशिक्षण केंद्र',
- services_en: 'Cotton-groundnut diagnosis, seeds, training center'
- },
- {
- id: 'kvk-ahmedabad', type: 'kvk',
- name_gu: 'કૃષિ વિજ્ઞાન કેન્દ્ર (KVK), અરણેજ — અમદાવાદ',
- name_hi: 'कृषि विज्ञान केंद्र (KVK), अरनेज — अहमदाबाद',
- name_en: 'Krishi Vigyan Kendra (KVK), Arnej — Ahmedabad',
- address_gu: 'અરણેજ, તાલુકો ધોળકા, અમદાવાદ, ગુજરાત',
- address_hi: 'अरनेज, तालुका धोलका, अहमदाबाद, गुजरात',
- address_en: 'Arnej, Taluka Dholka, Ahmedabad, Gujarat',
- district: 'Ahmedabad', phone: '18001801551',
- services_gu: 'ઘઉં-ડાંગર સલાહ, માટી-પાણી તપાસ, દવા માર્ગદર્શન',
- services_hi: 'गेहूं-धान सलाह, मिट्टी-पानी जांच, दवा मार्गदर्शन',
- services_en: 'Wheat-paddy advice, soil-water testing, crop care'
- },
- {
- id: 'kvk-surat', type: 'kvk',
- name_gu: 'કૃષિ વિજ્ઞાન કેન્દ્ર (KVK), સુરત (નવસારી કૃષિ યુનિવર્સિટી)',
- name_hi: 'कृषि विज्ञान केंद्र (KVK), सूरत',
- name_en: 'Krishi Vigyan Kendra (KVK), Surat (NAU)',
- address_gu: 'અઠવા ફાર્મ, ઘોડદોડ રોડ, સુરત, ગુજરાત',
- address_hi: 'अठवा फार्म, घोड़दौड़ रोड, सूरत, गुजरात',
- address_en: 'Athwa Farm, Ghod Dod Road, Surat, Gujarat',
- district: 'Surat', phone: '18001801551',
- services_gu: 'શાકભાજી-ફળ-શેરડી નિદાન, જૈવિક ખાતર અને દવા',
- services_hi: 'सब्ज़ी-फल-गन्ना निदान, जैविक खाद व दवा',
- services_en: 'Veg-fruit-sugarcane diagnosis, organic inputs'
- },
- {
- id: 'apmc-unjha', type: 'apmc',
- name_gu: 'એપીએમસી ઊંઝા — જીરું, વરિયાળી અને ઈસબગુલ માર્કેટ યાર્ડ',
- name_hi: 'एपीएमसी ऊंझा — जीरा, सौंफ व ईसबगोल मंडी',
- name_en: 'APMC Unjha — Cumin, Fennel & Isabgol Market Yard',
- address_gu: 'સ્ટેશન રોડ, ઊંઝા, જિલ્લો મહેસાણા, ગુજરાત',
- address_hi: 'स्टेशन रोड, ऊंझा, जिला मेहसाणा, गुजरात',
- address_en: 'Station Road, Unjha, District Mehsana, Gujarat',
- district: 'Mehsana', phone: '18001801551',
- services_gu: 'દૈનિક હરાજી, મસાલા પાક, બિયારણ અને એગ્રો સ્ટોર્સ',
- services_hi: 'दैनिक नीलामी, मसाला फसल, बीज व एग्रो स्टोर्स',
- services_en: 'Daily auction, spice crops, seeds & agro stores'
- },
- {
- id: 'apmc-gondal', type: 'apmc',
- name_gu: 'એપીએમસી ગોંડલ — મગફળી, કપાસ, મરચા અને શાકભાજી યાર્ડ',
- name_hi: 'एपीएमसी गोंडल — मूंगफली, कपास, मिर्च व सब्ज़ी मंडी',
- name_en: 'APMC Gondal — Groundnut, Cotton, Chilli & Veg Yard',
- address_gu: 'નેશનલ હાઇવે-27, ગોંડલ, જિલ્લો રાજકોટ, ગુજરાત',
- address_hi: 'नेशनल हाईवे-27, गोंडल, जिला राजकोट, गुजरात',
- address_en: 'NH-27, Gondal, District Rajkot, Gujarat',
- district: 'Rajkot', phone: '18001801551',
- services_gu: 'દૈનિક મંડી ભાવ, ખાતર-બિયારણ-દવા કેન્દ્રો',
- services_hi: 'दैनिक मंडी भाव, खाद-बीज-दवा केंद्र',
- services_en: 'Daily mandi rates, agri input centers'
- }
- ]);
-
- const AI_CROPS = Object.freeze({
- paddy: Object.freeze({ gu: 'ડાંગર', hi: 'धान', en: 'Paddy / Rice', term: 'paddy', terms: ['paddy', 'rice'], mann: 470 }),
- wheat: Object.freeze({ gu: 'ઘઉં', hi: 'गेहूं', en: 'Wheat', term: 'wheat', terms: ['wheat'], mann: 555 }),
- bajra: Object.freeze({ gu: 'બાજરી', hi: 'बाजरा', en: 'Bajra', term: 'bajra', terms: ['bajra', 'pearl millet'], mann: 480 }),
- maize: Object.freeze({ gu: 'મકાઈ', hi: 'मक्का', en: 'Maize', term: 'maize', terms: ['maize', 'corn'], mann: 450 }),
- jowar: Object.freeze({ gu: 'જુવાર', hi: 'ज्वार', en: 'Jowar', term: 'jowar', terms: ['jowar', 'sorghum'], mann: 620 }),
- cotton: Object.freeze({ gu: 'કપાસ', hi: 'कपास', en: 'Cotton', term: 'cotton', terms: ['cotton'], mann: 1480 }),
- groundnut: Object.freeze({ gu: 'મગફળી', hi: 'मूंगफली', en: 'Groundnut', term: 'groundnut', terms: ['groundnut', 'peanut'], mann: 1250 }),
- castor: Object.freeze({ gu: 'એરંડા', hi: 'अरंडी', en: 'Castor Seed', term: 'castor', terms: ['castor'], mann: 1240 }),
- mustard: Object.freeze({ gu: 'રાયડો', hi: 'सरसों', en: 'Mustard', term: 'mustard', terms: ['mustard', 'raydo'], mann: 1150 }),
- sesame: Object.freeze({ gu: 'તલ', hi: 'तिल', en: 'Sesamum / Til', term: 'sesamum', terms: ['sesamum', 'sesame', 'til'], mann: 2400 }),
- soyabean: Object.freeze({ gu: 'સોયાબીન', hi: 'सोयाबीन', en: 'Soyabean', term: 'soyabean', terms: ['soyabean', 'soybean'], mann: 920 }),
- cumin: Object.freeze({ gu: 'જીરું', hi: 'जीरा', en: 'Cumin Seed (Jeera)', term: 'cummin', terms: ['cummin', 'cumin', 'jeera'], mann: 4600 }),
- fennel: Object.freeze({ gu: 'વરિયાળી', hi: 'सौंफ', en: 'Fennel / Saunf', term: 'fennel', terms: ['fennel', 'saunf', 'variyali'], mann: 1700 }),
- coriander: Object.freeze({ gu: 'ધાણા', hi: 'धनिया', en: 'Coriander', term: 'coriander', terms: ['coriander', 'dhania'], mann: 1400 }),
- turmeric: Object.freeze({ gu: 'હળદર', hi: 'हल्दी', en: 'Turmeric', term: 'turmeric', terms: ['turmeric'], mann: 2600 }),
- garlic: Object.freeze({ gu: 'લસણ', hi: 'लहसुन', en: 'Garlic', term: 'garlic', terms: ['garlic'], mann: 1800 }),
- ginger: Object.freeze({ gu: 'આદુ', hi: 'अदरक', en: 'Ginger', term: 'ginger', terms: ['ginger'], mann: 1200 }),
- tuver: Object.freeze({ gu: 'તુવેર', hi: 'तुअर / अरहर', en: 'Arhar / Tur', term: 'arhar', terms: ['arhar', 'tur', 'tuver', 'red gram'], mann: 1700 }),
- moong: Object.freeze({ gu: 'મગ', hi: 'मूंग', en: 'Green Gram (Moong)', term: 'green gram', terms: ['green gram', 'moong', 'mung'], mann: 1560 }),
- chana: Object.freeze({ gu: 'ચણા', hi: 'चना', en: 'Bengal Gram (Chana)', term: 'bengal gram', terms: ['bengal gram', 'gram', 'chana'], mann: 1220 }),
- urad: Object.freeze({ gu: 'અડદ', hi: 'उड़द', en: 'Black Gram (Urad)', term: 'black gram', terms: ['black gram', 'urad'], mann: 1650 }),
- guar: Object.freeze({ gu: 'ગુવાર', hi: 'ग्वार', en: 'Guar / Cluster Beans', term: 'guar', terms: ['guar', 'cluster'], mann: 1050 }),
- onion: Object.freeze({ gu: 'ડુંગળી', hi: 'प्याज़', en: 'Onion', term: 'onion', terms: ['onion'], mann: 450 }),
- potato: Object.freeze({ gu: 'બટાટા', hi: 'आलू', en: 'Potato', term: 'potato', terms: ['potato'], mann: 380 }),
- tomato: Object.freeze({ gu: 'ટામેટા', hi: 'टमाटर', en: 'Tomato', term: 'tomato', terms: ['tomato'], mann: 420 }),
- green_chilli: Object.freeze({ gu: 'લીલા મરચા', hi: 'हरी मिर्च', en: 'Green Chilli', term: 'green chilli', terms: ['green chilli', 'chilli', 'chilly'], mann: 500 }),
- carrot: Object.freeze({ gu: 'ગાજર', hi: 'गाजर', en: 'Carrot', term: 'carrot', terms: ['carrot'], mann: 450 }),
- bitter_gourd: Object.freeze({ gu: 'કારેલા', hi: 'करेला', en: 'Bitter Gourd', term: 'bitter gourd', terms: ['bitter gourd'], mann: 450 }),
- bottle_gourd: Object.freeze({ gu: 'દૂધી', hi: 'लौकी', en: 'Bottle Gourd', term: 'bottle gourd', terms: ['bottle gourd'], mann: 320 }),
- bhindi: Object.freeze({ gu: 'ભીંડા', hi: 'भिंडी', en: 'Bhindi (Ladies Finger)', term: 'bhindi', terms: ['bhindi', 'ladies finger', 'okra'], mann: 520 }),
- brinjal: Object.freeze({ gu: 'રીંગણ', hi: 'बैंगन', en: 'Brinjal', term: 'brinjal', terms: ['brinjal'], mann: 360 }),
- cabbage: Object.freeze({ gu: 'કોબીજ', hi: 'पत्ता गोभी', en: 'Cabbage', term: 'cabbage', terms: ['cabbage'], mann: 300 }),
- cauliflower: Object.freeze({ gu: 'ફ્લાવર', hi: 'फूल गोभी', en: 'Cauliflower', term: 'cauliflower', terms: ['cauliflower'], mann: 380 }),
- lemon: Object.freeze({ gu: 'લીંબુ', hi: 'नींबू', en: 'Lemon / Lime', term: 'lemon', terms: ['lemon', 'lime'], mann: 900 }),
- banana: Object.freeze({ gu: 'કેળા', hi: 'केला', en: 'Banana', term: 'banana', terms: ['banana'], mann: 360 }),
- mango: Object.freeze({ gu: 'કેરી', hi: 'आम', en: 'Mango', term: 'mango', terms: ['mango'], mann: 1100 }),
- pomegranate: Object.freeze({ gu: 'દાડમ', hi: 'अनार', en: 'Pomegranate', term: 'pomegranate', terms: ['pomegranate'], mann: 1600 }),
- papaya: Object.freeze({ gu: 'પપૈયા', hi: 'पपीता', en: 'Papaya', term: 'papaya', terms: ['papaya'], mann: 340 })
- });
-
- const STATE_LABELS = Object.freeze({
- gu: Object.freeze({
- 'Gujarat': 'ગુજરાત', 'Maharashtra': 'મહારાષ્ટ્ર', 'Rajasthan': 'રાજસ્થાન', 'Madhya Pradesh': 'મધ્ય પ્રદેશ',
- 'Punjab': 'પંજાબ', 'Haryana': 'હરિયાણા', 'Uttar Pradesh': 'ઉત્તર પ્રદેશ', 'Karnataka': 'કર્ણાટક',
- 'Tamil Nadu': 'તમિલનાડુ', 'Andhra Pradesh': 'આંધ્ર પ્રદેશ', 'Telangana': 'તેલંગાણા', 'Bihar': 'બિહાર',
- 'West Bengal': 'પશ્ચિમ બંગાળ', 'Odisha': 'ઓડિશા', 'Chhattisgarh': 'છત્તીસગઢ', 'Jharkhand': 'ઝારખંડ',
- 'Assam': 'આસામ', 'Kerala': 'કેરળ', 'Himachal Pradesh': 'હિમાચલ પ્રદેશ', 'Uttarakhand': 'ઉત્તરાખંડ',
- 'Goa': 'ગોવા', 'Arunachal Pradesh': 'અરુણાચલ પ્રદેશ', 'Manipur': 'મણિપુર', 'Meghalaya': 'મેઘાલય', 'Mizoram': 'મિઝોરમ', 'Nagaland': 'નાગાલેન્ડ', 'Sikkim': 'સિક્કિમ', 'Tripura': 'ત્રિપુરા', 'Delhi': 'દિલ્હી', 'Jammu & Kashmir': 'જમ્મુ અને કાશ્મીર', 'Ladakh': 'લદ્દાખ', 'Chandigarh': 'ચંદીગઢ', 'Puducherry': 'પુડુચેરી', 'Dadra & Nagar Haveli and Daman & Diu': 'દાદરા-નગર હવેલી અને દમણ-દીવ', 'Andaman & Nicobar Islands': 'આંદામાન અને નિકોબાર', 'Lakshadweep': 'લક્ષદ્વીપ'
- }),
- hi: Object.freeze({
- 'Gujarat': 'गुजरात', 'Maharashtra': 'महाराष्ट्र', 'Rajasthan': 'राजस्थान', 'Madhya Pradesh': 'मध्य प्रदेश',
- 'Punjab': 'पंजाब', 'Haryana': 'हरियाणा', 'Uttar Pradesh': 'उत्तर प्रदेश', 'Karnataka': 'कर्नाटक',
- 'Tamil Nadu': 'तमिलनाडु', 'Andhra Pradesh': 'आंध्र प्रदेश', 'Telangana': 'तेलंगाना', 'Bihar': 'बिहार',
- 'West Bengal': 'पश्चिम बंगाल', 'Odisha': 'ओडिशा', 'Chhattisgarh': 'छत्तीसगढ़', 'Jharkhand': 'झारखंड',
- 'Assam': 'असम', 'Kerala': 'केरल', 'Himachal Pradesh': 'हिमाचल प्रदेश', 'Uttarakhand': 'उत्तराखंड',
- 'Goa': 'गोवा', 'Arunachal Pradesh': 'अरुणाचल प्रदेश', 'Manipur': 'मणिपुर', 'Meghalaya': 'मेघालय', 'Mizoram': 'मिज़ोरम', 'Nagaland': 'नागालैंड', 'Sikkim': 'सिक्किम', 'Tripura': 'त्रिपुरा', 'Delhi': 'दिल्ली', 'Jammu & Kashmir': 'जम्मू और कश्मीर', 'Ladakh': 'लद्दाख', 'Chandigarh': 'चंडीगढ़', 'Puducherry': 'पुडुचेरी', 'Dadra & Nagar Haveli and Daman & Diu': 'दादरा व नगर हवेली और दमन व दीव', 'Andaman & Nicobar Islands': 'अंडमान और निकोबार', 'Lakshadweep': 'लक्षद्वीप'
- })
- });
-
- const GOV_CROP_DICT = Object.freeze([
- [/sweet\s*potato|shakarkand/i, 'શક્કરિયા', 'शकरकंद'],
- [/bitter\s*gourd|karela/i, 'કારેલા', 'करेला'],
- [/bottle\s*gourd|lauki|dudhi/i, 'દૂધી', 'लौकी'],
- [/ridge\s*gourd|turai|turiya/i, 'તુરિયા', 'तुरई'],
- [/sponge\s*gourd|galka|nenua/i, 'ગલકા', 'गिलकी'],
- [/pointed\s*gourd|parwal/i, 'પરવળ', 'परवल'],
- [/ivy\s*gourd|tinda|tindora|little\s*gourd|donda/i, 'ટીંડોળા', 'टिंडोरा'],
- [/ash\s*gourd|petha/i, 'સફેદ કોળું', 'पेठा कद्दू'],
- [/snake\s*gourd|padwal/i, 'પંડોળા', 'चिचिंडा'],
- [/green\s*chill|chillies?\s*green/i, 'લીલા મરચા', 'हरी मिर्च'],
- [/dry\s*chill|red\s*chill/i, 'સૂકા લાલ મરચા', 'सूखी लाल मिर्च'],
- [/chilli|chilly/i, 'મરચા', 'मिर्च'],
- [/capsicum|shimla/i, 'શિમલા મરચા', 'शिमला मिर्च'],
- [/cauliflower|gobhi/i, 'ફ્લાવર', 'फूल गोभी'],
- [/cabbage/i, 'કોબીજ', 'पत्ता गोभी'],
- [/carrot/i, 'ગાજર', 'गाजर'],
- [/tomato/i, 'ટામેટા', 'टमाटर'],
- [/potato/i, 'બટાટા', 'आलू'],
- [/onion\s*green|spring\s*onion/i, 'લીલી ડુંગળી', 'हरा प्याज़'],
- [/onion/i, 'ડુંગળી', 'प्याज़'],
- [/garlic/i, 'લસણ', 'लहसुन'],
- [/ginger\s*\(green\)|green\s*ginger/i, 'લીલું આદુ', 'हरा अदरक'],
- [/ginger\s*\(dry\)/i, 'સૂંઠ', 'सोंठ'],
- [/ginger/i, 'આદુ', 'अदरक'],
- [/brinjal|eggplant|baingan/i, 'રીંગણ', 'बैंगन'],
- [/bhindi|ladies\s*finger|okra/i, 'ભીંડા', 'भिंडी'],
- [/cucumber|kheera/i, 'કાકડી', 'खीरा'],
- [/pumpkin|kaddu/i, 'કોળું', 'कद्दू'],
- [/drumstick|moringa/i, 'સરગવો', 'सहजन'],
- [/spinach|palak/i, 'પાલક', 'पालक'],
- [/methi\s*leaves|fenugreek\s*leaves/i, 'લીલી મેથી', 'हरी मेथी'],
- [/methi|fenugreek/i, 'મેથી', 'मेथी'],
- [/coriander\s*\(leaves\)|corriander\s*leaves/i, 'લીલા ધાણા (કોથમીર)', 'हरा धनिया'],
- [/coriander|corriander|dhania/i, 'ધાણા', 'धनिया'],
- [/mint|pudina/i, 'ફુદીનો', 'पुदीना'],
- [/curry\s*leaves/i, 'મીઠો લીમડો', 'कड़ी पत्ता'],
- [/lemon|lime|nimbu/i, 'લીંબુ', 'नींबू'],
- [/radish|mooli/i, 'મૂળા', 'मूली'],
- [/beetroot|beet/i, 'બીટ', 'चुकंदर'],
- [/turnip|shalgam/i, 'સલગમ', 'शलजम'],
- [/yam|suran|elephant/i, 'સૂરણ', 'सूरन'],
- [/colacasia|arvi|taro/i, 'અળવી', 'अरबी'],
- [/peas\s*green|green\s*peas/i, 'લીલા વટાણા', 'हरी मटर'],
- [/peas|matar/i, 'વટાણા', 'मटर'],
- [/cluster\s*bean|guar\s*seed|guar|gawar/i, 'ગુવાર', 'ग्वार'],
- [/french\s*bean|beans/i, 'ફણસી', 'फली / बीन्स'],
- [/cowpea\s*\(veg\)|lobia|choli/i, 'ચોળી', 'लोबिया / चौली'],
- [/broad\s*bean|papdi|val/i, 'વાલોળ / પાપડી', 'सेम फली'],
- [/indian\s*beans|sem/i, 'વાલોળ', 'सेम'],
- [/green\s*avare|tuver\s*lilva/i, 'તુવેર લીલવા', 'हरी तुअर'],
- [/amla|gooseberry/i, 'આંબળા', 'आंवला'],
- [/tamarind|imli/i, 'આમલી', 'इमली'],
- [/paddy|dhan/i, 'ડાંગર', 'धान'],
- [/rice|chawal/i, 'ચોખા', 'चावल'],
- [/wheat|gehu/i, 'ઘઉં', 'गेहूं'],
- [/bajra|pearl\s*millet/i, 'બાજરી', 'बाजरा'],
- [/maize|corn|makka/i, 'મકાઈ', 'मक्का'],
- [/jowar|sorghum/i, 'જુવાર', 'ज्वार'],
- [/ragi|finger\s*millet/i, 'રાગી / નાગલી', 'रागी'],
- [/barley|jau/i, 'જવ', 'जौ'],
- [/cotton\s*seed/i, 'કપાસિયા', 'बिनौला'],
- [/cotton|kapas/i, 'કપાસ', 'कपास'],
- [/groundnut\s*pods|groundnut/i, 'મગફળી', 'मूंगफली'],
- [/castor\s*seed|castor/i, 'એરંડા', 'अरंडी'],
- [/mustard|raydo|sarson/i, 'રાયડો', 'सरसों'],
- [/sesamum|sesame|til\b/i, 'તલ', 'तिल'],
- [/soyabean|soybean/i, 'સોયાબીન', 'सोयाबीन'],
- [/sunflower/i, 'સૂર્યમુખી', 'सूरजमुखी'],
- [/linseed|alsi/i, 'અળસી', 'अलसी'],
- [/cummin|cumin|jeera/i, 'જીરું', 'जीरा'],
- [/fennel|saunf|variyali/i, 'વરિયાળી', 'सौंफ'],
- [/ajwan|ajwain/i, 'અજમો', 'अजवाइन'],
- [/isabgol|psyllium/i, 'ઈસબગુલ', 'ईसबगोल'],
- [/turmeric|haldi/i, 'હળદર', 'हल्दी'],
- [/black\s*pepper/i, 'કાળા મરી', 'काली मिर्च'],
- [/cardamom/i, 'એલચી', 'इलायची'],
- [/sugarcane/i, 'શેરડી', 'गन्ना'],
- [/jaggery|gur\b/i, 'ગોળ', 'गुड़'],
- [/tobacco/i, 'તમાકુ', 'तंबाकू'],
- [/arhar|tur\b|tuver|red\s*gram/i, 'તુવેર', 'तुअर / अरहर'],
- [/green\s*gram|moong|mung/i, 'મગ', 'मूंग'],
- [/bengal\s*gram|chana|gram\b/i, 'ચણા', 'चना'],
- [/black\s*gram|urad/i, 'અડદ', 'उड़द'],
- [/lentil|masur/i, 'મસૂર', 'मसूर'],
- [/moth\b/i, 'મઠ', 'मोठ'],
- [/kabuli\s*chana/i, 'કાબુલી ચણા', 'काबुली चना'],
- [/rajma/i, 'રાજમા', 'राजमा'],
- [/banana\s*-\s*green|green\s*banana/i, 'કાચા કેળા', 'कच्चा केला'],
- [/banana/i, 'કેળા', 'केला'],
- [/mango\s*\(raw\)|raw\s*mango/i, 'કાચી કેરી', 'कच्चा आम'],
- [/mango/i, 'કેરી', 'आम'],
- [/papaya/i, 'પપૈયા', 'पपीता'],
- [/pomegranate|anar/i, 'દાડમ', 'अनार'],
- [/guava|amrud/i, 'જામફળ', 'अमरूद'],
- [/apple/i, 'સફરજન', 'सेब'],
- [/grapes?/i, 'દ્રાક્ષ', 'अंगूर'],
- [/mousambi|mosambi|sweet\s*lime/i, 'મોસંબી', 'मौसंबी'],
- [/orange|santra/i, 'સંતરા', 'संतरा'],
- [/chikoo|sapota/i, 'ચીકુ', 'चीकू'],
- [/water\s*melon|watermelon/i, 'તરબૂચ', 'तरबूज'],
- [/musk\s*melon|kharbuja/i, 'ટેટી / શક્કરટેટી', 'खरबूजा'],
- [/pineapple/i, 'અનાનસ', 'अनानास'],
- [/coconut|tender\s*coconut/i, 'નાળિયેર', 'नारियल'],
- [/custard\s*apple|sitaphal/i, 'સીતાફળ', 'सीताफल'],
- [/ber\b|zizyphus/i, 'બોર', 'बेर'],
- [/jamun/i, 'જાંબુ', 'जामुन'],
- [/fig\b|anjeer/i, 'અંજીર', 'अंजीर'],
- [/kinnow/i, 'કિન્નૂ', 'किन्नू'],
- [/pear\b/i, 'નાસપતી', 'नाशपाती'],
- [/marigold/i, 'ગલગોટા', 'गेंदा'],
- [/rose\b/i, 'ગુલાબ', 'गुलाब'],
- [/jasmine|mogra/i, 'મોગરા / ચમેલી', 'मोगरा / चमेली'],
- [/chrysanthemum/i, 'સેવંતી', 'गुलदाउदी'],
- [/tuberose/i, 'રજનીગંધા', 'रजनीगंधा'],
- [/flower/i, 'ફૂલ', 'फूल']
- ]);
-
- const VARIETY_DICT = Object.freeze([
- [/^other$|^faq$|^non-faq$|^average$|^mixed$/i, '', ''],
- [/deshi|desi|local/i, 'દેશી', 'देसी'],
- [/hybrid/i, 'હાઇબ્રિડ', 'हाइब्रिड'],
- [/common/i, 'સામાન્ય', 'सामान्य'],
- [/fine|super\s*fine/i, 'ઝીણો / ઉત્તમ', 'बढ़िया / पतला'],
- [/bold|big|large/i, 'મોટો', 'बड़ा'],
- [/medium/i, 'મધ્યમ', 'मध्यम'],
- [/small/i, 'નાનો', 'छोटा'],
- [/red/i, 'લાલ', 'लाल'],
- [/white/i, 'સફેદ', 'सफेद'],
- [/yellow/i, 'પીળો', 'पीला'],
- [/green/i, 'લીલો', 'हरा'],
- [/black/i, 'કાળો', 'काला'],
- [/lokwan/i, 'લોકવન', 'लोकवन'],
- [/sharbati/i, 'શરબતી', 'शरबती'],
- [/tukdi|tukada/i, 'ટુકડી', 'टुकड़ी'],
- [/basmati/i, 'બાસમતી', 'बासमती'],
- [/sona\s*masuri/i, 'સોના મસૂરી', 'सोना मसूरी'],
- [/shankar\s*-?\s*6/i, 'શંકર-6', 'शंकर-6'],
- [/bt\s*cotton/i, 'બીટી', 'बीटी'],
- [/kesar/i, 'કેસર', 'केसर'],
- [/nasik/i, 'નાસિક', 'नासिक'],
- [/g-?20/i, 'જી-20', 'जी-20']
- ]);
-
- const PLACE_DICT = Object.freeze([
- [/\bgujarat\b/gi, 'ગુજરાત', 'गुजरात'],
- [/\bmaharashtra\b/gi, 'મહારાષ્ટ્ર', 'महाराष्ट्र'],
- [/\brajasthan\b/gi, 'રાજસ્થાન', 'राजस्थान'],
- [/\bmadhya\s*pradesh\b/gi, 'મધ્ય પ્રદેશ', 'मध्य प्रदेश'],
- [/\buttar\s*pradesh\b/gi, 'ઉત્તર પ્રદેશ', 'उत्तर प्रदेश'],
- [/\bpunjab\b/gi, 'પંજાબ', 'पंजाब'],
- [/\bharyana\b/gi, 'હરિયાણા', 'हरियाणा'],
- [/\bkarnataka\b/gi, 'કર્ણાટક', 'कर्नाटक'],
- [/\btamil\s*nadu\b/gi, 'તમિલનાડુ', 'तमिलनाडु'],
- [/\bandhra\s*pradesh\b/gi, 'આંધ્ર પ્રદેશ', 'आंध्र प्रदेश'],
- [/\btelangana\b/gi, 'તેલંગાણા', 'तेलंगाना'],
- [/\bbihar\b/gi, 'બિહાર', 'बिहार'],
- [/\bwest\s*bengal\b/gi, 'પશ્ચિમ બંગાળ', 'पश्चिम बंगाल'],
- [/\bodisha\b/gi, 'ઓડિશા', 'ओडिशा'],
- [/\bchhattisgarh\b/gi, 'છત્તીસગઢ', 'छत्तीसगढ़'],
- [/\bkerala\b/gi, 'કેરળ', 'केरल'],
- [/\bdelhi\b/gi, 'દિલ્હી', 'दिल्ली'],
- [/\ball[\s-]*india\b/gi, 'સમગ્ર ભારત', 'संपूर्ण भारत'],
- [/\bindia\b/gi, 'ભારત', 'भारत'],
- [/\banand\b/gi, 'આણંદ', 'आनंद'],
- [/\bahmedabad\b/gi, 'અમદાવાદ', 'अहमदाबाद'],
- [/\brajkot\b/gi, 'રાજકોટ', 'राजकोट'],
- [/\bsurat\b/gi, 'સુરત', 'सूरत'],
- [/\bvadodara\b|\bbaroda\b/gi, 'વડોદરા', 'वडोदरा'],
- [/\bmehsana\b|\bmahesana\b/gi, 'મહેસાણા', 'मेहसाणा'],
- [/\bunjha\b/gi, 'ઊંઝા', 'ऊंझा'],
- [/\bgondal\b/gi, 'ગોંડલ', 'गोंडल'],
- [/\bjunagadh\b/gi, 'જૂનાગઢ', 'जूनागढ़'],
- [/\bbhavnagar\b/gi, 'ભાવનગર', 'भावनगर'],
- [/\bjamnagar\b/gi, 'જામનગર', 'जामनगर'],
- [/\bkachchh\b|\bkutch\b/gi, 'કચ્છ', 'कच्छ'],
- [/\bbanaskantha\b|\bbanaskanth\b/gi, 'બનાસકાંઠા', 'बनासकांठा'],
- [/\bsabarkantha\b|\bsabarkanth\b/gi, 'સાબરકાંઠા', 'साबरकांठा'],
- [/\bamreli\b/gi, 'અમરેલી', 'अमरेली'],
- [/\bkheda\b/gi, 'ખેડા', 'खेड़ा'],
- [/\bnadiad\b/gi, 'નડિયાદ', 'नडियाद'],
- [/\bgandhinagar\b/gi, 'ગાંધીનગર', 'गांधीनगर'],
- [/\bnavsari\b/gi, 'નવસારી', 'नवसारी'],
- [/\bvalsad\b/gi, 'વલસાડ', 'वलसाड'],
- [/\bbharuch\b/gi, 'ભરૂચ', 'भरूच'],
- [/\bsurendranagar\b/gi, 'સુરેન્દ્રનગર', 'सुरेंद्रनगर'],
- [/\bmorbi\b/gi, 'મોરબી', 'मोरबी'],
- [/\bporbandar\b/gi, 'પોરબંદર', 'पोरबंदर'],
- [/\bpanchmahals?\b/gi, 'પંચમહાલ', 'पंचमहल'],
- [/\bdahod\b/gi, 'દાહોદ', 'दाहोद'],
- [/\bpatan\b/gi, 'પાટણ', 'पाटन'],
- [/\bbotad\b/gi, 'બોટાદ', 'बोटाद'],
- [/\bgir\s*somnath\b/gi, 'ગીર સોમનાથ', 'गीर सोमनाथ'],
- [/\baravalli\b/gi, 'અરવલ્લી', 'अरावली'],
- [/\bmahisagar\b/gi, 'મહીસાગર', 'महीसागर'],
- [/\btapi\b/gi, 'તાપી', 'तापी'],
- [/\bnarmada\b/gi, 'નર્મદા', 'नर्मदा'],
- [/\bchhota\s*udepur\b/gi, 'છોટા ઉદેપુર', 'छोटा उदेपुर'],
- [/\bdevbhumi\s*dwarka\b/gi, 'દેવભૂમિ દ્વારકા', 'देवभूमि द्वारका'],
- [/\bdehgam\b|\bdahegam\b/gi, 'દહેગામ', 'दहेगाम'],
- [/\bborsad\b/gi, 'બોરસદ', 'बोरसद'],
- [/\bpetlad\b/gi, 'પેટલાદ', 'पेटलाद'],
- [/\bkhambhat\b/gi, 'ખંભાત', 'खंभात'],
- [/\bumreth\b/gi, 'ઉમરેઠ', 'उमरेठ'],
- [/\btarasapur\b|\btarapur\b/gi, 'તારાપુર', 'तारापुर'],
- [/\bsojitra\b/gi, 'સોજિત્રા', 'सोजित्रा'],
- [/\bkapadvanj\b|\bkapadwanj\b/gi, 'કપડવંજ', 'कपड़वंज'],
- [/\bmahudha\b/gi, 'મહુધા', 'महुधा'],
- [/\bdeesa\b|\bdisa\b/gi, 'ડીસા', 'डीसा'],
- [/\bpalanpur\b/gi, 'પાલનપુર', 'पालनपुर'],
- [/\bvisnagar\b/gi, 'વિસનગર', 'विसनगर'],
- [/\bvijapur\b/gi, 'વિજાપુર', 'विजापुर'],
- [/\bkadi\b/gi, 'કડી', 'कड़ी'],
- [/\bkalol\b/gi, 'કલોલ', 'कलोल'],
- [/\bmansa\b/gi, 'માણસા', 'माणसा'],
- [/\bhimmatnagar\b|\bhimatnagar\b/gi, 'હિંમતનગર', 'हिम्मतनगर'],
- [/\bmodasa\b/gi, 'મોડાસા', 'मोडासा'],
- [/\bgodhra\b/gi, 'ગોધરા', 'गोधरा'],
- [/\bbavla\b/gi, 'બાવળા', 'बावला'],
- [/\bsanand\b/gi, 'સાણંદ', 'साणंद'],
- [/\bviramgam\b/gi, 'વિરમગામ', 'विरमगाम'],
- [/\bdholka\b/gi, 'ધોળકા', 'धोलका'],
- [/\bjetpur\b/gi, 'જેતપુર', 'जेतपुर'],
- [/\bjasdan\b/gi, 'જસદણ', 'जसदण'],
- [/\bdhoraji\b/gi, 'ધોરાજી', 'धोराजी'],
- [/\bveraval\b/gi, 'વેરાવળ', 'वेरावल'],
- [/\bmahuva\b/gi, 'મહુવા', 'महुवा'],
- [/\bhalvad\b/gi, 'હળવદ', 'हलवद'],
- [/\bwankaner\b/gi, 'વાંકાનેર', 'वांकानेर'],
- [/\bbhuj\b/gi, 'ભુજ', 'भुज'],
- [/\banjar\b/gi, 'અંજાર', 'अंजार'],
- [/\bpadra\b/gi, 'પાદરા', 'पादरा'],
- [/\bdabhoi\b/gi, 'ડભોઇ', 'डभोई'],
- [/\bkarjan\b/gi, 'કરજણ', 'करजण'],
- [/\bankleshwar\b/gi, 'અંકલેશ્વર', 'अंकलेश्वर'],
- [/\bbardoli\b/gi, 'બારડોલી', 'बारडोली'],
- [/\bvyara\b/gi, 'વ્યારા', 'व्यारा'],
- [/\bbilimora\b/gi, 'બિલીમોરા', 'बिलीमोरा'],
- [/\bchikhli\b/gi, 'ચીખલી', 'चिखली'],
- [/\bveg(?:etable)?[\s,.\-]*yard\b/gi, 'શાકભાજી યાર્ડ', 'सब्ज़ी मंडी'],
- [/\bveg(?:etable)?[\s,.\-]*market\b/gi, 'શાકભાજી બજાર', 'सब्ज़ी बाज़ार'],
- [/\bfruit[\s,.\-]*market\b/gi, 'ફળ બજાર', 'फल बाज़ार'],
- [/\bgrain[\s,.\-]*market\b/gi, 'અનાજ બજાર', 'अनाज मंडी'],
- [/\bflower[\s,.\-]*market\b/gi, 'ફૂલ બજાર', 'फूल बाज़ार'],
- [/\bmarket[\s,.\-]*yard\b/gi, 'માર્કેટ યાર્ડ', 'मार्केट यार्ड'],
- [/\bsub[\s,.\-]*yard\b/gi, 'સબ યાર્ડ', 'सब यार्ड'],
- [/\byard\b/gi, 'યાર્ડ', 'यार्ड'],
- [/\bmarket\b/gi, 'માર્કેટ', 'मार्केट'],
- [/\bapmc\b/gi, 'એપીએમસી', 'एपीएमसी']
- ]);
-
- const GU_CUSTOM_TO_EN = Object.freeze({
- 'ડાંગર': 'paddy', 'ઘઉં': 'wheat', 'બાજરી': 'bajra', 'મકાઈ': 'maize', 'જુવાર': 'jowar',
- 'કપાસ': 'cotton', 'મગફળી': 'groundnut', 'એરંડા': 'castor', 'રાયડો': 'mustard', 'તલ': 'sesamum',
- 'સોયાબીન': 'soyabean', 'જીરું': 'cummin', 'જીરૂ': 'cummin', 'વરિયાળી': 'fennel', 'ધાણા': 'coriander',
- 'હળદર': 'turmeric', 'લસણ': 'garlic', 'આદુ': 'ginger', 'તુવેર': 'arhar', 'મગ': 'green gram',
- 'ચણા': 'bengal gram', 'અડદ': 'black gram', 'ગુવાર': 'guar', 'ડુંગળી': 'onion', 'બટાટા': 'potato',
- 'ટામેટા': 'tomato', 'મરચા': 'chilli', 'લીલા મરચા': 'green chilli', 'ગાજર': 'carrot',
- 'કારેલા': 'bitter gourd', 'દૂધી': 'bottle gourd', 'ભીંડા': 'bhindi', 'રીંગણ': 'brinjal',
- 'કોબીજ': 'cabbage', 'ફ્લાવર': 'cauliflower', 'કાકડી': 'cucumber', 'લીંબુ': 'lemon',
- 'કેળા': 'banana', 'કેરી': 'mango', 'દાડમ': 'pomegranate', 'પપૈયા': 'papaya', 'પાલક': 'spinach',
- 'કોળું': 'pumpkin', 'મૂળા': 'radish', 'વટાણા': 'peas', 'સરગવો': 'drumstick', 'ગલગોટા': 'marigold', 'ગુલાબ': 'rose'
- });
 
  function localizeStateName(st) {
  if (!st) return '';
@@ -2861,7 +2292,7 @@
  }
  // Clean messy Agmarknet punctuation like "આણંદ(શાકભાજી યાર્ડ,આણંદ)" -> "આણંદ શાકભાજી યાર્ડ"
  out = out
- .replace(/\(\s*([^)]+)\s*\)/g, ' $1 ')
+ .replace(/\(\s*([^)]+?)\s*\)/g, ' ($1) ')
  .replace(/,/g, ' ')
  .replace(/\s+/g, ' ')
  .trim();
@@ -2873,7 +2304,7 @@
  if (deduped.length >= 2 && deduped[0] === w && w.length > 2) continue;
  deduped.push(w);
  }
- return deduped.join(' ');
+ return deduped.join(' ').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
  }
 
  function localizeSourceText(raw) {
@@ -3497,8 +2928,27 @@
  window.scrollTo({ top: 0, behavior: 'smooth' });
  refreshIcons();
  }
- function openModal(id) { if (CONFIG.ALLOWED_MODALS.includes(id)) { document.getElementById(id)?.classList.remove('hidden'); refreshIcons(); } }
- function closeModal(id) { if (CONFIG.ALLOWED_MODALS.includes(id)) { if (id === 'voice-modal') stopVoiceListening(); document.getElementById(id)?.classList.add('hidden'); } }
+ let lastFocusedBeforeModal = null;
+ function openModal(id) {
+ if (!CONFIG.ALLOWED_MODALS.includes(id)) return;
+ const m = document.getElementById(id);
+ if (!m) return;
+ lastFocusedBeforeModal = document.activeElement;
+ m.classList.remove('hidden');
+ refreshIcons();
+ const firstFocusable = m.querySelector('input:not([type="hidden"]), select, textarea, button');
+ if (firstFocusable) setTimeout(() => { try { firstFocusable.focus(); } catch {} }, 40);
+ }
+ function closeModal(id) {
+ if (!CONFIG.ALLOWED_MODALS.includes(id)) return;
+ if (id === 'voice-modal') stopVoiceListening();
+ const m = document.getElementById(id);
+ if (m) m.classList.add('hidden');
+ if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+ try { lastFocusedBeforeModal.focus(); } catch {}
+ lastFocusedBeforeModal = null;
+ }
+ }
 
  // ==================== SERVER-SIDE AI ADVISOR (EDGE FUNCTION) ====================
  function switchAiSubtab(w) {
@@ -3708,24 +3158,14 @@
 
  try {
  if (navigator.onLine) {
- const attempts = [];
- if (scopeDist) attempts.push({ state: scopeState, district: scopeDist });
- if (scopeState) attempts.push({ state: scopeState, district: '' });
- attempts.push({ state: '', district: '' });
-
- let bestPayload = null;
- for (const att of attempts) {
+ // P1: Single server-side tiered fallback call (District -> State -> All-India -> DB)
  const { data, error } = await withRetry(() =>
  sb.functions.invoke(CONFIG.AI_EDGE_FUNCTION, {
- body: { mode: 'price', lang: state.lang, cropName: searchTerm, qty, quality, state: att.state, district: att.district, taluka: att.district }
+ body: { mode: 'price', lang: state.lang, cropName: searchTerm, qty, quality, state: scopeState, district: scopeDist, taluka: scopeDist }
  }), 1, 350
  );
  if (reqId !== latestPriceReqId) return;
- if (!error && data && typeof data === 'object' && data.ok) {
- bestPayload = data;
- if (/govt\s*live/i.test(String(data?.metadata?.confidence || ''))) break;
- }
- }
+ const bestPayload = (!error && data && typeof data === 'object' && data.ok) ? data : null;
 
  if (bestPayload) {
  const isGovLive = /govt\s*live/i.test(String(bestPayload?.metadata?.confidence || ''));
@@ -3771,6 +3211,101 @@
  }
  }
 
+ function getLiveWeatherTelemetryPayload() {
+ const wd = state.weatherData;
+ if (!wd || !wd.current) return null;
+ const c = wd.current, d = wd.daily || {};
+ const r0 = Number(d.precipitation_probability_max?.[0]) || 0;
+ const r1 = Number(d.precipitation_probability_max?.[1]) || 0;
+ return {
+ location: cleanText(state.weatherCustomName || state.weatherNearestDistEn || 'Gujarat', 60),
+ temp_c: Number.isFinite(Number(c.temperature_2m)) ? Math.round(Number(c.temperature_2m)) : null,
+ humidity_pct: Number.isFinite(Number(c.relative_humidity_2m)) ? Math.round(Number(c.relative_humidity_2m)) : null,
+ wind_kmh: Number.isFinite(Number(c.wind_speed_10m)) ? Math.round(Number(c.wind_speed_10m)) : null,
+ rain_prob_48h: Math.round(Math.max(r0, r1))
+ };
+ }
+
+ function renderClinicalAiCard(clinical, fallbackTitle, weatherFused, diagInfoHtml, meta) {
+ const c = clinical || {};
+ const sev = String(c.severity_level || 'medium').toLowerCase();
+ const sevStyle = sev === 'high'
+ ? 'bg-red-100 text-red-900 border-red-300'
+ : sev === 'low'
+ ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+ : 'bg-amber-100 text-amber-950 border-amber-300';
+ const sevLabel = sev === 'high'
+ ? (state.lang === 'en' ? '🔴 High Risk' : state.lang === 'hi' ? '🔴 उच्च जोखिम' : '🔴 વધારે જોખમ')
+ : sev === 'low'
+ ? (state.lang === 'en' ? '🟢 Low Risk' : state.lang === 'hi' ? '🟢 कम जोखिम' : '🟢 ઓછું જોખમ')
+ : (state.lang === 'en' ? '🟡 Moderate' : state.lang === 'hi' ? '🟡 मध्यम' : '🟡 મધ્યમ જોખમ');
+ const bioMap = {
+ biotic: state.lang === 'en' ? '🦠 Biotic (Pest/Fungal/Viral)' : state.lang === 'hi' ? '🦠 जैविक (कीट/फफूंद/वायरस)' : '🦠 જૈવિક (જીવાત/ફૂગ/વાયરસ)',
+ abiotic: state.lang === 'en' ? '🌱 Abiotic (Nutrient/Water/Heat)' : state.lang === 'hi' ? '🌱 अजैविक (पोषक/पानी/गर्मी)' : '🌱 અજૈવિક (પોષણ/પાણી/ગરમી)',
+ mixed: state.lang === 'en' ? '🧬 Mixed Stress' : state.lang === 'hi' ? '🧬 मिश्रित कारण' : '🧬 મિશ્ર કારણ',
+ advisory: state.lang === 'en' ? '📋 Agri Advisory' : state.lang === 'hi' ? '📋 कृषि सलाह' : '📋 કૃષિ માર્ગદર્શન'
+ };
+ const bioBadge = bioMap[c.biotic_or_abiotic] || bioMap.mixed;
+ const conf = Math.min(99, Math.max(20, Number(c.confidence_score) || 75));
+ const steps = Array.isArray(c.organic_steps) ? c.organic_steps : [];
+ const followUps = Array.isArray(c.follow_up_questions) ? c.follow_up_questions : [];
+ const phiDays = Number.isFinite(Number(c.pre_harvest_interval_days)) ? Number(c.pre_harvest_interval_days) : 7;
+
+ const lblCause = state.lang === 'en' ? 'Probable Cause' : state.lang === 'hi' ? 'संभावित कारण' : 'સંભવિત કારણ';
+ const lblOrg = state.lang === 'en' ? 'Safe & Organic IPM Steps' : state.lang === 'hi' ? 'सुरक्षित व जैविक उपाय' : 'સુરક્ષિત અને જૈવિક ઉપાયો';
+ const lblChem = state.lang === 'en' ? 'Chemical Caution' : state.lang === 'hi' ? 'रासायनिक सावधानी' : 'રાસાયણિક સાવચેતી';
+ const lblPhi = state.lang === 'en' ? `Pre-Harvest Wait: ~${phiDays} days` : state.lang === 'hi' ? `तुड़ाई प्रतीक्षा (PHI): ~${phiDays} दिन` : `ઉતારતા પહેલાં અંતર (PHI): ~${phiDays} દિવસ`;
+ const lblFollow = state.lang === 'en' ? 'Tap a follow-up question:' : state.lang === 'hi' ? 'आगे पूछने के लिए टैप करें:' : 'વધુ ચોક્કસ નિદાન માટે પૂછો:';
+ const wxChip = weatherFused
+ ? `<span class="text-[10px] font-bold bg-sky-100 text-sky-900 px-2 py-0.5 rounded-full">🌦️ ${escapeHtml(state.lang === 'en' ? 'Weather-Fused' : state.lang === 'hi' ? 'मौसम-युक्त AI' : 'હવામાન-આધારિત AI')}</span>`
+ : '';
+
+ return `
+ <div class="space-y-3">
+ <div class="flex flex-wrap items-start justify-between gap-2">
+ <div class="space-y-1">
+ <div class="font-extrabold text-slate-900 text-sm sm:text-base">🩺 ${escapeHtml(c.disease_name || fallbackTitle)}</div>
+ <div class="flex flex-wrap items-center gap-1.5">
+ <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${sevStyle}">${escapeHtml(sevLabel)}</span>
+ <span class="text-[10px] font-bold bg-farm-100 text-farm-900 px-2 py-0.5 rounded-full">${escapeHtml(bioBadge)}</span>
+ ${wxChip}
+ </div>
+ </div>
+ <div class="text-right shrink-0 bg-white px-2.5 py-1.5 rounded-xl border border-slate-200">
+ <div class="text-[10px] text-slate-500 font-semibold">${escapeHtml(state.lang === 'en' ? 'Confidence' : state.lang === 'hi' ? 'विश्वसनीयता' : 'ચોકસાઈ')}</div>
+ <div class="text-xs font-extrabold text-farm-800">${conf}%</div>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-1">
+ <div class="text-xs font-bold text-slate-900">1) ${escapeHtml(lblCause)}</div>
+ <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(c.probable_cause || '-')}</p>
+ ${c.weather_factor_note ? `<div class="mt-1.5 text-[11px] font-semibold text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1.5">🌦️ ${escapeHtml(c.weather_factor_note)}</div>` : ''}
+ </div>
+
+ ${steps.length ? `<div class="bg-white rounded-xl p-3 border border-emerald-200 space-y-1.5">
+ <div class="text-xs font-bold text-emerald-900">2) ${escapeHtml(lblOrg)}</div>
+ <ol class="list-decimal pl-4 space-y-1 text-xs sm:text-sm text-slate-700">${steps.map((st) => `<li>${escapeHtml(st)}</li>`).join('')}</ol>
+ </div>` : ''}
+
+ <div class="bg-amber-50 rounded-xl p-3 border border-amber-200 space-y-1.5">
+ <div class="flex flex-wrap items-center justify-between gap-1">
+ <span class="text-xs font-bold text-amber-950">3) ${escapeHtml(lblChem)}</span>
+ <span class="text-[10px] font-extrabold bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">⏱️ ${escapeHtml(lblPhi)}</span>
+ </div>
+ <p class="text-xs text-amber-950 leading-relaxed">${escapeHtml(c.chemical_caution || '-')}</p>
+ </div>
+
+ ${followUps.length ? `<div class="space-y-1.5">
+ <div class="text-[11px] font-bold text-slate-600">💬 ${escapeHtml(lblFollow)}</div>
+ <div class="flex flex-wrap gap-1.5">${followUps.map((fq) => `<button type="button" data-action="ai-followup-ask" data-q="${escapeHtml(fq)}" class="text-left text-[11px] font-semibold bg-white hover:bg-farm-50 text-farm-900 border border-farm-200 px-2.5 py-1.5 rounded-xl transition">${escapeHtml(fq)} →</button>`).join('')}</div>
+ </div>` : ''}
+ ${diagInfoHtml || ''}
+ </div>
+ ${renderAiMetadataBlock(meta)}
+ `;
+ }
+
  async function runAiDoctor() {
  const out = document.getElementById('ai-doctor-output');
  if (!out) return;
@@ -3795,9 +3330,10 @@
 
  try {
  if (navigator.onLine) {
+ const wxPayload = getLiveWeatherTelemetryPayload();
  const { data, error } = await withRetry(() =>
  sb.functions.invoke(CONFIG.AI_EDGE_FUNCTION, {
- body: { mode: 'doctor', lang: state.lang, crop, symptom, extra }
+ body: { mode: 'doctor', lang: state.lang, crop, symptom, extra, weather: wxPayload }
  }), 1, 400
  );
  if (reqId !== latestDoctorReqId) return;
@@ -3809,19 +3345,16 @@
  source: cleanText(metaRaw.source || payload.source, 140) || 'Khedut Setu AI Crop Doctor',
  last_updated: metaRaw.last_updated || new Date().toISOString()
  });
- const summaryText = cleanMultilineText(payload.summary, 2000);
+ const summaryText = cleanMultilineText(payload.summary, 2200);
  const diagInfo = (payload.ai_diagnostic && payload.ai_diagnostic !== 'ok' && isStrictAdminReady())
  ? `<div class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">⚙️ Admin AI Log: ${escapeHtml(cleanText(payload.ai_diagnostic, 120))}</div>`
  : '';
  lastAiSpokenText = summaryText;
- out.innerHTML = `
- <div class="space-y-2">
- <div class="font-bold text-slate-900 text-sm">🩺 ${escapeHtml(crop)}</div>
- <div class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(summaryText)}</div>
- ${diagInfo}
- </div>
- ${renderAiMetadataBlock(resolvedMeta)}
- `;
+ if (payload.clinical && typeof payload.clinical === 'object') {
+ out.innerHTML = renderClinicalAiCard(payload.clinical, crop, Boolean(payload.weather_fused), diagInfo, resolvedMeta);
+ } else {
+ out.innerHTML = `<div class="space-y-2"><div class="font-bold text-slate-900 text-sm">🩺 ${escapeHtml(crop)}</div><div class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(summaryText)}</div>${diagInfo}</div>${renderAiMetadataBlock(resolvedMeta)}`;
+ }
  return;
  }
  }
@@ -3931,7 +3464,7 @@
  return;
  }
  }
- const effectiveMime = isImg ? 'image/jpeg' : (resolvedMime || 'text/plain');
+ const effectiveMime = isImg ? (processedFile.type === 'image/webp' ? 'image/webp' : 'image/jpeg') : (resolvedMime || 'text/plain');
  const effectiveSize = processedFile.size || file.size;
  const reader = new FileReader();
  reader.onload = () => {
@@ -3983,12 +3516,14 @@
 
  try {
  if (navigator.onLine) {
+ const wxPayload = getLiveWeatherTelemetryPayload();
  const { data, error } = await withRetry(() =>
  sb.functions.invoke(CONFIG.AI_EDGE_FUNCTION, {
  body: {
  mode: 'multimodal',
  lang: state.lang,
  question,
+ weather: wxPayload,
  fileName: fileObj?.name || null,
  fileType: fileObj?.type || null,
  fileBase64: fileObj?.base64 || null
@@ -4005,14 +3540,15 @@
  source: cleanText(metaRaw.source || payload.source, 140) || 'Khedut Setu Multimodal AI Engine',
  last_updated: metaRaw.last_updated || new Date().toISOString()
  });
+ const diagInfo = (payload.ai_diagnostic && payload.ai_diagnostic !== 'ok' && isStrictAdminReady())
+ ? `<div class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">⚙️ Admin AI Log: ${escapeHtml(cleanText(payload.ai_diagnostic, 120))}</div>`
+ : '';
  lastAiSpokenText = summaryText;
- out.innerHTML = `
- <div class="space-y-2">
- <div class="font-bold text-slate-900 text-sm">${escapeHtml(state.lang === 'en' ? '🤖 AI Solution' : state.lang === 'hi' ? '🤖 AI समाधान' : '🤖 AI નિરાકરણ')} ${fileObj ? `(${escapeHtml(fileObj.name)})` : ''}</div>
- <p class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(summaryText)}</p>
- </div>
- ${renderAiMetadataBlock(resolvedMeta)}
- `;
+ if (payload.clinical && typeof payload.clinical === 'object') {
+ out.innerHTML = renderClinicalAiCard(payload.clinical, fileObj?.name || 'AI Advisory', Boolean(payload.weather_fused), diagInfo, resolvedMeta);
+ } else {
+ out.innerHTML = `<div class="space-y-2"><div class="font-bold text-slate-900 text-sm">${escapeHtml(state.lang === 'en' ? '🤖 AI Solution' : state.lang === 'hi' ? '🤖 AI समाधान' : '🤖 AI નિરાકરણ')} ${fileObj ? `(${escapeHtml(fileObj.name)})` : ''}</div><p class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(summaryText)}</p>${diagInfo}</div>${renderAiMetadataBlock(resolvedMeta)}`;
+ }
  return;
  }
  }
@@ -4277,16 +3813,104 @@
  return { district: best, distanceKm: Math.round(bestKm) };
  }
 
+ function normalizeIndicSearch(str) {
+ return cleanText(str, 70)
+ .replace(/\u0AC0/g, '\u0ABF') // ી -> િ
+ .replace(/\u0AC2/g, '\u0AC1') // ૂ -> ુ
+ .replace(/\u0A88/g, '\u0A87') // ઈ -> ઇ
+ .replace(/\u0A8A/g, '\u0A89') // ઊ -> ઉ
+ .replace(/\u0940/g, '\u093F') // Hindi ी -> ि
+ .replace(/\u0942/g, '\u0941') // Hindi ू -> ु
+ .replace(/\s+/g, ' ')
+ .trim();
+ }
+
+ function transliterateGujaratiToLatin(input) {
+ if (!/[\u0A80-\u0AFF]/.test(input)) return '';
+ const cons = {
+ 'ક':'k','ખ':'kh','ગ':'g','ઘ':'gh','ઙ':'ng','ચ':'ch','છ':'chh','જ':'j','ઝ':'jh','ઞ':'ny',
+ 'ટ':'t','ઠ':'th','ડ':'d','ઢ':'dh','ણ':'n','ત':'t','થ':'th','દ':'d','ધ':'dh','ન':'n',
+ 'પ':'p','ફ':'f','બ':'b','ભ':'bh','મ':'m','ય':'y','ર':'r','લ':'l','ળ':'l','વ':'v',
+ 'શ':'sh','ષ':'sh','સ':'s','હ':'h'
+ };
+ const indV = {
+ 'અ':'a','આ':'a','ઇ':'i','ઈ':'i','ઉ':'u','ઊ':'u','ઋ':'ru','એ':'e','ઐ':'ai','ઓ':'o','ઔ':'au','ઑ':'o'
+ };
+ const matra = {
+ 'ા':'a','િ':'i','ી':'i','ુ':'u','ૂ':'u','ૃ':'ru','ે':'e','ૈ':'ai','ો':'o','ૌ':'au','ૉ':'o','ૅ':'e'
+ };
+ let out = '';
+ const chars = Array.from(input);
+ for (let i = 0; i < chars.length; i++) {
+ const ch = chars[i];
+ const next = chars[i + 1] || '';
+ if (cons[ch]) {
+ out += cons[ch];
+ if (next === '્') { i++; continue; }
+ if (matra[next]) { out += matra[next]; i++; continue; }
+ const isEnd = !next || next === ' ' || next === ',' || next === '-';
+ if (!isEnd) out += 'a';
+ } else if (indV[ch]) {
+ out += indV[ch];
+ } else if (ch === 'ં') {
+ out += 'n';
+ } else if (ch === 'ઃ') {
+ out += 'h';
+ } else if (/[a-zA-Z0-9\s,\-]/.test(ch)) {
+ out += ch;
+ }
+ }
+ return out.replace(/\s+/g, ' ').trim();
+ }
+
+
+ function findNearestLocalTown(lat, lon) {
+ const toRad = (deg) => (deg * Math.PI) / 180;
+ let best = null;
+ let bestKm = Infinity;
+ for (const t of GUJ_LOCAL_TOWNS) {
+ const dLat = toRad(t.lat - lat), dLon = toRad(t.lon - lon);
+ const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat)) * Math.cos(toRad(t.lat)) * Math.sin(dLon / 2) ** 2;
+ const km = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+ if (km < bestKm) { bestKm = km; best = t; }
+ }
+ return best && bestKm <= 18 ? { town: best, distanceKm: Math.round(bestKm) } : null;
+ }
+
  async function reverseGeocodePlaceName(lat, lon) {
+ // 1) P1: Backend-proxied reverse geocode (compliant Nominatim User-Agent + 7-day DB cache)
  try {
- const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=${encodeURIComponent(state.lang)}`);
- if (!r.ok) return null;
+ const { data, error } = await withRetry(() =>
+ sb.functions.invoke(CONFIG.AI_EDGE_FUNCTION, { body: { mode: 'reverse_geocode', lat, lon } }), 0, 200, 9000
+ );
+ if (!error && data && data.ok && (data.locality || data.district)) {
+ const locV = localizePlace(data.locality || '');
+ const locD = localizePlace(data.district || '');
+ const full = (locD && locV && !locV.includes(locD)) ? `${locV}, ${locD}` : (locV || locD);
+ if (full) return { full, locality: data.locality || data.district, districtEn: data.district || data.locality };
+ }
+ } catch {}
+ // 2) Direct BigDataCloud client fallback (no OSM policy conflict)
+ try {
+ const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=en`);
+ if (r.ok) {
  const d = await r.json();
- const locName = cleanText(d?.locality || d?.city || '', 60);
- const adminArea = cleanText(d?.city && d.city !== d.locality ? d.city : (d?.principalSubdivision || ''), 50);
- const full = [locName, adminArea].filter(Boolean).join(', ');
- return full ? { full, locality: locName || adminArea } : null;
- } catch { return null; }
+ const locRaw = cleanText(d?.locality || d?.city || '', 60);
+ const distRaw = cleanText(d?.city && d.city !== d.locality ? d.city : (d?.principalSubdivision || ''), 50);
+ const locV = localizePlace(locRaw);
+ const locD = localizePlace(distRaw);
+ const full = (locD && locV && !locV.includes(locD)) ? `${locV}, ${locD}` : (locV || locD);
+ if (full) return { full, locality: locRaw || distRaw, districtEn: distRaw || locRaw };
+ }
+ } catch {}
+ // 3) Local Gujarat Taluka/Town coordinate fallback (zero-network-dependency)
+ const nearTown = findNearestLocalTown(lat, lon);
+ if (nearTown) {
+ const nm = nearTown.town[state.lang] || nearTown.town.gu;
+ const dm = localizePlace(nearTown.town.dist);
+ return { full: `${nm} (${dm})`, locality: nearTown.town.en, districtEn: nearTown.town.dist };
+ }
+ return null;
  }
 
  async function searchWeatherPlace() {
@@ -4300,21 +3924,49 @@
  if (!navigator.onLine) { showToast(tr('offline_msg'), 'error'); return; }
  if (btn) btn.disabled = true;
  try {
- const tryQueries = [rawQ];
- const guTrans = {
- 'ખંભાત': 'Khambhat', 'જલુંધ': 'Jalundh', 'કલમસર': 'Kalamsar', 'બોરસદ': 'Borsad', 'પેટલાદ': 'Petlad',
- 'આણંદ': 'Anand', 'ઉમરેઠ': 'Umreth', 'તારાપુર': 'Tarapur', 'સોજિત્રા': 'Sojitra', 'આંકલાવ': 'Anklav',
- 'નડિયાદ': 'Nadiad', 'કપડવંજ': 'Kapadvanj', 'મહુધા': 'Mahudha', 'ઠાસરા': 'Thasra', 'માતર': 'Matar',
- 'ઊંઝા': 'Unjha', 'ગોંડલ': 'Gondal', 'ડીસા': 'Deesa', 'પાલનપુર': 'Palanpur', 'જંબુસર': 'Jambusar',
- 'બારડોલી': 'Bardoli', 'મહુવા': 'Mahuva', 'જેતપુર': 'Jetpur', 'ધોરાજી': 'Dhoraji', 'વેરાવળ': 'Veraval',
- 'બાવળા': 'Bavla', 'ધોળકા': 'Dholka', 'સાણંદ': 'Sanand', 'કડી': 'Kadi', 'વિસનગર': 'Visnagar',
- 'અંકલેશ્વર': 'Ankleshwar', 'પાદરા': 'Padra', 'કરજણ': 'Karjan', 'ડભોઇ': 'Dabhoi', 'મોડાસા': 'Modasa',
- 'હિંમતનગર': 'Himmatnagar', 'ગોધરા': 'Godhra', 'વાંકાનેર': 'Wankaner', 'હળવદ': 'Halvad', 'ભુજ': 'Bhuj',
- 'અંજાર': 'Anjar', 'ધર્મજ': 'Dharmaj', 'રાજકોટ': 'Rajkot', 'સુરત': 'Surat', 'વડોદરા': 'Vadodara',
- 'અમદાવાદ': 'Ahmedabad', 'ભાવનગર': 'Bhavnagar', 'જૂનાગઢ': 'Junagadh', 'જામનગર': 'Jamnagar', 'અમરેલી': 'Amreli'
+ const normQ = normalizeIndicSearch(rawQ);
+ // Check instant local Gujarat town list first (handles all short/long vowel spelling variants like સોજીત્રા / સોજિત્રા!)
+ const localHit = GUJ_LOCAL_TOWNS.find((t) =>
+ normalizeIndicSearch(t.gu) === normQ ||
+ normalizeIndicSearch(t.hi) === normQ ||
+ t.en.toLowerCase() === rawQ.toLowerCase()
+ );
+ if (localHit) {
+ const lbl = `${localHit[state.lang] || localHit.gu}, ${localizePlace(localHit.dist)}`;
+ state.weatherLat = localHit.lat;
+ state.weatherLon = localHit.lon;
+ state.weatherNearestDistEn = localHit.dist;
+ const wSel = document.getElementById('weather-city-select');
+ if (wSel) wSel.dataset.userEdited = '1';
+ await loadLiveWeather(true, localHit.lat, localHit.lon, lbl);
+ return;
+ }
+
+ const guTransNorm = {
+ 'ખંભાત':'Khambhat','જલુંધ':'Jalundh','કલમસર':'Kalamsar','બોરસદ':'Borsad','પેટલાદ':'Petlad',
+ 'આણંદ':'Anand','ઉમરેઠ':'Umreth','તારાપુર':'Tarapur','સોજિત્રા':'Sojitra','આંકલાવ':'Anklav',
+ 'નડિયાદ':'Nadiad','કપડવંજ':'Kapadvanj','મહુધા':'Mahudha','ઠાસરા':'Thasra','માતર':'Matar',
+ 'વસો':'Vaso','કઠલાલ':'Kathlal','ઊંઝા':'Unjha','ગોંડલ':'Gondal','ડિસા':'Deesa','પાલનપુર':'Palanpur',
+ 'જંબુસર':'Jambusar','બારડોલિ':'Bardoli','મહુવા':'Mahuva','જેતપુર':'Jetpur','ધોરાજિ':'Dhoraji',
+ 'વેરાવળ':'Veraval','બાવળા':'Bavla','ધોળકા':'Dholka','સાણંદ':'Sanand','કડિ':'Kadi','વિસનગર':'Visnagar',
+ 'અંકલેશ્વર':'Ankleshwar','પાદરા':'Padra','કરજણ':'Karjan','ડભોઇ':'Dabhoi','મોડાસા':'Modasa',
+ 'હિંમતનગર':'Himmatnagar','ગોધરા':'Godhra','વાંકાનેર':'Wankaner','હળવદ':'Halvad','ભુજ':'Bhuj',
+ 'અંજાર':'Anjar','ધર્મજ':'Dharmaj','રાજકોટ':'Rajkot','સુરત':'Surat','વડોદરા':'Vadodara',
+ 'અમદાવાદ':'Ahmedabad','ભાવનગર':'Bhavnagar','જુનાગઢ':'Junagadh','જામનગર':'Jamnagar','અમરેલિ':'Amreli',
+ 'દામનગર':'Damnagar','સાવરકુંડલા':'Savarkundla','બાબરા':'Babra','લાઠિ':'Lathi','તળાજા':'Talaja',
+ 'પાલિતાણા':'Palitana','બોટાદ':'Botad','ધ્રાંગધ્રા':'Dhrangadhra','લિંબડિ':'Limbdi','કોડિનાર':'Kodinar',
+ 'ઉના':'Una','કેશોદ':'Keshod','માંગરોળ':'Mangrol','થરાદ':'Tharad','ધાનેરા':'Dhanera','રાધનપુર':'Radhanpur',
+ 'સિદ્ધપુર':'Sidhpur','ઇડર':'Idar','તલોદ':'Talod','બાયડ':'Bayad','લુણાવાડા':'Lunawada','હાલોલ':'Halol',
+ 'બોડેલિ':'Bodeli','વાપિ':'Vapi','પારડિ':'Pardi','સોનગઢ':'Songadh','વ્યારા':'Vyara','બિલિમોરા':'Bilimora'
  };
- if (guTrans[rawQ]) tryQueries.unshift(guTrans[rawQ]);
+ const tryQueries = [];
+ if (guTransNorm[normQ]) tryQueries.push(guTransNorm[normQ]);
+ const translit = transliterateGujaratiToLatin(rawQ);
+ if (translit && !tryQueries.includes(translit)) tryQueries.push(translit);
+ if (!tryQueries.includes(rawQ)) tryQueries.push(rawQ);
+
  let picked = null;
+ // 1) Open-Meteo Geocoding
  for (const q of tryQueries) {
  const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
  if (!r.ok) continue;
@@ -4324,21 +3976,51 @@
  picked = list.find((x) => x.country_code === 'IN' && /gujarat/i.test(String(x.admin1 || '')))
  || list.find((x) => x.country_code === 'IN')
  || list[0];
- if (picked) break;
+ if (picked) {
+ picked = {
+ lat: Number(picked.latitude),
+ lon: Number(picked.longitude),
+ name: cleanText(picked.name, 50),
+ admin: cleanText(picked.admin2 || picked.admin1 || '', 40)
+ };
+ break;
  }
  }
- if (!picked || !Number.isFinite(Number(picked.latitude)) || !Number.isFinite(Number(picked.longitude))) {
+ }
+
+ // 2) P1: Backend-proxied village geocode (compliant Nominatim User-Agent + 7-day DB cache)
+ if (!picked) {
+ for (const q of tryQueries.slice(0, 2)) {
+ try {
+ const { data, error } = await withRetry(() =>
+ sb.functions.invoke(CONFIG.AI_EDGE_FUNCTION, { body: { mode: 'geocode', query: q } }), 0, 200, 9000
+ );
+ if (!error && data && data.ok && data.place && Number.isFinite(Number(data.place.lat))) {
+ picked = {
+ lat: Number(data.place.lat),
+ lon: Number(data.place.lon),
+ name: cleanText(data.place.name || rawQ, 50),
+ admin: cleanText(data.place.admin || 'Gujarat', 40)
+ };
+ break;
+ }
+ } catch {}
+ }
+ }
+
+ if (!picked || !Number.isFinite(picked.lat) || !Number.isFinite(picked.lon)) {
  showToast(state.lang === 'en' ? `Place "${rawQ}" not found. Try nearby taluka or town name.` : state.lang === 'hi' ? `"${rawQ}" नहीं मिला। नज़दीकी तहसील या शहर का नाम लिखें।` : `"${rawQ}" સ્થળ મળ્યું નથી — નજીકના તાલુકા કે શહેરનું નામ લખી શોધો.`, 'error');
  return;
  }
- const lat = Number(picked.latitude), lon = Number(picked.longitude);
- const placeLabel = [cleanText(picked.name, 50), cleanText(picked.admin2 || picked.admin1 || '', 40)].filter(Boolean).join(', ');
- state.weatherLat = lat;
- state.weatherLon = lon;
- state.weatherNearestDistEn = cleanText(picked.admin2 || picked.name, 50) || findNearestWeatherDistrict(lat, lon).district.en.split('(')[0].trim();
+ const locNm = localizePlace(picked.name);
+ const locAd = localizePlace(picked.admin);
+ const placeLabel = (locAd && locNm && !locNm.includes(locAd)) ? `${locNm}, ${locAd}` : (locNm || rawQ);
+ state.weatherLat = picked.lat;
+ state.weatherLon = picked.lon;
+ state.weatherNearestDistEn = picked.admin || picked.name || findNearestWeatherDistrict(picked.lat, picked.lon).district.en.split('(')[0].trim();
  const wSel = document.getElementById('weather-city-select');
  if (wSel) wSel.dataset.userEdited = '1';
- await loadLiveWeather(true, lat, lon, placeLabel);
+ await loadLiveWeather(true, picked.lat, picked.lon, placeLabel);
  } catch {
  showToast(state.lang === 'en' ? 'Unable to search place right now.' : state.lang === 'hi' ? 'अभी स्थान नहीं खोजा जा सका।' : 'હાલ સ્થળ શોધી શકાયું નથી.', 'error');
  } finally {
@@ -4364,6 +4046,7 @@
  const nearName = nearest.district[state.lang] || nearest.district.gu;
  state.weatherNearestDistEn = nearest.district.en.split('(')[0].trim();
  const rev = navigator.onLine ? await reverseGeocodePlaceName(lat, lon) : null;
+ if (rev?.districtEn) state.weatherNearestDistEn = rev.districtEn;
  const latTxt = lat.toFixed(2), lonTxt = lon.toFixed(2);
  const gpsLbl = rev?.full
  ? `GPS • ${rev.full}`
@@ -4859,6 +4542,21 @@
  }
  }
 
+ function buildTrendSparklineSvg(points) {
+ if (!Array.isArray(points) || points.length < 2) return '';
+ const vals = points.map((v) => Number(v) || 0).filter((v) => v > 0);
+ if (vals.length < 2) return '';
+ const min = Math.min(...vals), max = Math.max(...vals), span = Math.max(1, max - min);
+ const w = 66, h = 20, pad = 2;
+ const coords = vals.map((v, i) => {
+ const x = pad + (i / (vals.length - 1)) * (w - pad * 2);
+ const y = h - pad - ((v - min) / span) * (h - pad * 2);
+ return `${x.toFixed(1)},${y.toFixed(1)}`;
+ }).join(' ');
+ const stroke = vals[vals.length - 1] >= vals[0] ? '#059669' : '#dc2626';
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" class="inline-block align-middle"><polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords}"/></svg>`;
+ }
+
  function renderApmcRates() {
  const box = document.getElementById('apmc-list'); if (!box) return;
  const term = cleanText(document.getElementById('apmc-search')?.value, 60).toLowerCase();
@@ -4948,6 +4646,20 @@
  <div class="bg-farm-50 p-2 rounded-xl border border-farm-200"><div class="text-[10px] text-farm-700 font-semibold">${escapeHtml(tr('apmc_modal'))}</div><div class="font-extrabold text-farm-800 text-sm">₹${formatSafeInr(modalVal)}</div></div>
  <div class="bg-amber-50 p-2 rounded-xl"><div class="text-[10px] text-amber-700">${escapeHtml(tr('apmc_max'))}</div><div class="font-bold text-amber-800 text-sm">₹${formatSafeInr(maxVal)}</div></div>
  </div>
+ ${(() => {
+ const mspBase = Number(r.msp_per_mann) || lookupLocalMspMann(`${r.crop_name_en || ''} ${r.crop_name_gu || ''}`) || 0;
+ const mspDisp = mspBase > 0 ? Math.round(mspBase * mult) : 0;
+ const diffDisp = mspDisp > 0 && modalVal > 0 ? (modalVal - mspDisp) : null;
+ const mspHtml = mspDisp > 0 && diffDisp !== null
+ ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${diffDisp >= 0 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'}">🏛️ MSP ₹${formatSafeInr(mspDisp)} (${diffDisp >= 0 ? '+' : '-'}₹${formatSafeInr(Math.abs(diffDisp))})</span>`
+ : '';
+ const sparkSvg = buildTrendSparklineSvg(r.trend_7d);
+ const pct = typeof r.pct_change_7d === 'number' ? r.pct_change_7d : null;
+ const trendHtml = sparkSvg
+ ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-full">${sparkSvg}${pct !== null ? `<span class="${pct >= 0 ? 'text-emerald-700' : 'text-red-700'}">${pct >= 0 ? '+' : ''}${pct}%</span>` : ''}</span>`
+ : '';
+ return (mspHtml || trendHtml) ? `<div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">${mspHtml}${trendHtml}</div>` : '';
+ })()}
  <div class="pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
  <div class="flex gap-1.5">
  <button type="button" data-action="share-mandi-rate" data-id="${escapeHtml(r.id)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold">${escapeHtml(tr('btn_share_card'))}</button>
@@ -5012,6 +4724,13 @@
  approval_status: isAdm ? 'approved' : 'pending'
  };
  if (!isEdit) payload.submitted_by = state.user.id;
+ if (!navigator.onLine && !isEdit && window.KS_DB) {
+ await window.KS_DB.enqueueOutbox('apmc_rates', 'insert', payload, cropNm);
+ await refreshOutboxBadge();
+ closeModal('mandi-rate-modal');
+ showToast(state.lang === 'en' ? '📦 Saved offline! Will auto-sync when online.' : state.lang === 'hi' ? '📦 ऑफ़लाइन सेव हुआ! नेट आते ही अपने आप सिंक होगा।' : '📦 ઑફલાઇન સેવ થયું! ઇન્ટરનેટ ચાલુ થતાં જ આપમેળે સિંક થઈ જશે.');
+ return;
+ }
  const execWrite = (body) => isEdit
  ? withRetry(() => sb.from('apmc_rates').update(body).eq('id', editId).select('id'))
  : withRetry(() => sb.from('apmc_rates').insert(body).select('id'));
@@ -5688,7 +5407,7 @@
  const id = el.getAttribute('data-id');
  if (!state.user || !isValidUUID(id) || !checkRateLimit('sold_' + id, 1200)) return;
  const okMsg = state.lang === 'en' ? 'Mark this produce listing as Sold?' : state.lang === 'hi' ? 'क्या इस उपज को बिक गया (Sold) चिह्नित करें?' : 'શું આ ઉપજને વેચાઈ ગયેલ (Sold) તરીકે માર્ક કરવી છે?';
- if (!window.confirm(okMsg)) return;
+ if (!(await ksConfirmDialog(okMsg))) return;
  const { data, error } = await withRetry(() => sb.from('products').update({ status: 'sold' }).eq('id', id).eq('seller_id', state.user.id).select('id'));
  if (error) { showToast(error.message || tr('toast_del_fail'), 'error'); return; }
  if (!Array.isArray(data) || data.length === 0) { showToast(tr('toast_rls_blocked'), 'error'); return; }
@@ -5698,7 +5417,7 @@
  const id = el.getAttribute('data-id');
  if (!state.user || !isValidUUID(id) || !checkRateLimit('del_my_' + id, 1200)) return;
  const delMsg = state.lang === 'en' ? 'Permanently delete your crop listing?' : state.lang === 'hi' ? 'क्या आप वाकई अपनी यह उपज डिलीट करना चाहते हैं?' : 'શું તમે ખરેખર તમારી આ ઉપજ કાયમ માટે ડિલીટ કરવા માંગો છો?';
- if (!window.confirm(delMsg)) return;
+ if (!(await ksConfirmDialog(delMsg))) return;
  const targetProd = state.myProducts.find((x) => x.id === id);
  const imgCleanup = Array.isArray(targetProd?.image_paths)
    ? targetProd.image_paths.filter((p) => typeof p === 'string' && p && !p.startsWith('http') && !p.includes('..') && !p.startsWith('/'))
@@ -5714,6 +5433,25 @@
  else if (a === 'open-voice') { openModal('voice-modal'); startVoiceListening(); }
  else if (a === 'toggle-voice-listen') startVoiceListening();
  else if (a === 'voice-example') processVoiceCommand(el.getAttribute('data-text'));
+ else if (a === 'apply-sw-update') {
+ document.getElementById('sw-update-banner')?.classList.add('hidden');
+ window.__ksUserApprovedReload = true;
+ if (window.__ksPendingSw) { window.__ksPendingSw.postMessage({ type: 'SKIP_WAITING' }); }
+ else { window.location.reload(); }
+ }
+ else if (a === 'dismiss-sw-update') { document.getElementById('sw-update-banner')?.classList.add('hidden'); }
+ else if (a === 'sync-outbox-now') { await flushOfflineOutbox(true); }
+ else if (a === 'ks-confirm-ok') { resolveKsConfirm(true); }
+ else if (a === 'ks-confirm-cancel') { resolveKsConfirm(false); }
+ else if (a === 'ai-followup-ask') {
+ const fq = cleanText(el.getAttribute('data-q'), 300);
+ if (fq) {
+ switchAiSubtab('multimodal');
+ const qEl = document.getElementById('ai-multi-query');
+ if (qEl) qEl.value = fq;
+ runAiMultimodal();
+ }
+ }
  else if (a === 'close-modal') { if (el.getAttribute('data-modal') === 'voice-modal') stopVoiceListening(); closeModal(el.getAttribute('data-modal')); }
  });
 
@@ -5875,9 +5613,10 @@
  if (fileInput && fileInput.files && fileInput.files[0]) {
  const cleanBlob = await sanitizeAndVerifyImage(fileInput.files[0]);
  if (cleanBlob) {
- const safeFileName = `${state.user.id}/${safeUUID()}.jpg`;
+ const imgExt = cleanBlob.type === 'image/webp' ? 'webp' : 'jpg';
+ const safeFileName = `${state.user.id}/${safeUUID()}.${imgExt}`;
  const upRes = await sb.storage.from('product-images').upload(safeFileName, cleanBlob, {
- contentType: 'image/jpeg',
+ contentType: cleanBlob.type || 'image/jpeg',
  upsert: false
  });
  if (upRes.error) throw upRes.error;
@@ -5937,7 +5676,7 @@
  return;
  }
  await withSubmitLock(e.target, async () => {
- const { error } = await withRetry(() => sb.from('buyer_requests').insert({
+ const reqBody = {
  buyer_id: state.user.id,
  product_required: reqProd,
  required_quantity: reqQty,
@@ -5946,7 +5685,15 @@
  district: reqDist,
  contact_number: ph,
  buyer_name: cleanText(state.profile?.full_name || state.user.email, 80)
- }));
+ };
+ if (!navigator.onLine && window.KS_DB) {
+ await window.KS_DB.enqueueOutbox('buyer_requests', 'insert', reqBody, reqProd);
+ await refreshOutboxBadge();
+ e.target.reset(); closeModal('add-request-modal');
+ showToast(state.lang === 'en' ? '📦 Saved offline! Will auto-sync when online.' : state.lang === 'hi' ? '📦 ऑफ़लाइन सेव हुआ! नेट आते ही अपने आप सिंक होगा।' : '📦 ઑફલાઇન સેવ થયું! ઇન્ટરનેટ આવતા જ સિંક થઈ જશે.');
+ return;
+ }
+ const { error } = await withRetry(() => sb.from('buyer_requests').insert(reqBody));
  if (error) showToast(error.message, 'error');
  else { e.target.reset(); closeModal('add-request-modal'); showToast(tr('toast_saved')); loadBuyerRequests(); }
  });
@@ -5978,13 +5725,18 @@
 
  function syncOnline(reloadIfOnline = true) {
  document.getElementById('offline-banner')?.classList.toggle('hidden', navigator.onLine);
- if (reloadIfOnline && navigator.onLine) loadProducts().catch(() => {});
+ refreshOutboxBadge().catch(() => {});
+ if (reloadIfOnline && navigator.onLine) {
+ flushOfflineOutbox(false).catch(() => {});
+ loadProducts().catch(() => {});
+ }
  }
  window.addEventListener('online', () => syncOnline(true));
  window.addEventListener('offline', () => syncOnline(false));
- document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { stopVoiceListening(); CONFIG.ALLOWED_MODALS.forEach(closeModal); } });
+ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (pendingConfirmResolve) { resolveKsConfirm(false); return; } stopVoiceListening(); CONFIG.ALLOWED_MODALS.forEach(closeModal); } });
 
  async function initApp() {
+ await hydrateIdbCacheKeys();
  syncOnline(false);
  setLang(state.lang);
 
@@ -6081,6 +5833,7 @@
      const qTab = new URLSearchParams(window.location.search).get('tab');
      if (qTab === 'weather') { switchTab('yard'); switchYardSubtab('weather'); }
      else if (qTab === 'schemes') { switchTab('yard'); switchYardSubtab('schemes'); }
+     else if (qTab === 'tools') { switchTab('yard'); switchYardSubtab('tools'); }
      else if (qTab && CONFIG.ALLOWED_TABS.includes(qTab)) { switchTab(qTab); }
    } catch {}
  }).catch((err) => ksLogError('initApp', err));

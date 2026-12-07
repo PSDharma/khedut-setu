@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "KHEDUT SETU AI v9.3 PRO — ખેડૂત સેતુ",
+  "name": "KHEDUT SETU AI v10.0 PRO — ખેડૂત સેતુ",
   "short_name": "KHEDUT SETU",
-  "description": "All-India Live Mandi Rates, Live GPS Farm Weather & Spray Advisor, Agri Inputs, Direct UPI & AI Crop Advisor",
+  "description": "AI-Native Precision Agriculture OS — All-India Live Mandi Rates + 7-Day Trends, Hyperlocal Weather-Fused Crop Doctor, Offline Sync & Direct UPI",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -45,6 +45,18 @@
       "name": "હવામાન & છંટકાવ",
       "short_name": "હવામાન",
       "url": "./?tab=weather",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "ખેતી કેલ્ક્યુલેટર",
+      "short_name": "કેલ્ક્યુલેટર",
+      "url": "./?tab=tools",
       "icons": [
         {
           "src": "./icon-192.png",
