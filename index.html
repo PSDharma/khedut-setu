@@ -7,8 +7,8 @@
  <meta name="referrer" content="strict-origin-when-cross-origin" />
  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://oqldgdnqypykbddwtwvq.supabase.co; connect-src 'self' https://oqldgdnqypykbddwtwvq.supabase.co wss://oqldgdnqypykbddwtwvq.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net; manifest-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
 
- <title>KHEDUT SETU AI v10.0 PRO — ખેડૂત સેતુ | All-India સ્માર્ટ AI કૃષિ બજાર</title>
- <meta name="description" content="KHEDUT SETU AI v10.0 PRO — All-India દૈનિક મંડી ભાવ, શાકભાજી, ફળ, ફૂલ, કઠોળ, અનાજ, દવા-બિયારણ-યંત્ર, Direct UPI અને AI સલાહકાર." />
+ <title>KHEDUT SETU AI v11.0 PRO — ખેડૂત સેતુ | All-India સ્માર્ટ AI કૃષિ બજાર</title>
+ <meta name="description" content="KHEDUT SETU AI v11.0 PRO — All-India દૈનિક મંડી ભાવ, શાકભાજી, ફળ, ફૂલ, કઠોળ, અનાજ, દવા-બિયારણ-યંત્ર, Direct UPI અને AI સલાહકાર." />
  <meta name="theme-color" content="#0b4f52" id="meta-theme-color" />
  <script>
  try {
@@ -346,7 +346,7 @@
  <div class="min-w-0 flex-1">
  <h1 class="text-[13px] sm:text-lg font-extrabold leading-tight tracking-tight sm:tracking-wide flex items-center gap-1">
  <span class="truncate">KHEDUT SETU</span>
- <span class="shrink-0 text-[9px] sm:text-[10px] font-extrabold ks-pro-badge px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm"><span class="hidden sm:inline">⚡ PRO </span>v10.0</span>
+ <span class="shrink-0 text-[9px] sm:text-[10px] font-extrabold ks-pro-badge px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm"><span class="hidden sm:inline">⚡ PRO </span>v11.0</span>
  </h1>
  <p class="text-[10px] sm:text-[11px] text-teal-100/90 leading-tight truncate" data-i18n="tagline"></p>
  </div>
@@ -418,7 +418,7 @@
  <div class="space-y-1.5">
  <div class="inline-flex items-center gap-2 text-[11px] font-bold bg-black/25 border border-amber-300/35 px-3 py-1 rounded-full text-amber-200">
  <span class="ks-live-dot"></span>
- <span>KHEDUT SETU v10.0 PRO</span>
+ <span>KHEDUT SETU v11.0 PRO</span>
  <span class="text-teal-200/80">•</span>
  <span data-i18n="ai_badge_sub"></span>
  </div>
@@ -801,9 +801,10 @@
  <h3 class="font-bold text-slate-900 text-base" data-i18n="kcc_calc_title"></h3>
  <p class="text-xs text-slate-500" data-i18n="kcc_calc_sub"></p>
  </div>
- <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
  <div><label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="kcc_amt_lbl"></label><input id="kcc-amount" type="number" step="any" min="1000" max="10000000" value="150000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
  <div><label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="kcc_months_lbl"></label><input id="kcc-months" type="number" min="1" max="60" value="12" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+ <div><label class="block text-xs font-semibold text-slate-600 mb-1" id="kcc-bank-lbl">🏦 બેંક પ્રકાર (Gujarat 0% / 4%)</label><select id="kcc-bank-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="gujarat_coop">ગુજરાત સહકારી બેંક (0% વ્યાજ)</option><option value="commercial">રાષ્ટ્રીયકૃત / અન્ય બેંક (4% વ્યાજ)</option></select></div>
  </div>
  <button type="button" data-action="calc-kcc-loan" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow" data-i18n="btn_calc_kcc"></button>
  <div id="kcc-calc-output" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm"></div>
@@ -836,6 +837,8 @@
  <div><label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fert_unit_lbl"></label><select id="fc-unit" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select></div>
  <div><label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fert_psrc_lbl"></label><select id="fc-psrc" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select></div>
  <div><label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fert_soil_lbl"></label><select id="fc-soil" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select></div>
+ <div><label class="block text-xs font-semibold text-slate-600 mb-1" id="fc-soil-p-lbl">🌱 Soil P (ફોસ્ફરસ)</label><select id="fc-soil-p" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="medium">મધ્યમ (100%)</option><option value="low">ઓછું (+25%)</option><option value="high">વધારે (-25%)</option></select></div>
+ <div><label class="block text-xs font-semibold text-slate-600 mb-1" id="fc-soil-k-lbl">🌱 Soil K (પોટાશ)</label><select id="fc-soil-k" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="medium">મધ્યમ (100%)</option><option value="low">ઓછું (+25%)</option><option value="high">વધારે (-25%)</option></select></div>
  </div>
  <button type="button" data-action="calc-fert-dose" class="bg-farm-700 hover:bg-farm-800 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow" data-i18n="btn_calc_fert"></button>
  <div id="fert-calc-output" class="bg-farm-50 border border-farm-200 rounded-2xl p-4 text-sm"></div>
@@ -1083,7 +1086,7 @@
  <div class="flex items-center gap-3 bg-farm-50 p-3 rounded-2xl border border-farm-200">
  <div class="w-12 h-12 rounded-2xl bg-farm-700 text-white flex items-center justify-center text-2xl font-bold shrink-0">🌾</div>
  <div>
- <div class="font-bold text-slate-900">KHEDUT SETU AI v10.0 PRO</div>
+ <div class="font-bold text-slate-900">KHEDUT SETU AI v11.0 PRO</div>
  <div class="text-xs text-slate-600" data-i18n="install_modal_sub"></div>
  </div>
  </div>
@@ -1493,6 +1496,26 @@
  cleanBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.80));
  }
  if (!cleanBlob) throw new Error('Image sanitization failed');
+ try {
+ const sw = Math.min(128, w), sh = Math.min(128, h);
+ const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh;
+ const sctx = sc.getContext('2d'); sctx.drawImage(canvas, 0, 0, sw, sh);
+ const d = sctx.getImageData(0, 0, sw, sh).data;
+ let lumSum = 0, edgeSum = 0, nPx = sw * sh;
+ for (let i = 0; i < d.length; i += 4) lumSum += (0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2]);
+ const meanLum = lumSum / Math.max(1, nPx);
+ for (let y = 1; y < sh - 1; y++) {
+ for (let x = 1; x < sw - 1; x++) {
+ const idx = (y * sw + x) * 4;
+ const c0 = d[idx], cR = d[idx + 4], cD = d[idx + sw * 4];
+ edgeSum += Math.abs(c0 - cR) + Math.abs(c0 - cD);
+ }
+ }
+ const sharpness = edgeSum / Math.max(1, (sw - 2) * (sh - 2));
+ if (meanLum < 38 || sharpness < 7) {
+ showToast(state.lang === 'en' ? '💡 Tip: Photo looks slightly dark/blurry. A brighter close-up gives sharper AI diagnosis.' : state.lang === 'hi' ? '💡 सुझाव: फोटो थोड़ा धुंधला/अंधेरा है। साफ़ धूप में फोटो लेने से AI निदान और सटीक होगा।' : '💡 સૂચન: ફોટો થોડો ઝાંખો કે અંધારો લાગે છે — તડકામાં સ્પષ્ટ ફોટો લેવાથી AI નિદાન વધુ સચોટ આવશે.');
+ }
+ } catch {}
  return cleanBlob;
  } finally {
  URL.revokeObjectURL(imgUrl);
@@ -1558,10 +1581,10 @@
  const t = document.getElementById('sw-update-text');
  if (t) {
  t.textContent = state.lang === 'en'
- ? '🚀 New KHEDUT SETU v10.0 update ready! Tap Reload when finished.'
+ ? '🚀 New KHEDUT SETU v11.0 update ready! Tap Reload when finished.'
  : state.lang === 'hi'
- ? '🚀 नया KHEDUT SETU v10.0 अपडेट तैयार है! सुविधा अनुसार रीलोड करें।'
- : '🚀 નવું KHEDUT SETU v10.0 અપડેટ તૈયાર છે! ફોર્મ પૂરું થાય એટલે રિલોડ કરો.';
+ ? '🚀 नया KHEDUT SETU v11.0 अपडेट तैयार है! सुविधा अनुसार रीलोड करें।'
+ : '🚀 નવું KHEDUT SETU v11.0 અપડેટ તૈયાર છે! ફોર્મ પૂરું થાય એટલે રિલોડ કરો.';
  }
  if (b) b.classList.remove('hidden');
  }
@@ -1657,7 +1680,7 @@
 
  async function shareKhedutSetuApp() {
  const shareUrl = window.location.origin + window.location.pathname;
- const shareTitle = 'KHEDUT SETU AI v10.0 PRO';
+ const shareTitle = 'KHEDUT SETU AI v11.0 PRO';
  const shareText = state.lang === 'en'
  ? `Check out ${shareTitle} — All-India Daily Mandi Rates, Agri Inputs & AI Advisor: ${shareUrl}`
  : state.lang === 'hi'
@@ -1725,14 +1748,22 @@
      }
    } catch {}
  }
- const { data, error } = await withRetry(() => sb.from(table).delete().eq('id', id).select('id'));
+ let delRes = await withRetry(() => sb.rpc('soft_delete_record', { p_table: table, p_id: id }));
+ if (delRes.error && /function.*soft_delete_record|42883/i.test(String(delRes.error.message || ''))) {
+   delRes = await withRetry(() => sb.from(table).delete().eq('id', id).select('id'));
+ }
+ const { data, error } = delRes;
  if (error) {
  showToast(error.message || tr('toast_del_fail'), 'error');
  return;
  }
- if (!Array.isArray(data) || data.length === 0) {
+ const rpcRow = Array.isArray(data) ? data[0] : data;
+ if (!rpcRow) {
  showToast(tr('toast_rls_blocked'), 'error');
  return;
+ }
+ if (Array.isArray(rpcRow.orphan_images) && rpcRow.orphan_images.length) {
+   orphanImgPaths = rpcRow.orphan_images.filter((p) => typeof p === 'string' && p && !p.startsWith('http') && !p.includes('..') && !p.startsWith('/'));
  }
  if (orphanImgPaths.length) {
    await sb.storage.from('product-images').remove(orphanImgPaths).catch(() => {});
@@ -1840,7 +1871,7 @@
  const bar = document.getElementById('outbox-sync-bar');
  const txt = document.getElementById('outbox-sync-text');
  if (!bar || !window.KS_DB) return;
- const items = await window.KS_DB.listOutbox();
+ const items = await window.KS_DB.listOutbox(state.user?.id || null);
  if (!items.length) { bar.classList.add('hidden'); return; }
  bar.classList.remove('hidden');
  if (txt) {
@@ -1854,15 +1885,25 @@
 
  async function flushOfflineOutbox(showFeedback = false) {
  if (!navigator.onLine || !window.KS_DB || !state.user) return;
- const items = await window.KS_DB.listOutbox();
+ const items = await window.KS_DB.listOutbox(state.user.id);
  if (!items.length) { await refreshOutboxBadge(); return; }
  let synced = 0;
  for (const item of items) {
  try {
- const res = await withRetry(() => sb.from(item.table).insert(item.payload).select('id'), 1, 500);
- if (!res.error) {
+ let payloadToSend = item.payload;
+ let res = await withRetry(() => sb.from(item.table).insert(payloadToSend).select('id'), 1, 500);
+ if (res.error && /client_mutation_id/i.test(String(res.error.message || ''))) {
+ const stripped = Object.assign({}, payloadToSend);
+ delete stripped.client_mutation_id;
+ res = await withRetry(() => sb.from(item.table).insert(stripped).select('id'), 1, 500);
+ }
+ if (!res.error || res.error?.code === '23505') {
  await window.KS_DB.removeOutbox(item.id);
  synced++;
+ } else if (window.KS_DB.recordOutboxFailure) {
+ const code = String(res.error?.code || '');
+ const isPerm = code === '42501' || code.startsWith('22') || code.startsWith('23');
+ await window.KS_DB.recordOutboxFailure(item.id, res.error?.message || 'sync error', isPerm);
  }
  } catch {}
  }
@@ -2218,7 +2259,8 @@
  const {
  FARMER_DOC_CHECKLIST, FERTILIZER_CROPS, WEATHER_DISTRICTS, FARMER_SCHEMES,
  VERIFIED_AGRI_CENTERS, AI_CROPS, STATE_LABELS, GOV_CROP_DICT, VARIETY_DICT,
- PLACE_DICT, GU_CUSTOM_TO_EN, GUJ_LOCAL_TOWNS, MSP_REF_MANN
+ PLACE_DICT, GU_CUSTOM_TO_EN, GUJ_LOCAL_TOWNS, MSP_REF_MANN,
+ GUJARAT_APMC_COORDS, VEHICLE_FREIGHT_PROFILES
  } = window.KS_DATA || {};
  function lookupLocalMspMann(cropName) {
  const s = String(cropName || '');
@@ -3168,6 +3210,12 @@
  const bestPayload = (!error && data && typeof data === 'object' && data.ok) ? data : null;
 
  if (bestPayload) {
+ if (bestPayload.is_reference_available === false) {
+ const naMsg = cleanText(bestPayload.summary, 300) || (state.lang === 'en' ? 'No live auction rate available for this crop today. Verify at local APMC.' : state.lang === 'hi' ? 'इस फसल का आज का लाइव भाव उपलब्ध नहीं है। स्थानीय मंडी से पुष्टि करें।' : 'આ પાકનો આજનો લાઇવ મંડી ભાવ ઉપલબ્ધ નથી. સ્થાનિક APMC માં ખાતરી કરો.');
+ lastAiSpokenText = naMsg;
+ out.innerHTML = `<div class="space-y-2"><div class="font-bold text-amber-900 text-sm">ℹ️ ${escapeHtml(displayCrop)}</div><p class="text-xs sm:text-sm text-slate-800">${escapeHtml(naMsg)}</p></div>${renderAiMetadataBlock(bestPayload.metadata || {})}`;
+ return;
+ }
  const isGovLive = /govt\s*live/i.test(String(bestPayload?.metadata?.confidence || ''));
  const perMann = isGovLive
  ? (safePositiveNumber(bestPayload.estimated_per_mann_inr, 0.01, 10000000) ?? Math.round((stdCrop?.mann || 470) * qualMult))
@@ -3222,7 +3270,8 @@
  temp_c: Number.isFinite(Number(c.temperature_2m)) ? Math.round(Number(c.temperature_2m)) : null,
  humidity_pct: Number.isFinite(Number(c.relative_humidity_2m)) ? Math.round(Number(c.relative_humidity_2m)) : null,
  wind_kmh: Number.isFinite(Number(c.wind_speed_10m)) ? Math.round(Number(c.wind_speed_10m)) : null,
- rain_prob_48h: Math.round(Math.max(r0, r1))
+ rain_prob_48h: Math.round(Math.max(r0, r1)),
+ et0_mm: Number.isFinite(Number(d.et0_fao_evapotranspiration?.[0])) ? Math.round(Number(d.et0_fao_evapotranspiration[0]) * 10) / 10 : null
  };
  }
 
@@ -3763,6 +3812,35 @@
  ? (state.lang === 'en' ? `Up to ${max48Rain}% rain chance in next 48 hours. Pause irrigation and cover harvested produce with tarpaulin.` : state.lang === 'hi' ? `अगले 48 घंटे में ${max48Rain}% बारिश संभावना। सिंचाई रोकें और कटी फसल तिरपाल से ढकें।` : `આવતા 48 કલાકમાં ${max48Rain}% વરસાદની શક્યતા છે. હાલ પિયત બંધ રાખો અને કાપેલો પાક તાડપત્રીથી ઢાંકીને સુરક્ષિત રાખો.`)
  : (state.lang === 'en' ? `Low rain risk (${max48Rain}%) for the next 2 days. Safe for normal irrigation, drying, and mandi transport.` : state.lang === 'hi' ? `अगले 2 दिन बारिश की संभावना कम (${max48Rain}%) है। सामान्य सिंचाई व कटाई सुरक्षित है।` : `આવતા 2 દિવસ વરસાદની શક્યતા ઓછી (${max48Rain}%) છે. નિયમિત પિયત, પાક સૂકવણી અને મંડી પરિવહન માટે સારો સમય છે.`);
 
+ // v11.0 Agro-Met Disease Radar (Magnus Dew Point + FAO-56 VPD + ET0)
+ let agrometCardHtml = '';
+ if (temp !== null && hum !== null && hum > 0) {
+ const rhClamped = Math.min(100, Math.max(1, hum));
+ const es = 0.6108 * Math.exp((17.27 * temp) / (temp + 237.3));
+ const vpd = Math.max(0, Math.round((es - es * (rhClamped / 100)) * 100) / 100);
+ const gamma = Math.log(rhClamped / 100) + (17.27 * temp) / (237.3 + temp);
+ const dewC = Math.round(((237.3 * gamma) / (17.27 - gamma)) * 10) / 10;
+ const dewSpread = Math.round((temp - dewC) * 10) / 10;
+ const et0Today = Number.isFinite(Number(daily.et0_fao_evapotranspiration?.[0])) ? Math.round(Number(daily.et0_fao_evapotranspiration[0]) * 10) / 10 : null;
+ const highFungal = (hum >= 78 && temp >= 18 && temp <= 31) || dewSpread <= 2.8 || max48Rain >= 55;
+ const highPest = temp >= 31 && (vpd >= 2.2 || hum <= 48) && max48Rain < 30;
+ const radarCls = highFungal ? 'bg-amber-50 border-amber-300 text-amber-950' : highPest ? 'bg-orange-50 border-orange-300 text-orange-950' : 'bg-emerald-50 border-emerald-200 text-emerald-950';
+ const radarTitle = highFungal
+ ? (state.lang === 'en' ? '🦠 High Fungal / Blight Radar (Cumin Kaliyo / Groundnut Tikka)' : state.lang === 'hi' ? '🦠 उच्च फफूंद रडार (जीरा कालिया / मूंगफली टिक्का जोखिम)' : '🦠 ફૂગજન્ય રોગ રડાર — ઊંચું જોખમ (જીરું કાળિયો / મગફળી ટિક્કા)')
+ : highPest
+ ? (state.lang === 'en' ? '🦟 High Sucking-Pest Radar (Chilli/Cotton Thrips & Mites)' : state.lang === 'hi' ? '🦟 उच्च रस चूसक कीट रडार (मिर्च/कपास थ्रिप्स व माइट्स)' : '🦟 ચુસિયા જીવાત રડાર — ઊંચું જોખમ (મરચા/કપાસમાં થ્રિપ્સ & કથીરી)')
+ : (state.lang === 'en' ? '🛡️ Balanced Microclimate (Low Disease Pressure)' : state.lang === 'hi' ? '🛡️ संतुलित मौसम (रोग व कीट जोखिम कम)' : '🛡️ સંતુલિત ખેતર હવામાન (રોગ-જીવાતનું જોખમ ઓછું)');
+ const et0Txt = et0Today !== null
+ ? (state.lang === 'en' ? ` • 💧 ET0 Crop Water Loss: ${et0Today} mm/day` : state.lang === 'hi' ? ` • 💧 ET0 वाष्पीकरण: ${et0Today} mm/दिन` : ` • 💧 ET0 પાણી બાષ્પીભવન: ${et0Today} mm/દિવસ`)
+ : '';
+ agrometCardHtml = `
+ <div class="md:col-span-2 rounded-2xl p-4 border space-y-1.5 ${radarCls}">
+ <div class="font-bold text-sm">${escapeHtml(radarTitle)}</div>
+ <div class="text-xs font-semibold">🌡️ VPD: ${vpd} kPa • 💧 ${escapeHtml(state.lang === 'en' ? 'Dew Point' : state.lang === 'hi' ? 'ओस बिंदु' : 'ઝાકળબિંદુ')}: ${dewC}°C (Δ ${dewSpread}°C)${escapeHtml(et0Txt)}</div>
+ <div class="text-[10px] opacity-80">Weather data by Open-Meteo.com (CC BY 4.0)</div>
+ </div>`;
+ }
+
  advBox.innerHTML = `
  <div class="rounded-2xl p-4 border space-y-1 ${sprayColor}">
  <div class="font-bold text-sm">${escapeHtml(sprayTitle)}</div>
@@ -3772,6 +3850,7 @@
  <div class="font-bold text-sm">${escapeHtml(irrTitle)}</div>
  <p class="text-xs leading-relaxed">${escapeHtml(irrBody)}</p>
  </div>
+ ${agrometCardHtml}
  `;
 
  const times = Array.isArray(daily.time) ? daily.time : [];
@@ -4098,13 +4177,25 @@
 
  try {
  if (navigator.onLine) {
- const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata`;
- const res = await withRetry(async () => {
- const r = await fetch(url);
+ let wxData = null;
+ const proxyRes = await withRetry(() =>
+ sb.functions.invoke(CONFIG.AI_EDGE_FUNCTION, { body: { mode: 'weather_proxy', lat, lon } }),
+ 0, 300, 10000
+ );
+ if (reqId !== latestWeatherReqId) return;
+ if (!proxyRes.error && proxyRes.data && proxyRes.data.ok && proxyRes.data.weather && proxyRes.data.weather.current) {
+ wxData = proxyRes.data.weather;
+ } else {
+ const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,et0_fao_evapotranspiration&timezone=Asia%2FKolkata`;
+ const directRes = await withRetry(async (signal) => {
+ const r = await fetch(url, { signal });
  if (!r.ok) return { data: null, error: new Error('Weather API error') };
  return { data: await r.json(), error: null };
  }, 1, 400, 10000);
  if (reqId !== latestWeatherReqId) return;
+ if (!directRes.error && directRes.data && directRes.data.current) wxData = directRes.data;
+ }
+ const res = wxData ? { data: wxData, error: null } : { data: null, error: new Error('Weather unavailable') };
  if (!res.error && res.data && res.data.current) {
  state.weatherData = res.data;
  state.weatherFromCache = false;
@@ -4207,27 +4298,46 @@
  if (!out) return;
  const amt = safePositiveNumber(document.getElementById('kcc-amount')?.value, 1000, 10000000);
  const months = safePositiveNumber(document.getElementById('kcc-months')?.value, 1, 60);
+ const bankType = document.getElementById('kcc-bank-type')?.value || 'gujarat_coop';
  if (amt === null || months === null) {
  showToast(state.lang === 'en' ? 'Enter valid KCC amount (₹1,000+) and duration (1-60 months).' : state.lang === 'hi' ? 'सही KCC राशि (₹1,000+) व अवधि (1-60 माह) डालें।' : 'યોગ્ય KCC રકમ (₹1,000+) અને મુદત (1 થી 60 મહિના) નાખો.', 'error');
  return;
  }
  const yrs = months / 12;
+ const eligible = months <= 12;
  const subventionCap = Math.min(amt, 300000);
- const normalInterest = Math.round(amt * 0.07 * yrs);
- const promptInterest = Math.round((subventionCap * 0.04 * yrs) + (Math.max(0, amt - 300000) * 0.07 * yrs));
- const saved = Math.max(0, normalInterest - promptInterest);
+ const excessAmt = Math.max(0, amt - 300000);
+ const standardRate = 0.07;
+ const excessRate = 0.10;
+ const normalInterest = Math.round((subventionCap * standardRate + excessAmt * excessRate) * yrs);
+ let effectiveInterest = 0;
+ if (eligible) {
+ const effRateCap = bankType === 'gujarat_coop' ? 0.0 : 0.04;
+ effectiveInterest = Math.round((subventionCap * effRateCap + excessAmt * excessRate) * yrs);
+ } else {
+ // Overdue beyond 12 months loses MISS 3% PRI and Gujarat 4% state subvention
+ effectiveInterest = Math.round(amt * 0.10 * yrs);
+ }
+ const saved = Math.max(0, normalInterest - effectiveInterest);
 
- const lNorm = state.lang === 'en' ? 'Standard 7% Interest' : state.lang === 'hi' ? 'सामान्य 7% ब्याज' : 'સામાન્ય 7% વ્યાજ';
- const lPrompt = state.lang === 'en' ? 'Timely Repayment (4% Effective)' : state.lang === 'hi' ? 'समय पर भुगतान (4% प्रभावी)' : 'સમયસર ભરપાઈ પર (4% વ્યાજ)';
- const lSave = state.lang === 'en' ? 'Govt Interest Subsidy Saved' : state.lang === 'hi' ? 'सरकारी ब्याज छूट बचत' : 'સરકારી વ્યાજ રાહત બચત';
+ const lNorm = state.lang === 'en' ? 'Standard Interest' : state.lang === 'hi' ? 'सामान्य ब्याज' : 'સામાન્ય વ્યાજ';
+ const lPrompt = !eligible
+ ? (state.lang === 'en' ? 'Overdue (>12m — No Subsidy)' : state.lang === 'hi' ? '12 माह से अधिक (छूट रद्द)' : '12 મહિના ઉપર (રાહત બંધ ~10%)')
+ : bankType === 'gujarat_coop'
+ ? (state.lang === 'en' ? 'Gujarat Coop (0% Effective)' : state.lang === 'hi' ? 'गुजरात सहकारी (0% प्रभावी)' : 'ગુજરાત સહકારી (0% વ્યાજ)')
+ : (state.lang === 'en' ? 'Timely Repayment (4% Effective)' : state.lang === 'hi' ? 'समय पर भुगतान (4% प्रभावी)' : 'સમયસર ભરપાઈ (4% વ્યાજ)');
+ const lSave = state.lang === 'en' ? 'Interest Subsidy Saved' : state.lang === 'hi' ? 'ब्याज छूट बचत' : 'સરકારી વ્યાજ રાહત બચત';
+ const warnHtml = !eligible
+ ? `<div class="mt-2.5 text-[11px] font-bold text-red-900 bg-red-50 p-2.5 rounded-xl border border-red-200">⚠️ ${escapeHtml(state.lang === 'en' ? 'Important RBI/MISS Rule: 3% Central PRI & 4% Gujarat Coop interest relief apply ONLY if repaid within 12 months. Beyond 12 months, full bank rate (~10%) applies.' : state.lang === 'hi' ? 'महत्वपूर्ण RBI/MISS नियम: 3% केंद्रीय व 4% गुजरात ब्याज छूट केवल 12 माह के भीतर समय पर भुगतान पर लागू होती है। 12 माह के बाद सामान्य बैंक ब्याज (~10%) लगता है।' : 'અગત્યનો RBI/MISS નિયમ: 3% કેન્દ્ર અને 4% ગુજરાત વ્યાજ રાહત માત્ર 12 મહિનામાં સમયસર ભરપાઈ પર જ મળે છે. 12 મહિના ઉપર મુદત જતાં પૂરું બેંક વ્યાજ (~10%) લાગે છે.')}</div>`
+ : `<div class="mt-2.5 text-[11px] text-emerald-950 bg-white/80 p-2.5 rounded-xl border border-emerald-200">ℹ️ ${escapeHtml(state.lang === 'en' ? 'Up to ₹3 Lakh repaid within 12 months: 3% Central MISS PRI gives 4% effective rate; Gujarat Cooperative Banks add 4% state subvention making it 0% effective.' : state.lang === 'hi' ? '₹3 लाख तक 12 माह में भुगतान पर: केंद्र की 3% छूट से 4% प्रभावी ब्याज; गुजरात सहकारी बैंकों में राज्य की 4% अतिरिक्त छूट से 0% प्रभावी ब्याज।' : '₹3 લાખ સુધી 12 મહિનામાં ભરપાઈ પર: કેન્દ્રની 3% રાહતથી 4% વ્યાજ; ગુજરાત સહકારી બેંકોમાં રાજ્યની વધારાની 4% રાહતથી 0% અસરકારક વ્યાજ.')}</div>`;
 
  out.innerHTML = `
  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
  <div class="bg-white p-3 rounded-xl border"><div class="text-[11px] text-slate-500">${escapeHtml(lNorm)}</div><div class="text-base font-extrabold text-slate-900">₹${formatSafeInr(normalInterest)}</div></div>
- <div class="bg-white p-3 rounded-xl border border-emerald-300"><div class="text-[11px] text-emerald-800 font-semibold">${escapeHtml(lPrompt)}</div><div class="text-base font-extrabold text-emerald-800">₹${formatSafeInr(promptInterest)}</div></div>
+ <div class="bg-white p-3 rounded-xl border ${eligible ? 'border-emerald-300' : 'border-red-300'}"><div class="text-[11px] ${eligible ? 'text-emerald-800' : 'text-red-700'} font-semibold">${escapeHtml(lPrompt)}</div><div class="text-base font-extrabold ${eligible ? 'text-emerald-800' : 'text-red-700'}">₹${formatSafeInr(effectiveInterest)}</div></div>
  <div class="bg-amber-50 p-3 rounded-xl border border-amber-300"><div class="text-[11px] text-amber-900 font-semibold">🎉 ${escapeHtml(lSave)}</div><div class="text-base font-extrabold text-amber-900">₹${formatSafeInr(saved)}</div></div>
  </div>
- <div class="mt-2.5 text-[11px] text-emerald-950 bg-white/80 p-2.5 rounded-xl border border-emerald-200">ℹ️ ${escapeHtml(state.lang === 'en' ? 'Indicative calculation under Modified Interest Subvention Scheme (MISS): 3% prompt repayment incentive applies on short-term crop loans up to ₹3 Lakh per bank/RBI guidelines.' : state.lang === 'hi' ? 'संकेतक गणना (MISS योजना): ₹3 लाख तक के अल्पकालिक फसल ऋण पर समय पर भुगतान करने पर 3% ब्याज छूट बैंक/RBI नियमों के अधीन लागू होती है।' : 'અંદાજિત ગણતરી (MISS યોજના): ₹3 લાખ સુધીની ટૂંકા ગાળાની પાક લોન સમયસર ભરપાઈ પર 3% વ્યાજ રાહત બેંક/RBI નિયમો મુજબ લાગુ પડે છે.')}</div>
+ ${warnHtml}
  `;
  }
 
@@ -4298,12 +4408,14 @@
 
  const haFactor = unit === 'hectare' ? 1 : unit === 'acre' ? 0.40468564 : unit === 'vigha24' ? 0.2378 : 0.16187426;
  const ha = area * haFactor;
- const soilLvl = document.getElementById('fc-soil')?.value || 'medium';
- const soilMult = soilLvl === 'low' ? 1.25 : soilLvl === 'high' ? 0.75 : 1.0;
+ const multOf = (v) => (v === 'low' ? 1.25 : v === 'high' ? 0.75 : 1.0);
+ const multN = multOf(document.getElementById('fc-soil')?.value || 'medium');
+ const multP = multOf(document.getElementById('fc-soil-p')?.value || 'medium');
+ const multK = multOf(document.getElementById('fc-soil-k')?.value || 'medium');
 
- const reqN = crop.n * ha * soilMult;
- const reqP = crop.p * ha * soilMult;
- const reqK = crop.k * ha * soilMult;
+ const reqN = crop.n * ha * multN;
+ const reqP = crop.p * ha * multP;
+ const reqK = crop.k * ha * multK;
 
  let pFertKg = 0;
  let nFromP = 0;
@@ -4345,6 +4457,8 @@
  </div>
  <div class="mt-3 p-3 rounded-xl bg-white border border-farm-200 text-xs space-y-1.5">
  <div>🗓️ <strong>${escapeHtml(state.lang === 'en' ? 'Application Split' : state.lang === 'hi' ? 'खाद देने का समय' : 'ખાતર આપવાનો સમય')}:</strong> ${escapeHtml(splitTxt)}</div>
+ ${pSrc === 'ssp' && pFertKg > 0 ? `<div class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 p-2 rounded-lg border border-emerald-200">✨ ${escapeHtml(state.lang === 'en' ? `SSP Bonus: ~${Math.round(pFertKg * 0.11)} kg Sulphur + ~${Math.round(pFertKg * 0.19)} kg Calcium included!` : state.lang === 'hi' ? `SSP अतिरिक्त लाभ: लगभग ${Math.round(pFertKg * 0.11)} किग्रा सल्फर + ${Math.round(pFertKg * 0.19)} किग्रा कैल्शियम मुफ्त मिलता है!` : `SSP વધારાનો ફાયદો: આશરે ${Math.round(pFertKg * 0.11)} કિલો સલ્ફર + ${Math.round(pFertKg * 0.19)} કિલો કેલ્શિયમ મફત મળે છે!`)}</div>` : ''}
+ ${crop[`micro_${state.lang}`] || crop.micro_gu ? `<div class="text-[11px] text-farm-900">🧪 <strong>${escapeHtml(state.lang === 'en' ? 'Micronutrient Tip' : state.lang === 'hi' ? 'सूक्ष्म पोषक सुझाव' : 'સૂક્ષ્મ પોષક સલાહ')}:</strong> ${escapeHtml(crop[`micro_${state.lang}`] || crop.micro_gu)}</div>` : ''}
  <div class="text-[11px] text-amber-900 bg-amber-50 p-2 rounded-lg border border-amber-200">⚠️ ${escapeHtml(kvkNote)}</div>
  </div>
  `;
@@ -4606,9 +4720,37 @@
  for (const r of list) {
  if ((Number(r.modal_price) || 0) > (Number(bestRow?.modal_price) || 0)) bestRow = r;
  }
- const bestBanner = (bestRow && list.length > 1 && Number(bestRow.modal_price) > 0)
+ // v11.0 Net-Realization Arbitrage (50 Mann Bolero Pickup est. after road freight)
+ let arbHtml = '';
+ try {
+ const coordsMap = GUJARAT_APMC_COORDS || {};
+ const veh = (VEHICLE_FREIGHT_PROFILES && VEHICLE_FREIGHT_PROFILES.bolero_pickup) || { baseInr: 350, perKmRoundTripInr: 22 };
+ const originDist = WEATHER_DISTRICTS.find((d) => d.key === state.weatherDistrict) || WEATHER_DISTRICTS[0];
+ const oLat = state.weatherLat != null ? state.weatherLat : originDist.lat;
+ const oLon = state.weatherLon != null ? state.weatherLon : originDist.lon;
+ const toRad = (deg) => (deg * Math.PI) / 180;
+ const lotMann = 50;
+ let topNet = null;
+ for (const r of list) {
+ const mp = Number(r.modal_price) || 0; if (mp <= 0) continue;
+ const hay = `${r.yard_name || ''} ${r.district || ''}`.toLowerCase();
+ let cHit = null;
+ for (const [ck, cv] of Object.entries(coordsMap)) { if (hay.includes(ck)) { cHit = cv; break; } }
+ if (!cHit) continue;
+ const dLat = toRad(cHit.lat - oLat), dLon = toRad(cHit.lon - oLon);
+ const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(oLat)) * Math.cos(toRad(cHit.lat)) * Math.sin(dLon / 2) ** 2;
+ const roadKm = Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.3);
+ const freight = Math.round(veh.baseInr + roadKm * veh.perKmRoundTripInr);
+ const netTotal = Math.round(mp * lotMann - freight - lotMann * 3);
+ if (!topNet || netTotal > topNet.netTotal) topNet = { row: r, roadKm, freight, netTotal, effMann: Math.round(netTotal / lotMann) };
+ }
+ if (topNet && list.length > 1) {
+ arbHtml = `<div class="col-span-full bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="font-bold text-emerald-950">🚚 ${escapeHtml(state.lang === 'en' ? 'Best Net Profit After Transport (50 Mann est.)' : state.lang === 'hi' ? 'भाड़े के बाद सर्वोत्तम शुद्ध लाभ (50 मण अनुमान)' : 'ભાડા પછી સૌથી વધુ ચોખ્ખો નફો (50 મણ અંદાજ)')}: <span class="text-farm-800">${escapeHtml(localizePlace(topNet.row.yard_name || ''))}</span> (~${topNet.roadKm} km • ₹${formatSafeInr(topNet.effMann)}/મણ ચોખ્ખું)</div><div class="text-emerald-800 font-semibold">${escapeHtml(state.lang === 'en' ? 'Est. Freight' : state.lang === 'hi' ? 'अनुमानित भाड़ा' : 'અંદાજિત ભાડું')}: ₹${formatSafeInr(topNet.freight)}</div></div>`;
+ }
+ } catch {}
+ const bestBanner = ((bestRow && list.length > 1 && Number(bestRow.modal_price) > 0)
  ? `<div class="col-span-full bg-gradient-to-r from-amber-50 to-farm-50 border border-amber-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="font-bold text-slate-900">🏆 ${escapeHtml(state.lang === 'en' ? 'Highest Rate Today' : state.lang === 'hi' ? 'आज का सबसे ऊंचा भाव' : 'આજનો સૌથી ઊંચો ભાવ')}: <span class="text-farm-800">${escapeHtml(localizeAgmarkCrop(bestRow.crop_name_gu || bestRow.crop_name_en || ''))}</span> — ₹${formatSafeInr(Math.round(Number(bestRow.modal_price) * mult))} / ${escapeHtml(unitText)}</div><div class="text-slate-600 font-semibold">📍 ${escapeHtml(localizePlace(bestRow.yard_name || ''))}</div></div>`
- : '';
+ : '') + arbHtml;
 
  const noticeBanner = state.mandiNotice
  ? `<div class="col-span-full bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl px-4 py-2.5 text-xs font-semibold">ℹ️ ${escapeHtml(state.mandiNotice)}</div>`
@@ -4702,9 +4844,9 @@
  const cropNm = cleanText(document.getElementById('mr-crop').value, 100);
  const yardNm = cleanText(document.getElementById('mr-yard').value, 90);
  const distNm = cleanText(document.getElementById('mr-dist').value, 70);
- const minP = safePositiveNumber(document.getElementById('mr-min').value, 0, 1000000);
- const modP = safePositiveNumber(document.getElementById('mr-modal').value, 0, 1000000);
- const maxP = safePositiveNumber(document.getElementById('mr-max').value, 0, 1000000);
+ const minP = safePositiveNumber(document.getElementById('mr-min').value, 1, 1000000);
+ const modP = safePositiveNumber(document.getElementById('mr-modal').value, 1, 1000000);
+ const maxP = safePositiveNumber(document.getElementById('mr-max').value, 1, 1000000);
  if (cropNm.length < 2 || yardNm.length < 2 || distNm.length < 2 || minP === null || modP === null || maxP === null || maxP < minP || modP < minP || modP > maxP) {
  showToast(state.lang === 'en' ? 'Enter valid crop, mandi, district & prices.' : state.lang === 'hi' ? 'सही फसल, मंडी, जिला व भाव दर्ज करें।' : 'યોગ્ય પાક, મંડી, જિલ્લો અને ભાવ નાખો.', 'error');
  return;
@@ -4725,7 +4867,7 @@
  };
  if (!isEdit) payload.submitted_by = state.user.id;
  if (!navigator.onLine && !isEdit && window.KS_DB) {
- await window.KS_DB.enqueueOutbox('apmc_rates', 'insert', payload, cropNm);
+ await window.KS_DB.enqueueOutbox('apmc_rates', 'insert', payload, cropNm, state.user?.id || '');
  await refreshOutboxBadge();
  closeModal('mandi-rate-modal');
  showToast(state.lang === 'en' ? '📦 Saved offline! Will auto-sync when online.' : state.lang === 'hi' ? '📦 ऑफ़लाइन सेव हुआ! नेट आते ही अपने आप सिंक होगा।' : '📦 ઑફલાઇન સેવ થયું! ઇન્ટરનેટ ચાલુ થતાં જ આપમેળે સિંક થઈ જશે.');
@@ -5422,9 +5564,13 @@
  const imgCleanup = Array.isArray(targetProd?.image_paths)
    ? targetProd.image_paths.filter((p) => typeof p === 'string' && p && !p.startsWith('http') && !p.includes('..') && !p.startsWith('/'))
    : [];
- const { data, error } = await withRetry(() => sb.from('products').delete().eq('id', id).eq('seller_id', state.user.id).select('id'));
+ let myDelRes = await withRetry(() => sb.rpc('soft_delete_record', { p_table: 'products', p_id: id }));
+ if (myDelRes.error && /function.*soft_delete_record|42883/i.test(String(myDelRes.error.message || ''))) {
+   myDelRes = await withRetry(() => sb.from('products').delete().eq('id', id).eq('seller_id', state.user.id).select('id'));
+ }
+ const { data, error } = myDelRes;
  if (error) { showToast(error.message || tr('toast_del_fail'), 'error'); return; }
- if (!Array.isArray(data) || data.length === 0) { showToast(tr('toast_rls_blocked'), 'error'); return; }
+ if (!data || (Array.isArray(data) && data.length === 0)) { showToast(tr('toast_rls_blocked'), 'error'); return; }
  if (imgCleanup.length) {
    await sb.storage.from('product-images').remove(imgCleanup).catch(() => {});
  }
@@ -5457,15 +5603,23 @@
 
  document.getElementById('mandi-rate-form')?.addEventListener('submit', handleMandiRateSubmit);
  document.getElementById('agri-input-form')?.addEventListener('submit', handleAgriInputSubmit);
- document.getElementById('apmc-search')?.addEventListener('input', renderApmcRates);
+ document.getElementById('apmc-search')?.addEventListener('input', debounce(renderApmcRates, 220));
+ document.getElementById('kcc-bank-type')?.addEventListener('change', runKccLoanCalculator);
+ document.getElementById('fc-soil-p')?.addEventListener('change', runFertilizerCalculator);
+ document.getElementById('fc-soil-k')?.addEventListener('change', runFertilizerCalculator);
+ if ('serviceWorker' in navigator) {
+   navigator.serviceWorker.addEventListener('message', (ev) => {
+     if (ev.data && ev.data.type === 'FLUSH_OUTBOX_NOW') flushOfflineOutbox(false);
+   });
+ }
  document.getElementById('apmc-state-filter')?.addEventListener('change', (ev) => { ev.target.dataset.userEdited = '1'; loadApmcRates(false); });
  document.getElementById('apmc-district-filter')?.addEventListener('input', debounce((ev) => { if (ev?.target) ev.target.dataset.userEdited = '1'; loadApmcRates(false); }, 450));
  document.getElementById('apmc-sort')?.addEventListener('change', renderApmcRates);
  document.getElementById('ai-price-scope')?.addEventListener('change', () => loadAiLiveCrops(false));
  document.getElementById('ai-crop-select')?.addEventListener('change', () => { const c = document.getElementById('ai-crop-custom'); if (c) c.value = ''; });
- document.getElementById('agri-input-search')?.addEventListener('input', renderAgriInputs);
+ document.getElementById('agri-input-search')?.addEventListener('input', debounce(renderAgriInputs, 220));
  document.getElementById('transport-search')?.addEventListener('input', renderTransportList);
- document.getElementById('scheme-search')?.addEventListener('input', renderSchemes);
+ document.getElementById('scheme-search')?.addEventListener('input', debounce(renderSchemes, 220));
  document.getElementById('scheme-level-filter')?.addEventListener('change', (ev) => { state.schemeLevelFilter = ev.target.value || 'all'; renderSchemes(); });
  document.getElementById('lc-unit')?.addEventListener('change', runLandAreaConverter);
  document.getElementById('lc-vigha-std')?.addEventListener('change', runLandAreaConverter);
@@ -5475,7 +5629,7 @@
  document.getElementById('fc-soil')?.addEventListener('change', runFertilizerCalculator);
  document.getElementById('weather-city-select')?.addEventListener('change', (ev) => { if (ev?.target) ev.target.dataset.userEdited = '1'; state.weatherLat = null; state.weatherLon = null; state.weatherIsGps = false; const wi = document.getElementById('weather-place-input'); if (wi) wi.value = ''; loadLiveWeather(false); });
  document.getElementById('weather-place-input')?.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); searchWeatherPlace(); } });
- document.getElementById('center-search')?.addEventListener('input', renderAgriCenters);
+ document.getElementById('center-search')?.addEventListener('input', debounce(renderAgriCenters, 220));
  document.getElementById('ai-multi-file')?.addEventListener('change', (ev) => handleMultimodalFileSelect(ev.target?.files?.[0] || null));
  const debouncedLoadProducts = debounce(loadProducts, 300);
  document.getElementById('search-input')?.addEventListener('input', debouncedLoadProducts);
@@ -5687,7 +5841,7 @@
  buyer_name: cleanText(state.profile?.full_name || state.user.email, 80)
  };
  if (!navigator.onLine && window.KS_DB) {
- await window.KS_DB.enqueueOutbox('buyer_requests', 'insert', reqBody, reqProd);
+ await window.KS_DB.enqueueOutbox('buyer_requests', 'insert', reqBody, reqProd, state.user?.id || '');
  await refreshOutboxBadge();
  e.target.reset(); closeModal('add-request-modal');
  showToast(state.lang === 'en' ? '📦 Saved offline! Will auto-sync when online.' : state.lang === 'hi' ? '📦 ऑफ़लाइन सेव हुआ! नेट आते ही अपने आप सिंक होगा।' : '📦 ઑફલાઇન સેવ થયું! ઇન્ટરનેટ આવતા જ સિંક થઈ જશે.');

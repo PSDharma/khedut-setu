@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "KHEDUT SETU AI v10.0 PRO — ખેડૂત સેતુ",
+  "name": "KHEDUT SETU AI v11.0 PRO — ખેડૂત સેતુ",
   "short_name": "KHEDUT SETU",
-  "description": "AI-Native Precision Agriculture OS — All-India Live Mandi Rates + 7-Day Trends, Hyperlocal Weather-Fused Crop Doctor, Offline Sync & Direct UPI",
+  "description": "Precision Agriculture OS v11.0 PRO — All-India Live Mandi Arbitrage + 2026-28 MSP, Agro-Met Disease Radar & ET0, Live Clinical AI Crop Doctor, Offline Sync & Direct UPI",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "હવામાન & છંટકાવ",
+      "name": "હવામાન & રોગ રડાર",
       "short_name": "હવામાન",
       "url": "./?tab=weather",
       "icons": [
