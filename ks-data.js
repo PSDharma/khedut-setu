@@ -1,4 +1,4 @@
-/* KHEDUT SETU AI v11.0 PRO — Modular Static Agronomy, 2026-28 MSP & Localization Dataset */
+/* KHEDUT SETU AI v12.0 PRO — Precision Agronomy, 2026-28 MSP (Collision-Safe), CIBRC & Localization Dataset */
 (() => {
   'use strict';
 
@@ -18,20 +18,225 @@
     { id: 'farmer_id', gu: '🆔 ખેડૂત ઓળખ / AgriStack નોંધણી', hi: '🆔 किसान आईडी / AgriStack पंजीकरण', en: '🆔 Digital Farmer ID / Registry' }
   ];
 
-  // Standard ICAR / Gujarat SAU General NPK Baseline (kg/ha) — adjust via Soil Health Card
+  // Standard ICAR / Gujarat SAU Indicative NPK Baseline (kg/ha) — always calibrate with Soil Health Card
   const FERTILIZER_CROPS = [
-    { key: 'cotton', gu: 'કપાસ (Bt Cotton)', hi: 'कपास (Bt Cotton)', en: 'Cotton (Bt)', n: 160, p: 80, k: 40, micro_gu: 'મેગ્નેશિયમ અને ઝિંક સલ્ફેટની ઉણપ જણાય તો પાન પર છંટકાવ લાભદાયી.', micro_hi: 'मैग्नीशियम व जिंक सल्फेट कमी दिखने पर पर्णीय छिड़काव लाभकारी।', micro_en: 'Foliar MgSO4 & ZnSO4 spray helps prevent reddening and boll drop.', split_gu: 'પાયામાં: સંપૂર્ણ DAP/SSP + પોટાશ + 25% યુરિયા. બાકી 75% યુરિયા 30, 60 અને 85 દિવસે 3 હપ્તામાં.', split_hi: 'बुवाई पर: पूरा DAP/SSP + पोटाश + 25% यूरिया। शेष 75% यूरिया 30, 60 व 85 दिन पर 3 किस्तों में।', split_en: 'Basal: 100% DAP/SSP + MOP + 25% Urea. Top-dress remaining 75% Urea in 3 splits at 30, 60 & 85 days.' },
-    { key: 'paddy', gu: 'ડાંગર (Paddy)', hi: 'धान (Paddy)', en: 'Paddy / Rice', n: 100, p: 50, k: 50, micro_gu: 'ખૈરા રોગ અટકાવવા 25 કિલો/હે. ઝિંક સલ્ફેટ પાયામાં આપવું.', micro_hi: 'खैरा रोग से बचाव हेतु 25 किग्रा/हे. जिंक सल्फेट बुवाई पर दें।', micro_en: 'Apply 25 kg/ha Zinc Sulphate basal to prevent Khaira disease.', split_gu: 'રોપણી વખતે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા ફૂટ (25 દિવસ) અને ગર્ભ અવસ્થાએ (50 દિવસ).', split_hi: 'रोपाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया कल्ले निकलने (25 दिन) व गभोट (50 दिन) पर।', split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Remaining 50% Urea at tillering (25d) & panicle initiation (50d).' },
-    { key: 'wheat', gu: 'ઘઉં (Wheat)', hi: 'गेहूं (Wheat)', en: 'Wheat', n: 120, p: 60, k: 40, micro_gu: 'રેતાળ જમીનમાં ઝિંક અને લોહતત્વની તપાસ કરાવવી.', micro_hi: 'रेतीली मिट्टी में जिंक व आयरन की जांच कराएं।', micro_en: 'Check Zinc & Iron levels in light sandy soils.', split_gu: 'વાવણી સમયે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા પ્રથમ પિયત (21-25 દિવસે).', split_hi: 'बुवाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया पहली सिंचाई (21-25 दिन) पर।', split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Remaining 50% Urea at crown-root irrigation (21–25 days).' },
-    { key: 'groundnut', gu: 'મગફળી (Groundnut)', hi: 'मूंगफली (Groundnut)', en: 'Groundnut', n: 25, p: 50, k: 25, micro_gu: 'SSP પસંદ કરવાથી 11% સલ્ફર અને 19% કેલ્શિયમ મફત મળે છે — ડોડવા ભરાવા ઉત્તમ.', micro_hi: 'SSP चुनने से 11% सल्फर व 19% कैल्शियम अतिरिक्त मिलता है — फली भराव के लिए उत्तम।', micro_en: 'Choosing SSP adds 11% Sulphur + 19% Calcium for better pod filling.', split_gu: 'વાવણી સમયે સંપૂર્ણ ખાતર ચાસમાં પાયામાં આપો. ફૂલ અવસ્થાએ જિપ્સમ (250 કિલો/હે.) ફાયદાકારક રહે છે.', split_hi: 'बुवाई के समय पूरा खाद कतार में दें। फूल आने पर जिप्सम (250 किग्रा/हे.) लाभकारी होता है।', split_en: 'Apply 100% basal in furrows at sowing. Gypsum (250 kg/ha) at pegging improves pod filling.' },
-    { key: 'castor', gu: 'એરંડા (Castor)', hi: 'अरंडी (Castor)', en: 'Castor', n: 120, p: 50, k: 0, micro_gu: 'સલ્ફર (20 કિલો/હે.) તેલની ટકાવારી વધારે છે.', micro_hi: 'सल्फर (20 किग्रा/हे.) तेल की मात्रा बढ़ाता है।', micro_en: 'Sulphur (20 kg/ha) improves oil content.', split_gu: 'વાવણી વખતે: 100% DAP/SSP + 50% યુરિયા. બાકી 50% યુરિયા 40 અને 75 દિવસે 2 હપ્તામાં.', split_hi: 'बुवाई पर: 100% DAP/SSP + 50% यूरिया। शेष 50% यूरिया 40 व 75 दिन पर 2 किस्तों में।', split_en: 'Basal: 100% DAP/SSP + 50% Urea. Split remaining 50% Urea at 40 & 75 days after sowing.' },
-    { key: 'cumin', gu: 'જીરું (Cumin)', hi: 'जीरा (Cumin)', en: 'Cumin (Jeera)', n: 30, p: 15, k: 0, micro_gu: 'વધારે નાઇટ્રોજન ટાળવું, નહીંતર કાળિયો (ફૂગ) વધે છે.', micro_hi: 'अधिक नाइट्रोजन से बचें, वरना कालिया (झुलसा) रोग बढ़ता है।', micro_en: 'Avoid excess Nitrogen as lush growth increases Alternaria Blight risk.', split_gu: 'વાવણી સમયે: 100% DAP/SSP + 50% યુરિયા. બાકી 50% યુરિયા 30 દિવસે પિયત સાથે.', split_hi: 'बुवाई पर: 100% DAP/SSP + 50% यूरिया। शेष 50% यूरिया 30 दिन पर सिंचाई के साथ।', split_en: 'Basal: 100% DAP/SSP + 50% Urea. Apply remaining 50% Urea at 30 days with irrigation.' },
-    { key: 'bajra', gu: 'બાજરી (Bajra)', hi: 'बाजरा (Bajra)', en: 'Bajra (Pearl Millet)', n: 80, p: 40, k: 0, micro_gu: 'ઓછા વરસાદમાં યુરિયાનો બીજો હપ્તો ભેજ જોઈને આપવો.', micro_hi: 'कम बारिश में यूरिया की दूसरी किस्त नमी देखकर दें।', micro_en: 'Apply second Urea split only with adequate soil moisture.', split_gu: 'વાવણી વખતે: 100% DAP/SSP + 50% યુરિયા. બાકી 50% યુરિયા 25–30 દિવસે પૂર્તિ ખાતર તરીકે.', split_hi: 'बुवाई पर: 100% DAP/SSP + 50% यूरिया। शेष 50% यूरिया 25–30 दिन पर।', split_en: 'Basal: 100% DAP/SSP + 50% Urea. Top-dress remaining 50% Urea at 25–30 days.' },
-    { key: 'maize', gu: 'મકાઈ (Maize)', hi: 'मक्का (Maize)', en: 'Maize / Corn', n: 120, p: 60, k: 40, micro_gu: 'ઝિંકની ઉણપથી પાનમાં સફેદ પટ્ટા પડે તો ઝિંક સલ્ફેટ આપવું.', micro_hi: 'जिंक कमी से पत्तियों पर सफेद धारियां दिखें तो जिंक सल्फेट दें।', micro_en: 'Apply Zinc Sulphate if white bud / interveinal striping appears.', split_gu: 'વાવણી વખતે: 100% DAP/SSP + પોટાશ + 33% યુરિયા. બાકી યુરિયા ઘૂંટણ ઊંચાઈએ (30 દિવસ) અને ચમરી સમયે (50 દિવસ).', split_hi: 'बुवाई पर: 100% DAP/SSP + पोटाश + 33% यूरिया। शेष यूरिया 30 व 50 दिन पर 2 बार।', split_en: 'Basal: 100% DAP/SSP + MOP + 33% Urea. Split remaining Urea at knee-high (30d) & tasseling (50d).' },
-    { key: 'potato', gu: 'બટાટા (Potato)', hi: 'आलू (Potato)', en: 'Potato', n: 220, p: 110, k: 220, micro_gu: 'બટાટામાં પોટાશ પૂરતું આપવાથી કંદનું વજન અને ચમક વધે છે.', micro_hi: 'पर्याप्त पोटाश से कंद का वजन व चमक बढ़ती है।', micro_en: 'Adequate Potassium improves tuber size, weight, and shelf life.', split_gu: 'વાવણી સમયે: 100% DAP/SSP + 100% પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા 30 દિવસે પાળા ચડાવતી વખતે.', split_hi: 'बुवाई पर: 100% DAP/SSP + 100% पोटाश + 50% यूरिया। शेष 50% यूरिया 30 दिन पर मिट्टी चढ़ाते समय।', split_en: 'Basal: 100% DAP/SSP + 100% MOP + 50% Urea. Top-dress remaining 50% Urea at earthing-up (30d).' },
-    { key: 'onion', gu: 'ડુંગળી (Onion)', hi: 'प्याज़ (Onion)', en: 'Onion', n: 100, p: 50, k: 50, micro_gu: 'SSP (સલ્ફરયુક્ત) આપવાથી ડુંગળીનો રંગ, તીખાશ અને સંગ્રહશક્તિ વધે છે.', micro_hi: 'SSP (सल्फर युक्त) देने से प्याज़ का रंग व भंडारण क्षमता बढ़ती है।', micro_en: 'SSP supplies Sulphur which boosts bulb pungency and storage life.', split_gu: 'રોપણી વખતે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા 30 અને 45 દિવસે 2 હપ્તામાં (સલ્ફર ઉમેરવું ઉત્તમ).', split_hi: 'रोपाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया 30 व 45 दिन पर।', split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Apply remaining 50% Urea at 30 & 45 days after transplanting.' },
-    { key: 'tomato', gu: 'ટામેટા (Tomato)', hi: 'टमाटर (Tomato)', en: 'Tomato', n: 120, p: 60, k: 60, micro_gu: 'ફળ ફાટતા અટકાવવા કેલ્શિયમ અને બોરોન ઉપયોગી.', micro_hi: 'फल फटने से रोकने के लिए कैल्शियम व बोरॉन उपयोगी है।', micro_en: 'Calcium & Boron sprays reduce blossom-end rot and fruit cracking.', split_gu: 'રોપણી વખતે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા 25 અને 45 દિવસે.', split_hi: 'रोपाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया 25 व 45 दिन पर।', split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Split remaining 50% Urea at 25 & 45 days.' },
-    { key: 'sugarcane', gu: 'શેરડી (Sugarcane)', hi: 'गन्ना (Sugarcane)', en: 'Sugarcane', n: 250, p: 125, k: 125, micro_gu: 'ફેરસ સલ્ફેટ અને ઝિંક આપવાથી પીળાશ અટકે છે.', micro_hi: 'फेरस सल्फेट व जिंक से क्लोरोसिस (पीलापन) रुकता है।', micro_en: 'Ferrous Sulphate + Zinc prevent lime-induced chlorosis.', split_gu: 'રોપણી વખતે: 100% DAP/SSP + પોટાશ + 15% યુરિયા. બાકી યુરિયા 45, 90 અને 120 દિવસે 3 હપ્તામાં.', split_hi: 'रोपाई पर: 100% DAP/SSP + पोटाश + 15% यूरिया। शेष यूरिया 45, 90 व 120 दिन पर 3 बार।', split_en: 'Basal: 100% DAP/SSP + MOP + 15% Urea. Split remaining Urea at 45, 90 & 120 days.' }
+    { key: 'cotton', gu: 'કપાસ (Bt Cotton)', hi: 'कपास (Bt Cotton)', en: 'Cotton (Bt)', n: 160, p: 80, k: 40, isLegume: false, lowNAlert: false,
+      micro_gu: 'મેગ્નેશિયમ અને ઝિંક સલ્ફેટની ઉણપથી પાન લાલ પડતા અટકાવવા પાન પર છંટકાવ લાભદાયી.',
+      micro_hi: 'मैग्नीशियम व जिंक सल्फेट कमी दिखने पर पर्णीय छिड़काव लाभकारी।',
+      micro_en: 'Foliar MgSO4 & ZnSO4 spray helps reduce leaf reddening and boll drop.',
+      split_gu: 'પાયામાં: 100% DAP/SSP + પોટાશ + 25% યુરિયા. બાકી 75% યુરિયા 30, 60 અને 85 દિવસે 3 હપ્તામાં.',
+      split_hi: 'बुवाई पर: 100% DAP/SSP + पोटाश + 25% यूरिया। शेष 75% यूरिया 30, 60 व 85 दिन पर 3 किस्तों में।',
+      split_en: 'Basal: 100% DAP/SSP + MOP + 25% Urea. Split remaining 75% Urea at 30, 60 & 85 days.' },
+    { key: 'paddy', gu: 'ડાંગર (Paddy)', hi: 'धान (Paddy)', en: 'Paddy', n: 100, p: 50, k: 50, isLegume: false, lowNAlert: false,
+      micro_gu: 'ખૈરા રોગ અટકાવવા 25 કિલો/હે. ઝિંક સલ્ફેટ પાયામાં આપવું (DAP સાથે ભેળવીને ન નાખવું).',
+      micro_hi: 'खैरा रोग से बचाव हेतु 25 किग्रा/हे. जिंक सल्फेट बुवाई पर अलग से दें (DAP संग न मिलाएं)।',
+      micro_en: 'Apply 25 kg/ha Zinc Sulphate basal separately (do not tank/soil mix directly with DAP).',
+      split_gu: 'રોપણી વખતે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા ફૂટ (25 દિવસ) અને ગર્ભ અવસ્થાએ (50 દિવસ).',
+      split_hi: 'रोपाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया 25 व 50 दिन पर।',
+      split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Remaining 50% at tillering (25d) & panicle initiation (50d).' },
+    { key: 'wheat', gu: 'ઘઉં (Wheat)', hi: 'गेहूं (Wheat)', en: 'Wheat', n: 120, p: 60, k: 40, isLegume: false, lowNAlert: false,
+      micro_gu: 'રેતાળ કે ક્ષારયુક્ત જમીનમાં ઝિંક અને લોહતત્વ (Fe) ની તપાસ કરાવવી.',
+      micro_hi: 'रेतीली व क्षारीय मिट्टी में जिंक व आयरन की जांच कराएं।',
+      micro_en: 'Monitor Zinc & Iron levels especially in sandy or alkaline soils.',
+      split_gu: 'વાવણી સમયે: 100% DAP/SSP + પોટાશ + 50% યુરિયા. બાકી 50% યુરિયા પ્રથમ પિયત (21–25 દિવસે).',
+      split_hi: 'बुवाई पर: 100% DAP/SSP + पोटाश + 50% यूरिया। शेष 50% यूरिया पहली सिंचाई (21–25 दिन) पर।',
+      split_en: 'Basal: 100% DAP/SSP + MOP + 50% Urea. Remaining 50% at CRI irrigation (21–25 days).' },
+    { key: 'groundnut', gu: 'મગફળી (Groundnut)', hi: 'मूंगफली (Groundnut)', en: 'Groundnut', n: 25, p: 50, k: 25, isLegume: true, lowNAlert: false,
+      micro_gu: 'SSP પસંદ કરવાથી 11% સલ્ફર અને 19% કેલ્શિયમ મળે છે — ડોડવા ભરાવા ઉત્તમ; વધારે નાઇટ્રોજન ટાળો.',
+      micro_hi: 'SSP चुनने से 11% सल्फर व 19% कैल्शियम मिलता है — फली भराव उत्तम; अधिक यूरिया न डालें।',
+      micro_en: 'SSP adds ~11% Sulphur + ~19% Calcium for pod filling; avoid excess N on legumes.',
+      split_gu: 'વાવણી સમયે સંપૂર્ણ ખાતર ચાસમાં આપો. ફૂલ/સૂયા અવસ્થાએ જિપ્સમ (~250 કિલો/હે.) લાભદાયી.',
+      split_hi: 'बुवाई पर पूरा खाद कतार में दें। फूल/पेगिंग अवस्था पर जिप्सम (~250 किग्रा/हे.) लाभकारी।',
+      split_en: 'Apply 100% basal in furrows. Gypsum (~250 kg/ha) at pegging aids pod filling.' },
+    { key: 'castor', gu: 'એરંડા (Castor)', hi: 'अरंडी (Castor)', en: 'Castor', n: 120, p: 50, k: 0, isLegume: false, lowNAlert: false,
+      micro_gu: 'સલ્ફર (~20 કિલો/હે.) તેલની ટકાવારી સુધારે છે.',
+      micro_hi: 'सल्फर (~20 किग्रा/हे.) तेल की मात्रा बढ़ाता है।',
+      micro_en: 'Sulphur (~20 kg/ha) supports oil content.',
+      split_gu: 'વાવણી વખતે: 100% DAP/SSP + 50% યુરિયા. બાકી 50% યુરિયા 40 અને 75 દિવસે 2 હપ્તામાં.',
+      split_hi: 'बुवाई पर: 100% DAP/SSP + 50% यूरिया। शेष 50% यूरिया 40 व 75 दिन पर।',
+      split_en: 'Basal: 100% DAP/SSP + 50% Urea. Remaining 50% at 40 & 75 days.' },
+    { key: 'cumin', gu: 'જીરું (Cumin)', hi: 'जीरा (Cumin)', en: 'Cumin (Jeera)', n: 30, p: 15, k: 0, isLegume: false, lowNAlert: true,
+      micro_gu: 'વધારે નાઇટ્રોજન બિલકુલ ટાળો — નરમ વૃદ્ધિથી કાળિયો (Alternaria Blight) ઝડપથી ફેલાય છે.',
+      micro_hi: 'अधिक नाइट्रोजन बिल्कुल न दें — कोमल वृद्धि से कालिया (झुलसा) रोग तेज़ी से बढ़ता है।',
+      micro_en: 'Strictly avoid excess Nitrogen as lush canopy accelerates Alternaria Blight.',
+      split_gu: 'વાવણી સમયે: 100% DAP/SSP + 50% યુરિયા. બાકી 50% યુરિયા 30 દિવસે પિયત સાથે.',
+      split_hi: 'बुवाई पर: 100% DAP/SSP + 50% यूरिया। शेष 50% यूरिया 30 दिन पर।',
+      split_en: 'Basal: 100% DAP/SSP + 50% Urea. Remaining 50% at 30 days with irrigation.' },
+    { key: 'fennel', gu: 'વરિયાળી (Fennel)', hi: 'सौंफ (Fennel)', en: 'Fennel', n: 90, p: 30, k: 0, isLegume: false, lowNAlert: true,
+      micro_gu: 'વધુ પડતું N આપવાથી ચક્રી/ફૂગજન્ય રોગ વધે છે; પિયત નિયંત્રણમાં રાખો.',
+      micro_hi: 'अधिक नाइट्रोजन से फफूंद रोग बढ़ता है; सिंचाई संतुलित रखें।',
+      micro_en: 'Avoid excess N to reduce blight/powdery mildew susceptibility.',
+      split_gu: 'રોપણી સમયે: 100% P + 50% N. બાકી 50% N 30 અને 60 દિવસે 2 હપ્તામાં.',
+      split_hi: 'रोपाई पर: 100% P + 50% N। शेष 50% N 30 व 60 दिन पर।',
+      split_en: 'Basal: 100% P + 50% N. Remaining 50% N in 2 splits at 30 & 60 days.' },
+    { key: 'coriander', gu: 'ધાણા (Coriander)', hi: 'धनिया (Coriander)', en: 'Coriander', n: 20, p: 10, k: 0, isLegume: false, lowNAlert: true,
+      micro_gu: 'બીજ માટે વાવેતરમાં વધુ નાઇટ્રોજનથી છોડ ઢળી પડે છે અને ભૂકી છારો વધે છે.',
+      micro_hi: 'बीज हेतु अधिक नाइट्रोजन से फसल गिरती है व छाछ्या रोग बढ़ता है।',
+      micro_en: 'Excess N causes lodging and powdery mildew in seed coriander.',
+      split_gu: 'પાયામાં 100% P + 50% N. બાકી 50% N 30 દિવસે હળવા પિયત સાથે.',
+      split_hi: 'बुवाई पर 100% P + 50% N। शेष 50% N 30 दिन पर हल्की सिंचाई संग।',
+      split_en: 'Basal: 100% P + 50% N. Remaining 50% N at 30 days.' },
+    { key: 'isabgol', gu: 'ઈસબગુલ (Isabgol)', hi: 'ईसबगोल (Isabgol)', en: 'Isabgol', n: 30, p: 15, k: 0, isLegume: false, lowNAlert: true,
+      micro_gu: 'વધુ ભેજ અને વધારે N થી તલિયા/ડાઉની મિલ્ડ્યુનું જોખમ વધે છે.',
+      micro_hi: 'अधिक नमी व नाइट्रोजन से डाउनी मिल्ड्यू जोखिम बढ़ता है।',
+      micro_en: 'Avoid excess N and late waterlogging to curb downy mildew.',
+      split_gu: 'વાવણી સમયે 100% P + 50% N. બાકી 50% N 30 દિવસે.',
+      split_hi: 'बुवाई पर 100% P + 50% N। शेष 50% N 30 दिन पर।',
+      split_en: 'Basal: 100% P + 50% N. Top-dress remaining 50% at 30 days.' },
+    { key: 'mustard', gu: 'રાયડો (Mustard)', hi: 'सरसों (Mustard)', en: 'Mustard', n: 50, p: 50, k: 0, isLegume: false, lowNAlert: false,
+      micro_gu: 'સલ્ફર (~40 કિલો/હે.) તેલની ટકાવારી વધારવા ખૂબ મહત્વનું — SSP પસંદ કરો.',
+      micro_hi: 'सल्फर (~40 किग्रा/हे.) तेल बढ़ाने हेतु जरूरी — SSP प्राथमिकता दें।',
+      micro_en: 'Sulphur (~40 kg/ha) boosts oil yield — prefer SSP over DAP.',
+      split_gu: 'વાવણી સમયે: 100% P + 50% N. બાકી 50% N પ્રથમ પિયતે (30–35 દિવસે).',
+      split_hi: 'बुवाई पर: 100% P + 50% N। शेष 50% N पहली सिंचाई (30–35 दिन) पर।',
+      split_en: 'Basal: 100% P + 50% N. Remaining 50% N at first irrigation (30–35d).' },
+    { key: 'sesame', gu: 'તલ (Sesame)', hi: 'तिल (Sesame)', en: 'Sesame (Til)', n: 50, p: 25, k: 0, isLegume: false, lowNAlert: false,
+      micro_gu: 'સલ્ફર (SSP) થી દાણાની ભરતી અને તેલની માત્રા સુધરે છે.',
+      micro_hi: 'सल्फर (SSP) से दाना भराव व तेल मात्रा सुधरती है।',
+      micro_en: 'Sulphur via SSP improves seed weight and oil content.',
+      split_gu: 'વાવણી વખતે 100% P + 50% N. બાકી 50% N 30 દિવસે.',
+      split_hi: 'बुवाई पर 100% P + 50% N। शेष 50% N 30 दिन पर।',
+      split_en: 'Basal: 100% P + 50% N. Remaining 50% N at 30 days.' },
+    { key: 'tuver', gu: 'તુવેર (Arhar / Tur)', hi: 'तुअर / अरहर', en: 'Pigeon Pea (Tur)', n: 25, p: 50, k: 0, isLegume: true, lowNAlert: false,
+      micro_gu: 'કઠોળ પાક હોવાથી Rhizobium બીજ માવજત કરો; DAP ના બદલે SSP પસંદ કરવું સારું.',
+      micro_hi: 'दलहनी फसल होने से राइजोबियम बीजोपचार करें; SSP अधिक सुरक्षित है।',
+      micro_en: 'Inoculate seed with Rhizobium; prefer SSP to avoid excess basal N.',
+      split_gu: 'વાવણી સમયે 100% ખાતર ચાસમાં પાયામાં આપો.',
+      split_hi: 'बुवाई के समय पूरा खाद कतार में दें।',
+      split_en: 'Apply 100% recommended dose basal at sowing.' },
+    { key: 'chana', gu: 'ચણા (Bengal Gram)', hi: 'चना (Bengal Gram)', en: 'Chickpea (Chana)', n: 20, p: 40, k: 0, isLegume: true, lowNAlert: false,
+      micro_gu: 'વધારે N થી ફૂલ/શિંગો ઓછી આવે અને માત્ર ડાળી વધે — SSP ઉત્તમ.',
+      micro_hi: 'अधिक नाइट्रोजन से फलियां कम आती हैं — SSP चुनना बेहतर।',
+      micro_en: 'Excess N causes excessive foliage and poor podding; prefer SSP.',
+      split_gu: 'સંપૂર્ણ ખાતર વાવણી સમયે પાયામાં આપો.',
+      split_hi: 'पूरा खाद बुवाई के समय आधार में दें।',
+      split_en: 'Apply 100% basal at sowing.' },
+    { key: 'moong', gu: 'મગ (Green Gram)', hi: 'मूंग (Green Gram)', en: 'Green Gram (Moong)', n: 20, p: 40, k: 0, isLegume: true, lowNAlert: false,
+      micro_gu: 'બીજને Rhizobium + PSB થી પટ આપો; SSP થી સલ્ફર વધારાનું મળે છે.',
+      micro_hi: 'राइजोबियम + PSB बीजोपचार करें; SSP से सल्फर लाभ मिलता है।',
+      micro_en: 'Treat seeds with Rhizobium + PSB; SSP provides bonus Sulphur.',
+      split_gu: 'સંપૂર્ણ ખાતર વાવણી સમયે ચાસમાં આપો.',
+      split_hi: 'पूरा खाद बुवाई पर कतार में दें।',
+      split_en: 'Apply 100% basal in furrows at sowing.' },
+    { key: 'bajra', gu: 'બાજરી (Bajra)', hi: 'बाजरा (Bajra)', en: 'Bajra (Pearl Millet)', n: 80, p: 40, k: 0, isLegume: false, lowNAlert: false,
+      micro_gu: 'ઓછા વરસાદમાં યુરિયાનો બીજો હપ્તો ભેજ જોઈને જ આપવો.',
+      micro_hi: 'कम बारिश में यूरिया की दूसरी किस्त नमी देखकर ही दें।',
+      micro_en: 'Apply second Urea split only with adequate soil moisture.',
+      split_gu: 'વાવણી વખતે: 100% P + 50% N. બાકી 50% N 25–30 દિવસે.',
+      split_hi: 'बुवाई पर: 100% P + 50% N। शेष 50% N 25–30 दिन पर।',
+      split_en: 'Basal: 100% P + 50% N. Remaining 50% N at 25–30 days.' },
+    { key: 'maize', gu: 'મકાઈ (Maize)', hi: 'मक्का (Maize)', en: 'Maize / Corn', n: 120, p: 60, k: 40, isLegume: false, lowNAlert: false,
+      micro_gu: 'પાનમાં સફેદ પટ્ટા (ઝિંક ઉણપ) દેખાય તો ઝિંક સલ્ફેટ આપવું.',
+      micro_hi: 'पत्तियों पर सफेद धारियां दिखें तो जिंक सल्फेट दें।',
+      micro_en: 'Apply Zinc Sulphate if white bud / interveinal striping appears.',
+      split_gu: 'પાયામાં: 100% P + K + 33% N. બાકી N 30 અને 50 દિવસે 2 હપ્તામાં.',
+      split_hi: 'बुवाई पर: 100% P + K + 33% N। शेष N 30 व 50 दिन पर।',
+      split_en: 'Basal: 100% P + K + 33% N. Split remaining N at 30 & 50 days.' },
+    { key: 'potato', gu: 'બટાટા (Potato)', hi: 'आलू (Potato)', en: 'Potato', n: 220, p: 110, k: 220, isLegume: false, lowNAlert: false,
+      micro_gu: 'પૂરતું પોટાશ કંદનું વજન અને ચમક વધારે છે.',
+      micro_hi: 'पर्याप्त पोटाश से कंद का वजन व चमक बढ़ती है।',
+      micro_en: 'Adequate Potassium improves tuber weight and storage life.',
+      split_gu: 'વાવણી સમયે: 100% P + K + 50% N. બાકી 50% N 30 દિવસે પાળા ચડાવતા.',
+      split_hi: 'बुवाई पर: 100% P + K + 50% N। शेष 50% N 30 दिन पर।',
+      split_en: 'Basal: 100% P + K + 50% N. Remaining 50% N at earthing-up (30d).' },
+    { key: 'onion', gu: 'ડુંગળી (Onion)', hi: 'प्याज़ (Onion)', en: 'Onion', n: 100, p: 50, k: 50, isLegume: false, lowNAlert: false,
+      micro_gu: 'SSP (સલ્ફરયુક્ત) થી ડુંગળીનો રંગ, તીખાશ અને સંગ્રહશક્તિ વધે છે.',
+      micro_hi: 'SSP से प्याज़ का रंग व भंडारण क्षमता बढ़ती है।',
+      micro_en: 'SSP supplies Sulphur for bulb pungency and storage life.',
+      split_gu: 'રોપણી વખતે: 100% P + K + 50% N. બાકી N 30 અને 45 દિવસે.',
+      split_hi: 'रोपाई पर: 100% P + K + 50% N। शेष N 30 व 45 दिन पर।',
+      split_en: 'Basal: 100% P + K + 50% N. Remaining N at 30 & 45 days.' },
+    { key: 'garlic', gu: 'લસણ (Garlic)', hi: 'लहसुन (Garlic)', en: 'Garlic', n: 100, p: 50, k: 50, isLegume: false, lowNAlert: false,
+      micro_gu: 'SSP (સલ્ફર) કળીઓનું કદ અને સંગ્રહશક્તિ વધારે છે.',
+      micro_hi: 'SSP (सल्फर) कलियों का आकार व भंडारण बढ़ाता है।',
+      micro_en: 'Sulphur via SSP improves clove size and storability.',
+      split_gu: 'વાવણી વખતે 100% P + K + 50% N. બાકી 50% N 30 અને 45 દિવસે.',
+      split_hi: 'बुवाई पर 100% P + K + 50% N। शेष 50% N 30 व 45 दिन पर।',
+      split_en: 'Basal: 100% P + K + 50% N. Split remaining N at 30 & 45 days.' },
+    { key: 'tomato', gu: 'ટામેટા (Tomato)', hi: 'टमाटर (Tomato)', en: 'Tomato', n: 120, p: 60, k: 60, isLegume: false, lowNAlert: false,
+      micro_gu: 'ફળ ફાટતા/કાળા ડાઘ અટકાવવા કેલ્શિયમ અને બોરોન ઉપયોગી.',
+      micro_hi: 'फल फटने से रोकने हेतु कैल्शियम व बोरॉन उपयोगी।',
+      micro_en: 'Calcium & Boron sprays reduce blossom-end rot and cracking.',
+      split_gu: 'રોપણી વખતે: 100% P + K + 50% N. બાકી 50% N 25 અને 45 દિવસે.',
+      split_hi: 'रोपाई पर: 100% P + K + 50% N। शेष 50% N 25 व 45 दिन पर।',
+      split_en: 'Basal: 100% P + K + 50% N. Remaining 50% N at 25 & 45 days.' },
+    { key: 'chilli', gu: 'મરચા (Chilli)', hi: 'मिर्च (Chilli)', en: 'Chilli', n: 100, p: 50, k: 50, isLegume: false, lowNAlert: false,
+      micro_gu: 'ફૂલ ખરતા અટકાવવા બોરોન અને કેલ્શિયમ ઉપયોગી; વધુ N થી થ્રિપ્સ/કોકડવો વધે.',
+      micro_hi: 'फूल झड़ने से रोकने हेतु बोरॉन व कैल्शियम; अधिक N से थ्रिप्स बढ़ते हैं।',
+      micro_en: 'Excess N increases thrips/leaf-curl attraction; Boron aids fruit set.',
+      split_gu: 'રોપણી વખતે: 100% P + K + 50% N. બાકી N 30 અને 60 દિવસે.',
+      split_hi: 'रोपाई पर: 100% P + K + 50% N। शेष N 30 व 60 दिन पर।',
+      split_en: 'Basal: 100% P + K + 50% N. Split remaining N at 30 & 60 days.' },
+    { key: 'brinjal', gu: 'રીંગણ (Brinjal)', hi: 'बैंगन (Brinjal)', en: 'Brinjal', n: 100, p: 50, k: 50, isLegume: false, lowNAlert: false,
+      micro_gu: 'રેતાળ જમીનમાં ઝિંક અને બોરોન ફળની ચમક વધારે છે.',
+      micro_hi: 'रेतीली मिट्टी में जिंक व बोरॉन चमक बढ़ाते हैं।',
+      micro_en: 'Zinc & Boron improve fruit quality on light soils.',
+      split_gu: 'રોપણી વખતે: 100% P + K + 50% N. બાકી N 30 અને 55 દિવસે.',
+      split_hi: 'रोपाई पर: 100% P + K + 50% N। शेष N 30 व 55 दिन पर।',
+      split_en: 'Basal: 100% P + K + 50% N. Split remaining N at 30 & 55 days.' },
+    { key: 'sugarcane', gu: 'શેરડી (Sugarcane)', hi: 'गन्ना (Sugarcane)', en: 'Sugarcane', n: 250, p: 125, k: 125, isLegume: false, lowNAlert: false,
+      micro_gu: 'ચૂનાયુક્ત/ક્ષાર જમીનમાં ફેરસ સલ્ફેટ અને ઝિંક પીળાશ અટકાવે છે.',
+      micro_hi: 'क्षारीय मिट्टी में फेरस सल्फेट व जिंक पीलापन रोकते हैं।',
+      micro_en: 'Ferrous Sulphate + Zinc prevent lime-induced chlorosis.',
+      split_gu: 'રોપણી વખતે: 100% P + K + 15% N. બાકી N 45, 90 અને 120 દિવસે.',
+      split_hi: 'रोपाई पर: 100% P + K + 15% N। शेष N 45, 90 व 120 दिन पर।',
+      split_en: 'Basal: 100% P + K + 15% N. Remaining N at 45, 90 & 120 days.' },
+    { key: 'banana', gu: 'કેળા (Banana)', hi: 'केला (Banana)', en: 'Banana', n: 200, p: 60, k: 200, isLegume: false, lowNAlert: false,
+      micro_gu: 'પોટાશની માત્રા લૂમના વજન અને મીઠાશ માટે અતિ મહત્વની (અંદાજિત ~2000 છોડ/હે. આધારે).',
+      micro_hi: 'पोटाश गुच्छे के वजन व मिठास हेतु महत्वपूर्ण (~2000 पौधे/हे. आधार)।',
+      micro_en: 'Potassium drives bunch weight and shelf life (~2,000 plants/ha basis).',
+      split_gu: 'ટપક/ફર્ટિગેશન અથવા માસિક હપ્તામાં (2, 4, 6 અને 8 મહિને) N અને K વહેંચીને આપો.',
+      split_hi: 'फर्टिगेशन या 2, 4, 6 व 8 माह पर N और K किस्तों में दें।',
+      split_en: 'Split N & K across months 2, 4, 6 & 8 (or via drip fertigation).' },
+    { key: 'pomegranate', gu: 'દાડમ (Pomegranate)', hi: 'अनार (Pomegranate)', en: 'Pomegranate', n: 150, p: 75, k: 150, isLegume: false, lowNAlert: false,
+      micro_gu: 'ફળ ફાટતા અટકાવવા બોરોન અને નિયમિત ભેજ જાળવો (પુખ્ત બગીચાનો અંદાજ).',
+      micro_hi: 'फल फटने से रोकने हेतु बोरॉन व नियमित नमी बनाए रखें।',
+      micro_en: 'Maintain even moisture & Boron to reduce fruit cracking (bearing orchard baseline).',
+      split_gu: 'બહાર ટ્રીટમેન્ટ મુજબ 2–3 હપ્તામાં છાણિયા ખાતર સાથે આપો.',
+      split_hi: 'बहार उपचार के अनुसार गोबर खाद संग 2–3 किस्तों में दें।',
+      split_en: 'Apply in 2–3 splits alongside FYM per bahar pruning cycle.' }
+  ];
+
+  const SOIL_PH_GUIDE = {
+    acidic: {
+      gu: '⚠️ એસિડિક માટી (pH < 6.5): ફોસ્ફરસ લોક થઈ શકે છે — કૃષિ નિષ્ણાતની સલાહથી ચૂનો (Lime) અને છાણિયું ખાતર ઉમેરો.',
+      hi: '⚠️ अम्लीय मिट्टी (pH < 6.5): फॉस्फोरस रुक सकता है — विशेषज्ञ सलाह से चूना व गोबर खाद दें।',
+      en: '⚠️ Acidic soil (pH < 6.5): P fixation risk — consider lime application & organic matter per KVK.'
+    },
+    optimal: {
+      gu: '🟢 ઉત્તમ માટી pH (6.5–7.8): મોટા ભાગના પોષક તત્વો સરળતાથી ઉપલબ્ધ રહે છે.',
+      hi: '🟢 उत्तम मिट्टी pH (6.5–7.8): अधिकांश पोषक तत्व आसानी से उपलब्ध रहते हैं।',
+      en: '🟢 Optimal soil pH (6.5–7.8): Most macro & micronutrients remain readily available.'
+    },
+    alkaline: {
+      gu: '⚠️ ક્ષારયુક્ત / ચૂનાયુક્ત માટી (pH > 7.8): આયર્ન (લોહ), ઝિંક અને ફોસ્ફરસ લોક થાય છે (પાન પીળા પડે). જિપ્સમ, સલ્ફર, છાણિયું ખાતર અને Chelated Fe/Zn પસંદ કરો.',
+      hi: '⚠️ क्षारीय मिट्टी (pH > 7.8): आयरन, जिंक व फॉस्फोरस रुकते हैं (पीलापन)। जिप्सम, सल्फर, गोबर खाद व Chelated Fe/Zn उपयोग करें।',
+      en: '⚠️ Alkaline soil (pH > 7.8): Fe, Zn & P tie-up causes chlorosis. Use FYM, gypsum/sulphur & chelated Fe/Zn rather than blindly adding Urea.'
+    }
+  };
+
+  const SOIL_OC_GUIDE = {
+    low: {
+      gu: '📉 ઓછો ઓર્ગેનિક કાર્બન (<0.5%): ખાતરની કાર્યક્ષમતા વધારવા 4–5 ટન/એકર સડેલું છાણિયું/કમ્પોસ્ટ ખાતર અવશ્ય આપો.',
+      hi: '📉 कम जैविक कार्बन (<0.5%): खाद असर बढ़ाने हेतु 4–5 टन/एकड़ सड़ी गोबर खाद दें।',
+      en: '📉 Low Organic Carbon (<0.5%): Add 4–5 t/acre well-decomposed FYM/compost to boost nutrient efficiency.'
+    },
+    medium: {
+      gu: '🟡 મધ્યમ ઓર્ગેનિક કાર્બન (0.5–0.75%): જીવામૃત અને લીલા પડવાશથી માટીની ફળદ્રુપતા ટકાવો.',
+      hi: '🟡 मध्यम जैविक कार्बन (0.5–0.75%): जीवामृत व हरी खाद से मिट्टी उपजाऊ रखें।',
+      en: '🟡 Medium OC (0.5–0.75%): Maintain with green manure, crop residue & bio-fertilizers.'
+    },
+    high: {
+      gu: '🟢 ઊંચો ઓર્ગેનિક કાર્બન (>0.75%): ઉત્તમ માટી આરોગ્ય — રાસાયણિક ખાતરનો ખર્ચ ઘટાડી શકાય છે.',
+      hi: '🟢 उच्च जैविक कार्बन (>0.75%): उत्तम मिट्टी स्वास्थ्य — रासायनिक खाद खर्च घट सकता है।',
+      en: '🟢 High OC (>0.75%): Strong soil biology — helps reduce synthetic fertilizer dependency.'
+    }
+  };
+
+  const CIBRC_WARNINGS = [
+    'monocrotophos', 'carbofuran', 'triazophos', 'methomyl', 'phorate',
+    'phosphamidon', 'methyl parathion', 'dicofol', 'benomyl', 'carbaryl',
+    'diazinon', 'fenarimol', 'fenthion', 'endosulfan', 'aldrin', 'ddt'
   ];
 
   const WEATHER_DISTRICTS = [
@@ -75,11 +280,11 @@
     { key: 'lucknow', gu: 'લખનૌ (ઉત્તર પ્રદેશ)', hi: 'लखनऊ (उत्तर प्रदेश)', en: 'Lucknow (UP)', lat: 26.8467, lon: 80.9462 }
   ];
 
-  // v11.0 Mandi Net-Realization Arbitrage Coordinates & Freight Profiles
   const GUJARAT_APMC_COORDS = {
     anand: { lat: 22.556, lon: 72.951 }, nadiad: { lat: 22.691, lon: 72.863 },
     borsad: { lat: 22.409, lon: 72.898 }, petlad: { lat: 22.473, lon: 72.800 },
-    khambhat: { lat: 22.318, lon: 72.619 }, vadodara: { lat: 22.307, lon: 73.181 },
+    khambhat: { lat: 22.318, lon: 72.619 }, tarapur: { lat: 22.487, lon: 72.659 },
+    umreth: { lat: 22.700, lon: 73.117 }, vadodara: { lat: 22.307, lon: 73.181 },
     padra: { lat: 22.241, lon: 73.084 }, ahmedabad: { lat: 22.996, lon: 72.587 },
     bavla: { lat: 22.827, lon: 72.362 }, dholka: { lat: 22.724, lon: 72.444 },
     unjha: { lat: 23.804, lon: 72.391 }, mehsana: { lat: 23.588, lon: 72.369 },
@@ -102,12 +307,12 @@
 
   const FARMER_SCHEMES = [
     { id: 'pm-kisan', cat: 'cash', level: 'central', title_gu: 'PM-KISAN સન્માન નિધિ (₹6,000/વર્ષ હપ્તો)', title_hi: 'PM-KISAN सम्मान निधि (₹6,000/वर्ष किस्त)', title_en: 'PM-KISAN Samman Nidhi (₹6,000/year)', benefit_gu: 'દર વર્ષે ₹2,000 ના 3 હપ્તા સીધા બેંક ખાતામાં (DBT). નવી નોંધણી, e-KYC અને હપ્તાનું સ્ટેટસ જાતે ચેક કરો.', benefit_hi: 'हर वर्ष ₹2,000 की 3 किस्तें सीधे बैंक खाते में (DBT)। नया पंजीकरण, e-KYC व किस्त स्थिति जांचें।', benefit_en: '₹6,000/year in 3 equal installments via DBT. Complete e-KYC, new registration & status check.', docs: '7/12 & 8-A, Bank DBT Account, Mobile, ID Proof', applyUrl: 'https://pmkisan.gov.in/', statusUrl: 'https://pmkisan.gov.in/BeneficiaryStatus_New.aspx' },
-    { id: 'pm-kmy', cat: 'cash', level: 'central', title_gu: 'PM-KISAN માનધન પેન્શન યોજના (₹3,000/મહિનો)', title_hi: 'PM-KISAN मानधन पेंशन योजना (₹3,000/माह)', title_en: 'PM-KISAN Maandhan Pension (₹3,000/month)', benefit_gu: '18 થી 40 વર્ષના નાના અને સીમાંત ખેડૂતોને 60 વર્ષ પછી દર મહિને ₹3,000 નું નિશ્ચિત પેન્શન.', benefit_hi: '18 से 40 वर्ष के लघु व सीमांत किसानों को 60 वर्ष के बाद ₹3,000 मासिक पेंशन।', benefit_en: 'Assured ₹3,000/month pension after age 60 for small & marginal farmers aged 18-40.', docs: 'ID Proof, Savings Bank / PM-KISAN Account, Mobile', applyUrl: 'https://maandhan.in/', statusUrl: 'https://maandhan.in/' },
+    { id: 'pm-kmy', cat: 'cash', level: 'central', title_gu: 'PM-KISAN માનધન પેન્શન યોજના (₹3,000/મહિનો)', title_hi: 'PM-KISAN मानधन पेंशन योजना (₹3,000/माह)', title_en: 'PM-KISAN Maandhan Pension (₹3,000/month)', benefit_gu: '18 થી 40 વર્ષના નાના અને સીમાંત ખેડૂતોને 60 વર્ષ પછી દર મહિને ₹3,000 નું નિશ્ચિત પેન્શન.', benefit_hi: '18 से 40 वर्ष के लघु व सीमांत किसानों को 60 वर्ष के बाद ₹3,000 मासिक पेंशन।', benefit_en: 'Assured ₹3,000/month pension after age 60 for small & marginal farmers aged 18–40.', docs: 'ID Proof, Savings Bank / PM-KISAN Account, Mobile', applyUrl: 'https://maandhan.in/', statusUrl: 'https://maandhan.in/' },
     { id: 'ikhedut-gujarat', cat: 'subsidy', level: 'gujarat', title_gu: 'આઈ-ખેડૂત પોર્ટલ (iKhedut — ગુજરાતની તમામ ખેતી સહાય)', title_hi: 'आई-खेड़ूत पोर्टल (iKhedut — गुजरात कृषि सब्सिडी)', title_en: 'iKhedut Portal (All Gujarat Agriculture Subsidies)', benefit_gu: 'ટ્રેક્ટર, રોટાવેટર, તાડપત્રી, સ્માર્ટફોન, તારની વાડ, ગોડાઉન, બાગાયત, દેશી ગાય નિભાવ અને પશુપાલન સબસિડી માટે સીધી અરજી.', benefit_hi: 'ट्रैक्टर, रोटावेटर, तिरपाल, स्मार्टफोन, बाड़, गोदाम, बागवानी व पशुपालन पर गुजरात सरकार की सब्सिडी।', benefit_en: 'Single window for Gujarat subsidies: tractors, machinery, tarpaulin, fencing, godown, horticulture & dairy.', docs: '7/12 & 8-A, Bank Passbook, Ration Card, Mobile', applyUrl: 'https://ikhedut.gujarat.gov.in/', statusUrl: 'https://ikhedut.gujarat.gov.in/' },
     { id: 'anyror-712', cat: 'land', level: 'gujarat', title_gu: 'AnyROR ગુજરાત — 7/12, 8-અ અને 6-નંબર હક્ક પત્રક', title_hi: 'AnyROR गुजरात — ऑनलाइन 7/12, 8-अ भूलेख उतारा', title_en: 'AnyROR Gujarat — Online 7/12 & 8-A Land Records', benefit_gu: 'જમીનનો 7/12, 8-અ, હક્ક પત્રક (VF-6) અને નોંધની વિગતો ઘરે બેઠા મોબાઇલમાં જાતે જુઓ.', benefit_hi: 'अपनी जमीन का 7/12, 8-अ और हक पत्रक ऑनलाइन मोबाइल पर स्वयं देखें।', benefit_en: 'View your village 7/12, 8-A and VF-6 land mutation records directly online.', docs: 'District, Taluka, Village & Survey/Khata Number', applyUrl: 'https://anyror.gujarat.gov.in/', statusUrl: 'https://anyror.gujarat.gov.in/' },
     { id: 'pmfby', cat: 'insurance', level: 'central', title_gu: 'પ્રધાનમંત્રી ફસલ બીમા યોજના (PMFBY — પાક વીમો)', title_hi: 'प्रधानमंत्री फसल बीमा योजना (PMFBY)', title_en: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)', benefit_gu: 'અતિવૃષ્ટિ, દુષ્કાળ કે કુદરતી આફતમાં પાક નુકસાન સામે વીમો (ખરીફ 2%, રવિ 1.5%). નુકસાનના 72 કલાકમાં 14447 પર જાણ કરો.', benefit_hi: 'प्राकृतिक आपदा में फसल नुकसान बीमा कवर (खरीफ 2%, रबी 1.5%)। नुकसान के 72 घंटे में 14447 पर सूचना दें।', benefit_en: 'Crop insurance cover (2% Kharif, 1.5% Rabi). Report localized crop loss within 72 hours on 14447.', docs: 'Land 7/12, Sowing Proof, Bank Account, ID Proof', applyUrl: 'https://pmfby.gov.in/', statusUrl: 'https://pmfby.gov.in/' },
     { id: 'kcc-loan', cat: 'insurance', level: 'central', title_gu: 'કિસાન ક્રેડિટ કાર્ડ (KCC — ઓછા વ્યાજે પાક અને પશુપાલન લોન)', title_hi: 'किसान क्रेडिट कार्ड (KCC — कम ब्याज फसल व पशुपालन ऋण)', title_en: 'Kisan Credit Card (KCC — Crop & Livestock Credit)', benefit_gu: '₹3 લાખ સુધી 12 મહિનામાં સમયસર ભરપાઈ પર કેન્દ્રની 4% અસરકારક વ્યાજ (અને ગુજરાત સહકારી બેંકમાં 0% વ્યાજ સહાય).', benefit_hi: '₹3 लाख तक 12 माह में समय पर भुगतान पर 4% प्रभावी ब्याज (गुजरात सहकारी बैंकों में 0% ब्याज सहायता)।', benefit_en: 'Short-term crop credit up to ₹3 Lakh at 4% effective interest on timely 12-month repayment (0% in Gujarat coop banks).', docs: 'Land 7/12 & 8-A, PAN/ID, Bank Account, Passport Photo', applyUrl: 'https://www.myscheme.gov.in/schemes/kcc', statusUrl: 'https://www.myscheme.gov.in/schemes/kcc' },
-    { id: 'pm-kusum', cat: 'subsidy', level: 'central', title_gu: 'PM-KUSUM સોલાર પંપ સહાય યોજના', title_hi: 'PM-KUSUM सोलर पंप सब्सिडी योजना', title_en: 'PM-KUSUM Solar Water Pump Subsidy', benefit_gu: 'ખેતરમાં સોલાર વોટર પંપ લગાવવા માટે મોટી સરકારી સબસિડી — દિવસે મફત સિંચાઈ અને વીજળી બિલમાંથી મુક્તિ.', benefit_hi: 'खेत में सोलर वॉटर पंप पर बड़ी सब्सिडी — दिन में सिंचाई और बिजली बिल से राहत।', benefit_en: 'Major government subsidy for standalone & grid-connected solar agricultural water pumps.', docs: 'Land Record, Borewell Details, Bank Account, ID Proof', applyUrl: 'https://pmkusum.mnre.gov.in/', statusUrl: 'https://pmkusum.mnre.gov.in/' },
+    { id: 'pm-kusum', cat: 'subsidy', level: 'central', title_gu: 'PM-KUSUM સોલાર પંપ સહાય યોજના', title_hi: 'PM-KUSUM सोलर पंप सब्सिडी योजना', title_en: 'PM-KUSUM Solar Water Pump Subsidy', benefit_gu: 'ખેતરમાં સોલાર વોટર પંપ લગાવવા માટે મોટી સરકારી સબસિડી — દિવસે મફત સિંચાઈ અને વીજળી બિલમાંથી મુક્તિ.', benefit_hi: 'खेत में सोलर वॉटर पंप पर बड़ी सब्सिडी — दिन में सिंचाई और बिजली बिल से राहत।', benefit_en: 'Government subsidy for standalone & grid-connected solar agricultural water pumps.', docs: 'Land Record, Borewell Details, Bank Account, ID Proof', applyUrl: 'https://pmkusum.mnre.gov.in/', statusUrl: 'https://pmkusum.mnre.gov.in/' },
     { id: 'ggrc-drip', cat: 'subsidy', level: 'gujarat', title_gu: 'ટપક અને ફુવારા સિંચાઈ સહાય (PMKSY — GGRC ગુજરાત)', title_hi: 'ड्रिप व स्प्रिंकलर सिंचाई सब्सिडी (PMKSY — GGRC)', title_en: 'Micro-Irrigation Drip/Sprinkler Subsidy (PMKSY / GGRC)', benefit_gu: 'પાણીની 50% બચત અને વધારે ઉત્પાદન માટે ટપક (Drip) તથા ફુવારા સિંચાઈ પર સરકારી સબસિડી.', benefit_hi: 'पानी की बचत और अधिक उपज के लिए ड्रिप व स्प्रिंकलर सिंचाई पर सब्सिडी।', benefit_en: 'Per Drop More Crop subsidy on drip and sprinkler micro-irrigation systems.', docs: '7/12 & 8-A, Water Source Proof, Bank Passbook', applyUrl: 'https://ggrc.co.in/', statusUrl: 'https://pmksy.gov.in/' },
     { id: 'smam-machinery', cat: 'subsidy', level: 'central', title_gu: 'કૃષિ યાંત્રિકીકરણ સહાય (SMAM — ટ્રેક્ટર, રોટાવેટર, CHC)', title_hi: 'कृषि यंत्रीकरण सब्सिडी (SMAM — कृषि यंत्र व CHC)', title_en: 'Farm Mechanization Subsidy (SMAM & Custom Hiring)', benefit_gu: 'પાવર ટીલર, થ્રેશર, સીડ ડ્રિલ, ડ્રોન અને કસ્ટમ હાયરિંગ સેન્ટર માટે કેન્દ્ર સરકારની સબસિડી.', benefit_hi: 'पावर टिलर, थ्रेशर, सीड ड्रिल, ड्रोन व कस्टम हायरिंग सेंटर पर केंद्रीय सब्सिडी।', benefit_en: 'Central assistance for modern farm equipment, sprayers, threshers & Custom Hiring Centers.', docs: 'Land Record, Bank Details, Quotation, ID Proof', applyUrl: 'https://agrimachinery.nic.in/', statusUrl: 'https://agrimachinery.nic.in/' },
     { id: 'aif-infra', cat: 'subsidy', level: 'central', title_gu: 'એગ્રીકલ્ચર ઇન્ફ્રાસ્ટ્રક્ચર ફંડ (AIF — ગોડાઉન, કોલ્ડ સ્ટોરેજ)', title_hi: 'कृषि अवसंरचना कोष (AIF — गोदाम, कोल्ड स्टोरेज)', title_en: 'Agriculture Infrastructure Fund (AIF — Cold Storage/Warehouse)', benefit_gu: 'ખેતર પર ગોડાઉન, કોલ્ડ સ્ટોરેજ, ગ્રેડિંગ કે પ્રોસેસિંગ યુનિટ માટે 3% વ્યાજ સહાય અને ક્રેડિટ ગેરંટી.', benefit_hi: 'गोदाम, कोल्ड स्टोरेज, ग्रेडिंग व प्रोसेसिंग यूनिट के लिए 3% ब्याज छूट व लोन सहायता।', benefit_en: '3% interest subvention & credit guarantee for warehouses, cold storages & grading units.', docs: 'Project Report (DPR), Land Papers, Bank KYC', applyUrl: 'https://agriinfra.dac.gov.in/', statusUrl: 'https://agriinfra.dac.gov.in/' },
@@ -132,9 +337,9 @@
     { id: 'apmc-gondal', type: 'apmc', name_gu: 'એપીએમસી ગોંડલ — મગફળી, કપાસ, મરચા અને શાકભાજી યાર્ડ', name_hi: 'एपीएमसी गोंडल — मूंगफली, कपास, मिर्च व सब्ज़ी मंडी', name_en: 'APMC Gondal — Groundnut, Cotton, Chilli & Veg Yard', address_gu: 'નેશનલ હાઇવે-27, ગોંડલ, જિલ્લો રાજકોટ, ગુજરાત', address_hi: 'नेशनल हाईवे-27, गोंडल, जिला राजकोट, गुजरात', address_en: 'NH-27, Gondal, District Rajkot, Gujarat', district: 'Rajkot', phone: '18001801551', services_gu: 'દૈનિક મંડી ભાવ, ખાતર-બિયારણ-દવા કેન્દ્રો', services_hi: 'दैनिक मंडी भाव, खाद-बीज-दवा केंद्र', services_en: 'Daily mandi rates, agri input centers' }
   ];
 
-  // Updated to 2026-28 MSP/Market Baseline (₹ per 20 kg Mann)
+  // Synced 2026-27/2027-28 reference MSP / Baseline (₹ per 20 kg Mann — verify latest CACP/DESAgri notification)
   const AI_CROPS = {
-    paddy: { gu: 'ડાંગર', hi: 'धान', en: 'Paddy / Rice', term: 'paddy', terms: ['paddy', 'rice'], mann: 488 },
+    paddy: { gu: 'ડાંગર', hi: 'धान', en: 'Paddy', term: 'paddy', terms: ['paddy'], mann: 488 },
     wheat: { gu: 'ઘઉં', hi: 'गेहूं', en: 'Wheat', term: 'wheat', terms: ['wheat'], mann: 522 },
     bajra: { gu: 'બાજરી', hi: 'बाजरा', en: 'Bajra', term: 'bajra', terms: ['bajra', 'pearl millet'], mann: 580 },
     maize: { gu: 'મકાઈ', hi: 'मक्का', en: 'Maize', term: 'maize', terms: ['maize', 'corn'], mann: 482 },
@@ -156,7 +361,7 @@
     ginger: { gu: 'આદુ', hi: 'अदरक', en: 'Ginger', term: 'ginger', terms: ['ginger'], mann: 1200 },
     tuver: { gu: 'તુવેર', hi: 'तुअर / अरहर', en: 'Arhar / Tur', term: 'arhar', terms: ['arhar', 'tur', 'tuver', 'red gram'], mann: 1690 },
     moong: { gu: 'મગ', hi: 'मूंग', en: 'Green Gram (Moong)', term: 'green gram', terms: ['green gram', 'moong', 'mung'], mann: 1756 },
-    chana: { gu: 'ચણા', hi: 'चना', en: 'Bengal Gram (Chana)', term: 'bengal gram', terms: ['bengal gram', 'gram', 'chana'], mann: 1192 },
+    chana: { gu: 'ચણા', hi: 'चना', en: 'Bengal Gram (Chana)', term: 'bengal gram', terms: ['bengal gram', 'chana'], mann: 1192 },
     urad: { gu: 'અડદ', hi: 'उड़द', en: 'Black Gram (Urad)', term: 'black gram', terms: ['black gram', 'urad'], mann: 1640 },
     guar: { gu: 'ગુવાર', hi: 'ग्वार', en: 'Guar / Cluster Beans', term: 'guar', terms: ['guar', 'cluster'], mann: 1050 },
     onion: { gu: 'ડુંગળી', hi: 'प्याज़', en: 'Onion', term: 'onion', terms: ['onion'], mann: 450 },
@@ -310,7 +515,6 @@
     [/\bmarket\b/gi, 'માર્કેટ', 'मार्केट'], [/\bapmc\b/gi, 'એપીએમસી', 'एपीएमसी']
   ];
 
-  // Merged Gujarati + Hindi custom crop dictionary for instant Agmarknet search parity
   const GU_CUSTOM_TO_EN = {
     'ડાંગર': 'paddy', 'ધાન': 'paddy', 'धान': 'paddy', 'ઘઉં': 'wheat', 'गेहूं': 'wheat',
     'બાજરી': 'bajra', 'बाजरा': 'bajra', 'મકાઈ': 'maize', 'मक्का': 'maize', 'જુવાર': 'jowar', 'ज्वार': 'jowar',
@@ -372,37 +576,44 @@
     { gu: 'સાણંદ', hi: 'साणंद', en: 'Sanand', dist: 'Ahmedabad', lat: 22.9918, lon: 72.3818 }
   ];
 
-  // Official CACP / DESAgri 2026-27 Kharif & 2027-28 Rabi MSP (₹ / 20 kg Mann = Quintal MSP / 5)
+  // Collision-Safe Exclude List: Never match processed products or oil/seed cakes to raw crop MSP
+  const MSP_EXCLUDE_RE = /cotton\s*seed|કપાસિયા|बिनौला|\boil\b|\bcake\b|\bkhali\b|\bdal\b|\bflour\b|\batta\b|\bmilled\b|\bflake|\bpoha\b|\bhusk\b|\bshell\b/i;
+
+  // Indicative CACP / DESAgri 2026-27 Kharif & 2027-28 Rabi MSP Reference (₹ per 20 kg Mann = Quintal / 5)
+  // Order matters: red/green/black gram are matched before generic \bgram\b (zero lookbehind needed for older WebViews)
   const MSP_REF_MANN = [
-    [/paddy.*grade\s*a|sona\s*masuri/i, 492.2],
-    [/paddy|rice|ડાંગર|धान/i, 488.2],
-    [/maldandi/i, 814.6],
-    [/jowar|sorghum|જુવાર|ज्वार/i, 804.6],
+    [/\bpaddy\b.*grade\s*a|sona\s*masuri/i, 492.2],
+    [/\bpaddy\b|ડાંગર|धान/i, 488.2],
+    [/\bmaldandi\b/i, 814.6],
+    [/\bjowar\b|\bsorghum\b|જુવાર|ज्वार/i, 804.6],
     [/shankar\s*-?\s*6|long\s*staple|શંકર-6/i, 1733.4],
-    [/cotton|kapas|કપાસ|कपास/i, 1653.4],
-    [/bajra|pearl\s*millet|બાજરી|बाजरा/i, 580.0],
-    [/ragi|finger\s*millet|રાગી|નાગલી|रागी/i, 1041.0],
-    [/maize|corn|મકાઈ|मक्का/i, 482.0],
-    [/arhar|tur\b|tuver|red\s*gram|તુવેર|तुअर/i, 1690.0],
-    [/green\s*gram|moong|mung|મગ|मूंग/i, 1756.0],
-    [/black\s*gram|urad|અડદ|उड़द/i, 1640.0],
-    [/groundnut|peanut|મગફળી|मूंगफली/i, 1503.4],
-    [/sunflower|સૂર્યમુખી|सूरजमुखी/i, 1668.6],
-    [/soyabean|soybean|સોયાબીન|सोयाबीन/i, 1141.6],
-    [/sesamum|sesame|\btil\b|તલ|तिल/i, 2069.2],
-    [/nigerseed|ramtil|રામતલ/i, 2010.4],
-    [/wheat|gehu|ઘઉં|गेहूं/i, 522.0],
-    [/barley|\bjau\b|જવ|जौ/i, 457.2],
-    [/bengal\s*gram|chana|\bgram\b|ચણા|चना/i, 1191.6],
-    [/lentil|masur|મસૂર|मसूर/i, 1478.0],
-    [/mustard|rapeseed|raydo|sarson|રાયડો|सरसों/i, 1322.6],
-    [/safflower|કસુંબી|कुसुम/i, 1443.0]
+    [/\bcotton\b(?!\s*seed)|\bkapas\b|(?:^|[\s(])(કપાસ|कपास)(?=$|[\s)])/i, 1653.4],
+    [/\bbajra\b|pearl\s*millet|બાજરી|बाजरा/i, 580.0],
+    [/\bragi\b|finger\s*millet|રાગી|નાગલી|रागी/i, 1041.0],
+    [/\bmaize\b|\bcorn\b|મકાઈ|मक्का/i, 482.0],
+    [/\barhar\b|\btur\b|\btuver\b|red\s*gram|તુવેર|तुअर/i, 1690.0],
+    [/green\s*gram|\bmoong\b|\bmung\b|મગ|मूंग/i, 1756.0],
+    [/black\s*gram|\burad\b|અડદ|उड़द/i, 1640.0],
+    [/\bgroundnut\b|\bpeanut\b|મગફળી|मूंगफली/i, 1503.4],
+    [/\bsunflower\b|સૂર્યમુખી|सूरजमुखी/i, 1668.6],
+    [/\bsoyabean\b|\bsoybean\b|સોયાબીન|सोयाबीन/i, 1141.6],
+    [/\bsesamum\b|\bsesame\b|\btil\b|તલ|तिल/i, 2069.2],
+    [/\bnigerseed\b|\bramtil\b|રામતલ/i, 2010.4],
+    [/\bwheat\b|\bgehu\b|ઘઉં|गेहूं/i, 522.0],
+    [/\bbarley\b|\bjau\b|જવ|जौ/i, 457.2],
+    [/bengal\s*gram|\bchana\b|\bgram\b|ચણા|चना/i, 1191.6],
+    [/\blentil\b|\bmasur\b|મસૂર|मसूर/i, 1478.0],
+    [/\bmustard\b|\brapeseed\b|\braydo\b|\bsarson\b|રાયડો|सरसों/i, 1322.6],
+    [/\bsafflower\b|કસુંબી|कुसुम/i, 1443.0]
   ];
 
   window.KS_DATA = deepFreeze({
-    VERSION: '11.0-pro',
+    VERSION: '12.0-pro',
     FARMER_DOC_CHECKLIST,
     FERTILIZER_CROPS,
+    SOIL_PH_GUIDE,
+    SOIL_OC_GUIDE,
+    CIBRC_WARNINGS,
     WEATHER_DISTRICTS,
     GUJARAT_APMC_COORDS,
     VEHICLE_FREIGHT_PROFILES,
@@ -416,6 +627,8 @@
     GU_CUSTOM_TO_EN,
     CUSTOM_CROP_TO_EN: GU_CUSTOM_TO_EN,
     GUJ_LOCAL_TOWNS,
-    MSP_REF_MANN
+    MSP_EXCLUDE_RE,
+    MSP_REF_MANN,
   });
 })();
+
